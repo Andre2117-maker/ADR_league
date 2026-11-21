@@ -57,6 +57,7 @@ export default function MatchBanner({
             {match.championshipPhase ? ` - ${match.championshipPhase}` : ""}
             {" • "}
             {match.venue ? match.venue : "Local não definido"}
+            {match.referee ? ` • Árbitro: ${match.referee}` : ""}
           </span>
         </div>
       </div>

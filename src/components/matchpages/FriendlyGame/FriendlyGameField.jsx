@@ -1,6 +1,7 @@
 import React from "react";
 import { PitchStage, FormationSelect, ViewSwitch, formationShort, formationInfo, useVertical } from "../DualField/PitchStage";
 import Lineups from "../DualField/Lineups";
+import OpponentRoster from "./OpponentRoster";
 import "../DualField/DualField.css";
 import "./FriendlyGameField.css";
 
@@ -106,6 +107,7 @@ export default function FriendlyGameField({
             tacticalByTeam={{ A: game?.tactical || {} }}
             title={`Elenco · ${game?.name || "Jogo 1"}`}
           />
+          <OpponentRoster match={match} players={players} />
         </div>
       </div>
     </div>

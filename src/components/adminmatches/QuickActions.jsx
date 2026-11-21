@@ -9,6 +9,7 @@ import AmIcon from "./AmIcon";
 export default function QuickActions({
   teamName,
   isExternalSide,
+  oneTap = isExternalSide,
   onField,
   gkNow,
   gameLabel,
@@ -39,7 +40,9 @@ export default function QuickActions({
                 onClick={() => onAction(side, "GOAL")}
               >
                 <AmIcon n="ball" /> Gol
-                {ext && <small className="am-quick-sub">um toque, sem nome</small>}
+                {oneTap(side) && (
+                  <small className="am-quick-sub">um toque, sem nome</small>
+                )}
               </button>
 
               <div className="am-quick-row">

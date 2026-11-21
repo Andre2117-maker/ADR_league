@@ -2470,3 +2470,99 @@ select.am-input {
     grid-column: 1 / -1;
   }
 }
+
+/* ---------- adversário: elenco e emprestados ---------- */
+.amx-roster-add .am-input {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.amx-roster-add .amx-roster-num {
+  flex: 0 0 64px !important;
+  width: 64px !important;
+  text-align: center;
+}
+
+.amx-roster-add .am-btn {
+  flex: 0 0 auto;
+}
+
+.amx-roster {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 10px;
+}
+
+.amx-roster-chip {
+  min-height: 32px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 0 4px 0 10px;
+  background: transparent !important;
+  color: var(--am-text) !important;
+  border: 1px solid var(--am-line-strong) !important;
+  border-radius: 0 !important;
+  font: inherit;
+  font-size: 0.74rem;
+  font-weight: 800;
+}
+
+button.amx-roster-chip {
+  padding-right: 10px;
+  cursor: pointer;
+}
+
+.amx-roster-chip small {
+  color: var(--am-accent);
+  font-weight: 900;
+}
+
+.amx-roster-chip img {
+  width: 22px;
+  height: 22px;
+  object-fit: cover;
+  margin-left: -6px;
+}
+
+.amx-roster-chip em,
+.amx-loan-chip em {
+  color: var(--am-accent);
+  font-size: 0.56rem;
+  font-style: normal;
+  font-weight: 900;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+
+.amx-roster-chip > button {
+  width: 26px;
+  height: 26px;
+  display: grid;
+  place-items: center;
+  padding: 0 !important;
+  background: transparent !important;
+  color: var(--am-muted) !important;
+  border: 0 !important;
+  font-size: 1rem;
+  cursor: pointer;
+}
+
+.amx-roster-chip > button:hover {
+  color: var(--am-red) !important;
+}
+
+.amx-roster-chip.is-loan {
+  border-style: dashed !important;
+}
+
+.amx-roster-chip.on {
+  color: var(--am-accent) !important;
+  border-color: var(--am-accent) !important;
+  background: var(--am-accent-grad) !important;
+}
+
+.amx-who {
+  margin: 0 0 10px;
+}

@@ -102,6 +102,19 @@ export default function MatchSetup({
         </div>
       </div>
 
+      {/* ÁRBITRO (amistoso e campeonato) */}
+      {(matchType === "AMISTOSO" || matchType === "CAMPEONATO") && (
+        <>
+          <label className="am-label">Árbitro (opcional)</label>
+          <input
+            className="am-input"
+            placeholder="Nome do juiz"
+            value={draft.referee || ""}
+            onChange={(e) => setField("referee", e.target.value)}
+          />
+        </>
+      )}
+
       {/* FASE DO CAMPEONATO */}
       {matchType === "CAMPEONATO" && (
         <>

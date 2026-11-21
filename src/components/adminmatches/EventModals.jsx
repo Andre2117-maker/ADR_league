@@ -1,6 +1,6 @@
 import React, { useMemo, useState } from "react";
 import Modal from "./Modal";
-import { norm, normalizeMinute } from "./adminMatchesUtils";
+import { norm, normalizeMinute, CARD_REASONS } from "./adminMatchesUtils";
 
 /* ==========================================================================
    ASSISTÊNCIA — toque no nome de quem deu o passe (ou "Sem assistência")
@@ -245,7 +245,7 @@ export function SubModal({
 /* ==========================================================================
    ESCOLHER JOGADOR (lance rápido) — grade de nomes ou nome livre (adversário)
    ========================================================================== */
-export function PickPlayerModal({ title, subtitle, candidates, external = false, suggestions = [], onPick, onClose }) {
+export function PickPlayerModal({ title, subtitle, candidates, external = false, suggestions = [], roster = [], loaned = [], onPick, onClose }) {
   const [q, setQ] = useState("");
   const [ext, setExt] = useState("");
   const list = useMemo(
@@ -263,6 +263,24 @@ export function PickPlayerModal({ title, subtitle, candidates, external = false,
         >
           Registrar sem nome
         </button>
+        {(loaned.length > 0 || roster.length > 0) && (
+          <>
+            <label className="am-label">Quem fez</label>
+            <div className="am-chips">
+              {loaned.map((p) => (
+                <button key={p.id} type="button" className="am-chip amx-loan-chip" onClick={() => onPick(p.id, "")}>
+                  {p.name.split(" ")[0]} <em>emprestado</em>
+                </button>
+              ))}
+              {roster.map((r) => (
+                <button key={r.name} type="button" className="am-chip" onClick={() => onPick(null, r.name)}>
+                  {r.number ? `${r.number} · ` : ""}
+                  {r.name}
+                </button>
+              ))}
+            </div>
+          </>
+        )}
         <label className="am-label">Ou digite o nome / camisa</label>
         <div className="am-inline">
           <input
@@ -344,6 +362,44 @@ export function VenueModal({ onSave, onClose }) {
         value={name}
         onChange={(e) => setName(e.target.value)}
         onKeyDown={(e) => e.key === "Enter" && save()}
+      />
+    </Modal>
+  );
+}
+
+/* Motivo do cartão (lance rápido e adversário) */
+export function CardReasonModal({ type, who, onSave, onClose }) {
+  const [text, setText] = useState("");
+  return (
+    <Modal
+      title={`${type === "RED" ? "Vermelho" : "Amarelo"}${who ? ` · ${who}` : ""}`}
+      subtitle="Motivo do cartão (opcional). Aparece ao tocar no cartão na página da partida."
+      onClose={onClose}
+      footer={
+        <>
+          <button type="button" className="am-btn am-btn-ghost" onClick={() => onSave("")}>
+            Sem motivo
+          </button>
+          <button type="button" className="am-btn am-btn-primary" onClick={() => onSave(text.trim())}>
+            Salvar
+          </button>
+        </>
+      }
+    >
+      <div className="am-chips">
+        {CARD_REASONS.map((r) => (
+          <button key={r} type="button" className="am-chip" onClick={() => onSave(r)}>
+            {r}
+          </button>
+        ))}
+      </div>
+      <input
+        className="am-input"
+        placeholder="Outro motivo..."
+        autoFocus
+        value={text}
+        onChange={(e) => setText(e.target.value)}
+        onKeyDown={(e) => e.key === "Enter" && onSave(text.trim())}
       />
     </Modal>
   );

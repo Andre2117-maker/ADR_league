@@ -93,6 +93,7 @@ export const todayISO = () => {
 export const emptyDraft = (date) => ({
   date,
   venue: "",
+  referee: "",
   championshipPhase: "",
   teamA: {
     name: "ADR",

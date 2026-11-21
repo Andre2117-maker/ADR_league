@@ -168,3 +168,98 @@ body.theme-aero .fr-opp-banner {
   background: rgba(3, 42, 77, 0.6);
   color: rgba(225, 245, 255, 0.85);
 }
+
+/* Elenco do adversário (abaixo do elenco do ADR) */
+.fr-side-col .fr-opp-roster {
+  margin-top: 18px;
+}
+
+.fr-opp-initial {
+  display: grid;
+  place-items: center;
+  font-weight: 900;
+  font-size: 0.9rem;
+  color: currentColor;
+  opacity: 0.75;
+  background: rgba(127, 127, 127, 0.16);
+}
+
+/* cartão do adversário: toque mostra minuto e motivo
+   (o balão vai no body, por cima de tudo, para nenhum tema cortar) */
+.fr-card-btn {
+  display: inline-flex !important;
+  align-items: center;
+  gap: 3px;
+  width: auto !important;
+  height: auto !important;
+  min-height: 0 !important;
+  margin: 0 !important;
+  padding: 2px !important;
+  background: transparent !important;
+  border: 0 !important;
+  box-shadow: none !important;
+  color: inherit !important;
+  font: inherit;
+  font-size: 0.7rem;
+  font-weight: 900;
+  cursor: pointer;
+}
+
+.fr-card-btn b {
+  font-weight: 900;
+}
+
+.fr-card-btn:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 2px;
+}
+
+.fr-card-pop {
+  position: fixed;
+  z-index: 9999;
+  width: max-content;
+  max-width: min(240px, calc(100vw - 16px));
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 10px 12px;
+  background: #111;
+  color: #f4f4f4;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-left: 3px solid #f5c518;
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.45);
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  font-size: 0.74rem;
+  line-height: 1.35;
+  text-align: left;
+}
+
+.fr-card-pop.red {
+  border-left-color: #e5383b;
+}
+
+.fr-card-pop-item {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.fr-card-pop b {
+  font-size: 0.6rem;
+  font-weight: 900;
+  letter-spacing: 1.4px;
+  text-transform: uppercase;
+}
+
+.fr-card-pop.yellow b {
+  color: #f5c518;
+}
+
+.fr-card-pop.red b {
+  color: #ff6b6d;
+}
+
+.fr-opp-gk svg {
+  width: 11px;
+  height: 11px;
+}

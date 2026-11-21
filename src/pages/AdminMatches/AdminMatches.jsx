@@ -25,6 +25,7 @@ import {
   SubModal,
   VenueModal,
   PickPlayerModal,
+  CardReasonModal,
 } from "../../components/adminmatches/EventModals";
 import useMatchClock from "../../components/adminmatches/useMatchClock";
 import {
@@ -355,6 +356,13 @@ function AdminMatches({
           captainId: has && tm.captainId === id ? null : tm.captainId,
         },
       };
+      // emprestado ao adversário e agora marcado no nosso time: sai do empréstimo
+      if (!has && isExternalSide(other) && (prev[okey].loanedIds || []).includes(id)) {
+        next[okey] = {
+          ...prev[okey],
+          loanedIds: prev[okey].loanedIds.filter((p) => p !== id),
+        };
+      }
       // No treino, ninguém fica nos dois times: move automaticamente
       if (!has && inOther) {
         const ot = prev[okey];
@@ -634,8 +642,12 @@ function AdminMatches({
   const quickAction = (side, action) => {
     if (action === "SUB") return setModal({ type: "sub", side });
     if (action === "GK") return setModal({ type: "gk", side });
-    // adversário: gol e gol contra com um toque, sem precisar do nome
-    if (isExternalSide(side) && (action === "GOAL" || action === "OWN_GOAL")) {
+    // adversário sem elenco cadastrado: gol e gol contra com um toque, sem nome
+    if (
+      isExternalSide(side) &&
+      !hasOpponentNames(side) &&
+      (action === "GOAL" || action === "OWN_GOAL")
+    ) {
       return queue({
         kind: "play",
         side,
@@ -647,7 +659,17 @@ function AdminMatches({
     return setModal({ type: "pick", side, action });
   };
 
-  const onPicked = (side, action, playerId, externalName) => {
+  const isCard = (t) => t === "YELLOW" || t === "RED";
+
+  const onPicked = (side, action, playerId, externalName, reason) => {
+    // cartão: pergunta o motivo antes (aparece ao tocar no cartão na página)
+    if (isCard(action) && reason === undefined) {
+      return setModal({ type: "reason", side, action, playerId, externalName });
+    }
+    // emprestado do ADR jogando pelo adversário: lance vai pro perfil dele
+    if (isExternalSide(side) && playerId) {
+      return queue({ kind: "play", side, type: action, playerId, reason });
+    }
     if (isExternalSide(side) || externalName) {
       return queue({
         kind: "play",
@@ -655,11 +677,12 @@ function AdminMatches({
         type: action,
         playerId: "EXTERNO",
         externalName,
+        reason,
       });
     }
     if (action === "GOAL")
       return setModal({ type: "assist", side, scorerId: playerId });
-    return queue({ kind: "play", side, type: action, playerId });
+    return queue({ kind: "play", side, type: action, playerId, reason });
   };
 
   /* ---------- PÊNALTIS ---------- */
@@ -810,7 +833,9 @@ function AdminMatches({
         ...pensData,
         ...seriesData,
         actualParticipantsA: [...lineups.A.participants],
-        actualParticipantsB: [...lineups.B.participants],
+        actualParticipantsB: externalMode
+          ? [...(draft.teamB.loanedIds || [])]
+          : [...lineups.B.participants],
         events: savedEvents,
         goalsA,
         goalsB,
@@ -889,7 +914,7 @@ function AdminMatches({
         lineup={lineups[side]}
         otherTeamIds={
           isExternalSide(other)
-            ? new Set()
+            ? new Set(draft[teamKeyOf(other)].loanedIds || [])
             : new Set(draft[teamKeyOf(other)].players)
         }
         showHideTaken={!externalMode}
@@ -914,13 +939,14 @@ function AdminMatches({
         }
         onOpenSub={() => setModal({ type: "sub", side })}
         onOpenGk={() => setModal({ type: "gk", side })}
-        onExternalEvent={(type, name, assist) =>
+        onExternalEvent={(type, who, assist, reason) =>
           queue({
+            reason,
             kind: "play",
             side,
             type,
-            playerId: "EXTERNO",
-            externalName: name,
+            playerId: who.playerId || "EXTERNO",
+            externalName: who.playerId ? "" : who.name,
             assistId: assist,
           })
         }
@@ -928,6 +954,16 @@ function AdminMatches({
       />
     );
   };
+
+  /* adversário com elenco cadastrado ou emprestados do ADR */
+  const opponentRoster = (side) => draft[teamKeyOf(side)]?.externalRoster || [];
+  const opponentLoaned = (side) =>
+    (draft[teamKeyOf(side)]?.loanedIds || [])
+      .map((id) => playersById[id])
+      .filter(Boolean);
+  function hasOpponentNames(side) {
+    return opponentRoster(side).length > 0 || opponentLoaned(side).length > 0;
+  }
 
   const externalNames = (side) => [
     ...new Set(
@@ -1074,6 +1110,7 @@ function AdminMatches({
         <QuickActions
           teamName={teamName}
           isExternalSide={isExternalSide}
+          oneTap={(s) => isExternalSide(s) && !hasOpponentNames(s)}
           onField={onFieldOf}
           gkNow={gkNow}
           gameLabel={seriesOn ? `Jogo ${curGame}` : ""}
@@ -1155,9 +1192,34 @@ function AdminMatches({
               : "Toque em quem fez o lance"
           }
           external={isExternalSide(modal.side)}
-          suggestions={externalNames(modal.side)}
+          suggestions={externalNames(modal.side).filter(
+            (n) => !opponentRoster(modal.side).some((r) => r.name === n),
+          )}
+          roster={opponentRoster(modal.side)}
+          loaned={opponentLoaned(modal.side)}
           candidates={participantsOf(modal.side)}
           onPick={(id, ext) => onPicked(modal.side, modal.action, id, ext)}
+          onClose={() => setModal(null)}
+        />
+      )}
+
+      {modal?.type === "reason" && (
+        <CardReasonModal
+          type={modal.action}
+          who={
+            modal.playerId
+              ? playersById[modal.playerId]?.name
+              : modal.externalName || ""
+          }
+          onSave={(r) =>
+            onPicked(
+              modal.side,
+              modal.action,
+              modal.playerId,
+              modal.externalName,
+              r,
+            )
+          }
           onClose={() => setModal(null)}
         />
       )}

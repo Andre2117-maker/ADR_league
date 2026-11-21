@@ -172,6 +172,9 @@ export default function TeamPanel({
           team={team}
           events={teamEvents}
           onSetGkName={(v) => onUpdateTeam({ externalGoalkeeperName: v })}
+          onUpdateTeam={onUpdateTeam}
+          players={players}
+          takenIds={otherTeamIds}
           onAddEvent={onExternalEvent}
           onRemoveEvent={onRemoveEvent}
           onOpenGk={onOpenGk}
