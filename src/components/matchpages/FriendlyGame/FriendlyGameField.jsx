@@ -43,7 +43,10 @@ export default function FriendlyGameField({
         </div>
 
         <div className="fr-game">
-          <span className="fr-game-kicker">{match?.type === "CAMPEONATO" ? "Campeonato" : "Amistoso"}</span>
+          <span className="fr-game-kicker">
+            {match?.type === "CAMPEONATO" ? "Campeonato" : "Amistoso"}
+            {game?.scoreA != null && ` · ${game.scoreA}–${game.scoreB}`}
+          </span>
           <span className="fr-game-name">{game?.name || "Jogo 1"}</span>
         </div>
 

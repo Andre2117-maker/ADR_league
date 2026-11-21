@@ -94,8 +94,11 @@ const Glove = () => (
   </svg>
 );
 
-const minuteTxt = (m) =>
-  m !== undefined && m !== null && m !== "" ? `${m}'` : "";
+// o admin já salva "5'": não duplica o apóstrofo
+const minuteTxt = (m) => {
+  const v = String(m ?? "").replace(/'/g, "").trim();
+  return v ? `${v}'` : "";
+};
 
 export default function Lineups({
   match,

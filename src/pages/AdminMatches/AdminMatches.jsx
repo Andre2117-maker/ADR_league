@@ -1,16 +1,12 @@
 import React, { useState, useEffect, useRef, useMemo } from "react";
 import { useNavigate, useLocation } from "react-router-dom";
 import {
-  updateDoc,
-  doc,
   addDoc,
   collection,
-  serverTimestamp,
   query,
   orderBy,
   getDocs,
   limit,
-  writeBatch,
 } from "firebase/firestore";
 import { db } from "../../firebase";
 
@@ -19,6 +15,10 @@ import TeamPanel from "../../components/adminmatches/TeamPanel";
 import MatchTimeline from "../../components/adminmatches/MatchTimeline";
 import PenaltiesSection from "../../components/adminmatches/PenaltiesSection";
 import FinishPanel from "../../components/adminmatches/FinishPanel";
+import GamesBar from "../../components/adminmatches/GamesBar";
+import QuickActions from "../../components/adminmatches/QuickActions";
+import ScoreBar from "../../components/adminmatches/ScoreBar";
+import saveMatchDoc from "../../components/adminmatches/saveMatchDoc";
 import {
   AssistModal,
   MinuteModal,
@@ -46,12 +46,16 @@ import {
   teamKeyOf,
   otherSide,
   compressLogoImage,
-  fmtClock,
+  isSeriesType,
+  gameOf,
+  gamesSummary,
+  insertInGame,
+  replaceGameEvents,
+  buildFriendlyGames,
 } from "../../components/adminmatches/adminMatchesUtils";
 import { computeGkStats } from "../../utils/goalkeeperStats";
 import { getShirtNumber, useClubMode } from "../../utils/Shirtnumber";
 import { saveTeamPreset, loadTeamPresets } from "../../data/teamPresets";
-import LogoADR from "../../assets/logo.png";
 
 import "./adminmatches.css";
 
@@ -96,10 +100,19 @@ function AdminMatches({
     () => matchToEdit?.date || location.state?.initialDate || todayISO(),
     [matchToEdit, location.state],
   );
-  const [draft, setDraft] = useState(() =>
-    matchToEdit
-      ? { ...emptyDraft(initialDate), ...matchToEdit }
-      : emptyDraft(initialDate),
+  const [draft, setDraft] = useState(() => {
+    if (!matchToEdit) return emptyDraft(initialDate);
+    const lastGame = Math.max(1, ...(matchToEdit.events || []).map(gameOf));
+    return {
+      ...emptyDraft(initialDate),
+      ...matchToEdit,
+      gamesCount: Math.max(lastGame, matchToEdit.gamesCount || 1),
+    };
+  });
+
+  /* amistoso em vários jogos: qual jogo está aberto (1, 2, 3...) */
+  const [curGame, setCurGame] = useState(() =>
+    Math.max(1, ...(matchToEdit?.events || []).map(gameOf)),
   );
 
   /* ---------- CARREGAMENTOS ---------- */
@@ -136,12 +149,14 @@ function AdminMatches({
           generateFoul,
           clock,
           autoMinute,
+          curGame,
           savedAt: Date.now(),
         }),
       400,
     );
     return () => clearTimeout(t);
   }, [
+    curGame,
     draft,
     matchType,
     eventType,
@@ -196,12 +211,27 @@ function AdminMatches({
     pensB,
   });
 
+  /* vários jogos: só amistoso com a opção ligada */
+  const seriesOn = isSeriesType(matchType) && !!draft.multiGame;
+  const activeGame = seriesOn ? curGame : null;
+  const games = useMemo(
+    () => gamesSummary(events, seriesOn ? draft.gamesCount : 1),
+    [events, seriesOn, draft.gamesCount],
+  );
+  const gameNow = seriesOn ? games[curGame - 1] : null;
+  const gameEvents = seriesOn ? gameNow?.events || [] : events;
+
+  // escalação da partida inteira (quem participou) e do jogo aberto (quem está em campo)
   const lineups = useMemo(() => buildLineups(draft), [draft]);
+  const lineupsNow = useMemo(
+    () => (activeGame ? buildLineups(draft, activeGame) : lineups),
+    [draft, activeGame, lineups],
+  );
   const stats = useMemo(() => playerMatchStats(events), [events]);
   const gkStats = useMemo(() => computeGkStats(draft), [draft]);
   const gkNow = {
-    A: currentGoalkeeper(draft, "A"),
-    B: currentGoalkeeper(draft, "B"),
+    A: currentGoalkeeper(draft, "A", activeGame),
+    B: currentGoalkeeper(draft, "B", activeGame),
   };
 
   const withShirt = (p) => ({ ...p, shirt: getShirtNumber(p, clubMode, "") });
@@ -211,7 +241,7 @@ function AdminMatches({
       .filter(Boolean)
       .map(withShirt);
   const onFieldOf = (side) =>
-    [...lineups[side].onField]
+    [...lineupsNow[side].onField]
       .map((id) => playersById[id])
       .filter(Boolean)
       .map(withShirt);
@@ -224,6 +254,57 @@ function AdminMatches({
     const n = draft[teamKeyOf(side)].name;
     return !n || sameNames ? `Time ${side}` : n;
   };
+
+  /* ---------- JOGOS (amistoso) ---------- */
+  const selectGame = (n) => {
+    setCurGame(n);
+    setModal(null);
+  };
+
+  const startNextGame = () => {
+    const next = curGame + 1;
+    setDraft((prev) => ({
+      ...prev,
+      gamesCount: Math.max(prev.gamesCount || 1, next),
+    }));
+    setCurGame(next);
+    reset();
+    showToast(`Jogo ${next} começou`);
+  };
+
+  const removeLastGame = () => {
+    if (gameNow?.events.length) return;
+    setDraft((prev) => ({
+      ...prev,
+      gamesCount: Math.max(1, (prev.gamesCount || 1) - 1),
+    }));
+    setCurGame((g) => Math.max(1, g - 1));
+  };
+
+  // liga/desliga "vários jogos" e muda quantidade / limite de gols
+  const changeSeries = (patch) =>
+    setDraft((prev) => {
+      const next = { ...prev, ...patch };
+      if (patch.multiGame === false) {
+        // tudo vira um jogo só
+        next.events = (prev.events || []).map(({ game, ...e }) => e);
+        next.gamesCount = 1;
+      }
+      if (patch.multiGame === true && !prev.multiGame) {
+        next.gamesCount = Math.max(prev.gamesCount || 1, 3);
+      }
+      if (patch.gamesCount) {
+        const used = Math.max(1, ...(prev.events || []).map(gameOf));
+        next.gamesCount = Math.max(patch.gamesCount, used);
+      }
+      return next;
+    });
+
+  // diminuiu a quantidade de jogos: volta pro último que existe
+  useEffect(() => {
+    if (seriesOn && curGame > (draft.gamesCount || 1))
+      setCurGame(draft.gamesCount || 1);
+  }, [curGame, draft.gamesCount, seriesOn]);
 
   /* ---------- UI ---------- */
   const showToast = (msg, undo = null) => {
@@ -360,6 +441,13 @@ function AdminMatches({
     if (type === "TREINO" || type === "EVENTO") {
       setDraft((prev) => ({ ...prev, teamB: { ...prev.teamB, name: "ADR" } }));
     }
+    // amistoso novo já começa no formato "vários jogos" (3 jogos de 3 gols)
+    if (isSeriesType(type) && !matchToEdit && events.length === 0) {
+      setDraft((prev) =>
+        prev.multiGame ? prev : { ...prev, multiGame: true, gamesCount: 3 },
+      );
+      setCurGame(1);
+    }
   };
 
   const saveVenue = async (name) => {
@@ -414,7 +502,12 @@ function AdminMatches({
   /* ---------- LANCES ---------- */
   // pending: { kind: "play" | "sub" | "gk", side, ... }
   const buildEvents = (p, minuteValue) => {
-    const base = { team: p.side, minute: minuteValue, matchType };
+    const base = {
+      team: p.side,
+      minute: minuteValue,
+      matchType,
+      ...(activeGame ? { game: activeGame } : {}),
+    };
     if (p.kind === "gk") {
       return [
         {
@@ -463,7 +556,10 @@ function AdminMatches({
 
   const commit = (pending, minuteValue) => {
     const evs = buildEvents(pending, minuteValue);
-    setDraft((prev) => ({ ...prev, events: [...(prev.events || []), ...evs] }));
+    setDraft((prev) => ({
+      ...prev,
+      events: insertInGame(prev.events || [], evs, activeGame),
+    }));
     const first = evs[0];
     const who = playerName(
       playersById,
@@ -472,7 +568,7 @@ function AdminMatches({
     );
     const ids = evs.map((e) => e.id);
     showToast(
-      `${EVENT_META[first.type]?.icon || ""} ${EVENT_META[first.type]?.label || "Lance"} ${minuteValue} ${who}`.replace(
+      `${activeGame ? `Jogo ${activeGame} · ` : ""}${EVENT_META[first.type]?.label || "Lance"} ${minuteValue} ${who}`.replace(
         /\s+/g,
         " ",
       ),
@@ -484,7 +580,21 @@ function AdminMatches({
     );
   };
 
+  /* Jogo novo ainda sem lance: troca de jogador/goleiro é mudança de
+     escalação (entra sem minuto e a página conta como titular do jogo). */
+  const isPregame =
+    seriesOn &&
+    curGame > 1 &&
+    (gameNow?.events || []).every(
+      (e) => e.type === "SUB" || e.type === "GK_CHANGE",
+    );
+
   const queue = (pending) => {
+    if (isPregame && (pending.kind === "sub" || pending.kind === "gk")) {
+      commit(pending, "");
+      setModal(null);
+      return;
+    }
     if (autoMinuteActive) {
       commit(pending, `${minute}'`);
       setModal(null);
@@ -524,11 +634,21 @@ function AdminMatches({
   const quickAction = (side, action) => {
     if (action === "SUB") return setModal({ type: "sub", side });
     if (action === "GK") return setModal({ type: "gk", side });
+    // adversário: gol e gol contra com um toque, sem precisar do nome
+    if (isExternalSide(side) && (action === "GOAL" || action === "OWN_GOAL")) {
+      return queue({
+        kind: "play",
+        side,
+        type: action,
+        playerId: "EXTERNO",
+        externalName: "",
+      });
+    }
     return setModal({ type: "pick", side, action });
   };
 
   const onPicked = (side, action, playerId, externalName) => {
-    if (externalName) {
+    if (isExternalSide(side) || externalName) {
       return queue({
         kind: "play",
         side,
@@ -577,6 +697,7 @@ function AdminMatches({
     setGenerateFoul(s.generateFoul ?? true);
     if (s.clock) setClock(s.clock);
     if (typeof s.autoMinute === "boolean") setAutoMinute(s.autoMinute);
+    if (s.curGame) setCurGame(s.curGame);
     setPendingRestore(null);
     showToast("Rascunho restaurado");
   };
@@ -619,7 +740,7 @@ function AdminMatches({
       ok: gkStats.A.length > 0,
       step: "A",
     },
-    {
+    !externalMode && {
       id: "gkB",
       label: `Goleiro de ${teamName("B")}`,
       ok: gkStats.B.length > 0,
@@ -664,12 +785,33 @@ function AdminMatches({
             }
           : {};
 
+      // vários jogos: jogos vazios no fim não entram
+      let seriesData = { multiGame: false, gamesCount: 1 };
+      let savedEvents = events;
+      if (seriesOn) {
+        const lastPlayed = Math.max(
+          1,
+          ...games.filter((g) => g.events.length).map((g) => g.n),
+        );
+        const played = games.slice(0, lastPlayed);
+        seriesData = {
+          multiGame: true,
+          gamesCount: played.length,
+          goalLimit: draft.goalLimit,
+          friendlyGames: buildFriendlyGames(draft.friendlyGames, played),
+        };
+        savedEvents = events.map((e) => ({ ...e, game: gameOf(e) }));
+      } else {
+        savedEvents = events.map(({ game, ...e }) => e);
+      }
+
       const currentMatchData = {
         ...draft,
         ...pensData,
+        ...seriesData,
         actualParticipantsA: [...lineups.A.participants],
         actualParticipantsB: [...lineups.B.participants],
-        events,
+        events: savedEvents,
         goalsA,
         goalsB,
         winner: result.winner,
@@ -680,47 +822,10 @@ function AdminMatches({
         championshipPhase:
           matchType === "CAMPEONATO" ? draft.championshipPhase || "" : null,
         gkStats,
-        updatedAt: serverTimestamp(),
       };
       delete currentMatchData.id;
 
-      let savedId = matchToEdit?.id;
-
-      if (savedId) {
-        await updateDoc(doc(db, "matches", savedId), currentMatchData);
-      } else {
-        const matchesRef = collection(db, "matches");
-        const snap = await getDocs(query(matchesRef, orderBy("order", "asc")));
-        const all = snap.docs.map((d) => ({ id: d.id, ...d.data() }));
-
-        all.push(currentMatchData);
-        all.sort((a, b) =>
-          a.date !== b.date
-            ? new Date(a.date) - new Date(b.date)
-            : (a.order || 999) - (b.order || 999),
-        );
-
-        const newDoc = await addDoc(matchesRef, {
-          ...currentMatchData,
-          createdAt: serverTimestamp(),
-        });
-        savedId = newDoc.id;
-        all[all.findIndex((m) => m === currentMatchData)].id = newDoc.id;
-
-        // Só reescreve a ordem de quem mudou
-        const changed = all
-          .map((m, i) => ({ id: m.id, order: i + 1, prev: m.order }))
-          .filter((m) => m.prev !== m.order);
-        for (let i = 0; i < changed.length; i += 400) {
-          const batch = writeBatch(db);
-          changed
-            .slice(i, i + 400)
-            .forEach((m) =>
-              batch.update(doc(db, "matches", m.id), { order: m.order }),
-            );
-          await batch.commit();
-        }
-      }
+      const savedId = await saveMatchDoc(currentMatchData, matchToEdit?.id);
 
       clearSavedDraft();
       setMatchToEdit?.(null);
@@ -868,76 +973,26 @@ function AdminMatches({
 
       {/* ====== BARRA FIXA: PLACAR + RELÓGIO + ETAPAS ====== */}
       <div className="am-sticky">
-        <div className="am-scorebar">
-          <div className="am-sb-team">
-            <img src={draft.teamA.logo || LogoADR} alt="" />
-            <span>{teamName("A")}</span>
-          </div>
-          <div className="am-sb-score">
-            <b>{goalsA}</b>
-            <i>×</i>
-            <b>{goalsB}</b>
-            {isDraw && (pensA > 0 || pensB > 0) && (
-              <small>
-                pên. {pensA}–{pensB}
-              </small>
-            )}
-          </div>
-          <div className="am-sb-team am-sb-right">
-            <span>{teamName("B")}</span>
-            <img src={draft.teamB.logo || LogoADR} alt="" />
-          </div>
-          <button
-            type="button"
-            className={`am-clock-chip ${clock.running ? "running" : ""}`}
-            onClick={() => setShowClock((v) => !v)}
-            aria-expanded={showClock}
-          >
-            ⏱ {fmtClock(seconds)}
-          </button>
-        </div>
-
-        {showClock && (
-          <div className="am-clock-panel">
-            <button
-              type="button"
-              className="am-btn am-btn-primary"
-              onClick={() => {
-                if (!clock.running) setShowClock(false);
-                toggle();
-              }}
-            >
-              {clock.running ? "⏸ Pausar" : "▶ Iniciar"}
-            </button>
-            <button type="button" className="am-btn" onClick={() => adjust(-1)}>
-              −1'
-            </button>
-            <button type="button" className="am-btn" onClick={() => adjust(1)}>
-              +1'
-            </button>
-            <button
-              type="button"
-              className="am-btn am-btn-ghost"
-              onClick={reset}
-            >
-              Zerar
-            </button>
-            <label className="am-switch am-switch-inline">
-              <input
-                type="checkbox"
-                checked={autoMinute}
-                onChange={(e) => setAutoMinute(e.target.checked)}
-              />
-              <span>
-                <b>Minuto automático</b>
-              </span>
-            </label>
-            <p className="am-hint">
-              Com o relógio rodando, os lances entram direto no minuto{" "}
-              <b>{minute}'</b>, sem perguntar.
-            </p>
-          </div>
-        )}
+        <ScoreBar
+          teamA={{ ...draft.teamA, name: teamName("A") }}
+          teamB={{ ...draft.teamB, name: teamName("B") }}
+          goalsA={goalsA}
+          goalsB={goalsB}
+          pensA={pensA}
+          pensB={pensB}
+          isDraw={isDraw}
+          game={gameNow}
+          clock={clock}
+          seconds={seconds}
+          minute={minute}
+          showClock={showClock}
+          setShowClock={setShowClock}
+          toggle={toggle}
+          adjust={adjust}
+          reset={reset}
+          autoMinute={autoMinute}
+          setAutoMinute={setAutoMinute}
+        />
 
         <nav className="am-tabs" aria-label="Etapas">
           {STEPS.map((s) => {
@@ -985,6 +1040,8 @@ function AdminMatches({
           setGenerateFoul={setGenerateFoul}
           onLoadLast={loadLastTrainingTeams}
           loadingLast={loadingLast}
+          onSeries={changeSeries}
+          gamesWithEvents={Math.max(0, ...events.map(gameOf))}
         />
       </section>
 
@@ -1002,82 +1059,43 @@ function AdminMatches({
       <section
         className={`am-step am-step-events ${step === "events" ? "is-active" : ""}`}
       >
-        <div className="am-panel am-quick">
-          <div className="am-panel-head">
-            <span className="am-kicker">LANCE RÁPIDO</span>
-            <h2>Registrar sem trocar de aba</h2>
-          </div>
-          <div className="am-quick-grid">
-            {["A", "B"].map((side) => (
-              <div key={side} className="am-quick-col">
-                <h4>{teamName(side)}</h4>
-                <button
-                  type="button"
-                  className="amp-act amp-goal am-quick-goal"
-                  onClick={() => quickAction(side, "GOAL")}
-                >
-                  ⚽ Gol
-                </button>
-                <div className="am-quick-row">
-                  <button
-                    type="button"
-                    className="amp-act amp-og"
-                    onClick={() => quickAction(side, "OWN_GOAL")}
-                  >
-                    GC
-                  </button>
-                  <button
-                    type="button"
-                    className="amp-act amp-yellow"
-                    onClick={() => quickAction(side, "YELLOW")}
-                    aria-label="Amarelo"
-                  >
-                    🟨
-                  </button>
-                  <button
-                    type="button"
-                    className="amp-act amp-red"
-                    onClick={() => quickAction(side, "RED")}
-                    aria-label="Vermelho"
-                  >
-                    🟥
-                  </button>
-                </div>
-                <div className="am-quick-row">
-                  {!isExternalSide(side) && (
-                    <button
-                      type="button"
-                      className="amp-act"
-                      onClick={() => quickAction(side, "SUB")}
-                    >
-                      🔄 Sub
-                    </button>
-                  )}
-                  <button
-                    type="button"
-                    className="amp-act"
-                    onClick={() => quickAction(side, "GK")}
-                  >
-                    🧤 Goleiro
-                  </button>
-                </div>
-              </div>
-            ))}
-          </div>
-          {!clock.running && (
-            <p className="am-hint">
-              Dica: inicie o ⏱ no placar e os lances já entram com o minuto
-              certo.
-            </p>
-          )}
-        </div>
+        {seriesOn && (
+          <GamesBar
+            games={games}
+            current={curGame}
+            goalLimit={draft.goalLimit}
+            teamName={teamName}
+            onSelect={selectGame}
+            onStartNext={startNextGame}
+            onRemoveLast={removeLastGame}
+          />
+        )}
+
+        <QuickActions
+          teamName={teamName}
+          isExternalSide={isExternalSide}
+          onField={onFieldOf}
+          gkNow={gkNow}
+          gameLabel={seriesOn ? `Jogo ${curGame}` : ""}
+          clockRunning={clock.running}
+          onAction={quickAction}
+          onSubOut={(side, id) => setModal({ type: "sub", side, outId: id })}
+        />
 
         <MatchTimeline
-          events={events}
+          title={seriesOn ? `Linha do tempo · Jogo ${curGame}` : undefined}
+          events={gameEvents}
           playersById={playersById}
           teamA={{ ...draft.teamA, name: teamName("A") }}
           teamB={{ ...draft.teamB, name: teamName("B") }}
-          onReorder={(list) => setDraft((prev) => ({ ...prev, events: list }))}
+          onReorder={(list) =>
+            setDraft((prev) => ({
+              ...prev,
+              events: activeGame
+                ? replaceGameEvents(prev.events, activeGame, list)
+                : list,
+            }))
+          }
           onEditMinute={(e) =>
             setModal({ type: "editMinute", id: e.id, initial: e.minute })
           }
@@ -1119,6 +1137,7 @@ function AdminMatches({
           checklist={checklist}
           onGoStep={goStep}
           eventsCount={events.length}
+          games={seriesOn ? games.filter((g) => g.events.length) : null}
         />
       </section>
 
@@ -1168,11 +1187,12 @@ function AdminMatches({
           side={modal.side}
           teamName={teamName(modal.side)}
           onField={onFieldOf(modal.side)}
+          initialOutId={modal.outId}
           bench={sortedPlayers.filter(
             (p) =>
-              !lineups[modal.side].onField.has(p.id) &&
+              !lineupsNow[modal.side].onField.has(p.id) &&
               (isExternalSide(otherSide(modal.side)) ||
-                !lineups[otherSide(modal.side)].onField.has(p.id)),
+                !lineupsNow[otherSide(modal.side)].onField.has(p.id)),
           )}
           currentGkId={gkNow[modal.side]?.id || null}
           external={isExternalSide(modal.side)}

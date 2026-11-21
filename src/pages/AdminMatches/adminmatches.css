@@ -2116,3 +2116,357 @@ select.am-input {
   outline: 1px solid var(--am-accent);
   outline-offset: 2px;
 }
+
+/* ==========================================================================
+   AMISTOSO EM VÁRIOS JOGOS + LANCE RÁPIDO NOVO
+   (mesmo estilo do resto: linhas finas, cantos retos, destaque no --am-accent)
+   ========================================================================== */
+.am-ico {
+  width: 1.15em;
+  height: 1.15em;
+  flex-shrink: 0;
+}
+
+.am-ico-yellow {
+  color: var(--am-yellow);
+  fill: var(--am-yellow);
+}
+
+.am-ico-red {
+  color: var(--am-red);
+  fill: var(--am-red);
+}
+
+/* ---------- placar: jogo aberto ---------- */
+.am-sb-game {
+  grid-column: 1 / -1;
+  justify-self: center;
+  display: inline-flex;
+  align-items: baseline;
+  gap: 10px;
+  margin-top: 2px;
+  color: var(--am-accent);
+  font-size: 0.64rem;
+  font-weight: 900;
+  letter-spacing: 1.6px;
+  text-transform: uppercase;
+}
+
+.am-sb-game em {
+  color: var(--am-muted);
+  font-style: normal;
+  font-weight: 800;
+}
+
+/* ---------- etapa Jogo: formato ---------- */
+.am-series {
+  margin-top: 18px;
+  padding-top: 4px;
+  border-top: 1px solid var(--am-line);
+}
+
+.am-series .am-switch {
+  border-bottom: 0;
+}
+
+.am-series .am-seg button:disabled {
+  opacity: 0.3;
+  cursor: not-allowed;
+}
+
+/* ---------- abas dos jogos ---------- */
+.am-games-tabs {
+  display: flex;
+  gap: 0;
+  margin-top: 14px;
+  overflow-x: auto;
+  border: 1px solid var(--am-line-strong);
+  scrollbar-width: none;
+}
+
+.am-games-tabs::-webkit-scrollbar {
+  display: none;
+}
+
+.am-game {
+  position: relative;
+  flex: 1 0 84px;
+  min-height: 64px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  padding: 8px 6px;
+  background: transparent !important;
+  color: var(--am-muted) !important;
+  border: 0 !important;
+  border-right: 1px solid var(--am-line) !important;
+  border-radius: 0 !important;
+  font: inherit;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.am-game:last-child {
+  border-right: 0 !important;
+}
+
+.am-game-n {
+  font-size: 0.58rem;
+  font-weight: 900;
+  letter-spacing: 1.8px;
+  text-transform: uppercase;
+}
+
+.am-game-score {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 6px;
+  color: var(--am-text);
+}
+
+.am-game-score b {
+  font-size: 1.25rem;
+  font-weight: 900;
+  font-style: italic;
+  line-height: 1;
+}
+
+.am-game-score b.win {
+  color: var(--am-accent);
+}
+
+.am-game-score i {
+  color: var(--am-head);
+  font-style: normal;
+  font-size: 0.7rem;
+}
+
+.am-game.is-empty .am-game-score {
+  opacity: 0.35;
+}
+
+.am-game.is-on {
+  color: var(--am-accent) !important;
+  background: var(--am-accent-grad) !important;
+  box-shadow: inset 0 -2px 0 var(--am-accent);
+}
+
+.am-game-done {
+  position: absolute;
+  top: 6px;
+  right: 6px;
+  width: 13px;
+  height: 13px;
+  color: var(--am-goal);
+}
+
+.am-game-add {
+  flex: 0 0 64px;
+  color: var(--am-head) !important;
+}
+
+.am-game-add:hover {
+  color: var(--am-accent) !important;
+}
+
+.am-game-add .am-ico {
+  width: 18px;
+  height: 18px;
+}
+
+.am-games-hint {
+  margin-top: 12px;
+}
+
+.am-game-end {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 14px;
+  padding: 12px 14px;
+  border: 1px solid var(--am-goal);
+  background: color-mix(in srgb, var(--am-goal) 9%, transparent);
+}
+
+.am-game-end > .am-ico {
+  width: 22px;
+  height: 22px;
+  color: var(--am-goal);
+}
+
+.am-game-end p {
+  flex: 1;
+  min-width: 140px;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.am-game-end p b {
+  color: var(--am-text);
+  font-size: 0.78rem;
+  font-weight: 900;
+  letter-spacing: 1.4px;
+  text-transform: uppercase;
+}
+
+.am-game-end p span {
+  color: var(--am-muted);
+  font-size: 0.78rem;
+}
+
+.am-game-end .am-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.am-games-remove {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 12px;
+}
+
+/* ---------- lance rápido: adversário + em campo ---------- */
+.am-quick-goal {
+  flex-direction: column;
+  gap: 2px;
+}
+
+.am-quick-goal .am-ico {
+  width: 20px;
+  height: 20px;
+}
+
+.am-quick-sub {
+  color: var(--am-muted);
+  font-size: 0.54rem;
+  font-weight: 800;
+  letter-spacing: 1.2px;
+}
+
+.am-onfield {
+  padding: 10px 10px 12px;
+  border-top: 1px solid var(--am-line);
+}
+
+.am-onfield-label {
+  display: block;
+  margin-bottom: 8px;
+  color: var(--am-head);
+  font-size: 0.56rem;
+  font-weight: 900;
+  letter-spacing: 1.6px;
+  text-transform: uppercase;
+}
+
+.am-onfield-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+
+.am-onfield-chip {
+  min-height: 30px;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 0 9px;
+  background: transparent !important;
+  color: var(--am-text) !important;
+  border: 1px solid var(--am-line-strong) !important;
+  border-radius: 0 !important;
+  font: inherit;
+  font-size: 0.7rem;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.am-onfield-chip small {
+  color: var(--am-accent);
+  font-weight: 900;
+}
+
+.am-onfield-chip .am-ico {
+  width: 13px;
+  height: 13px;
+  color: var(--am-gk);
+}
+
+.am-onfield-chip.is-gk {
+  border-color: color-mix(in srgb, var(--am-gk) 60%, transparent) !important;
+}
+
+.am-onfield-chip:hover {
+  color: var(--am-accent) !important;
+  border-color: var(--am-accent) !important;
+}
+
+/* ---------- modal: registrar adversário sem nome ---------- */
+.amx-noname {
+  margin-top: 0;
+}
+
+/* ---------- fim: jogo a jogo ---------- */
+.am-games-sum {
+  border: 1px solid var(--am-line-strong);
+}
+
+.am-games-sum-row {
+  display: grid;
+  grid-template-columns: 62px minmax(0, 1fr) auto minmax(0, 1fr);
+  align-items: center;
+  gap: 10px;
+  padding: 10px 12px;
+  border-bottom: 1px solid var(--am-line);
+}
+
+.am-games-sum-row:last-child {
+  border-bottom: 0;
+}
+
+.am-games-sum-n {
+  color: var(--am-head);
+  font-size: 0.58rem;
+  font-weight: 900;
+  letter-spacing: 1.6px;
+  text-transform: uppercase;
+}
+
+.am-games-sum-row > b {
+  color: var(--am-text);
+  font-size: 1rem;
+  font-weight: 900;
+  font-style: italic;
+  white-space: nowrap;
+}
+
+.am-games-sum-side {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px 8px;
+  justify-content: flex-end;
+  color: var(--am-text);
+  font-size: 0.74rem;
+  text-align: right;
+}
+
+.am-games-sum-b {
+  justify-content: flex-start;
+  text-align: left;
+}
+
+@media (max-width: 520px) {
+  .am-games-sum-row {
+    grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  }
+
+  .am-games-sum-n {
+    grid-column: 1 / -1;
+  }
+}

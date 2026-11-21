@@ -105,10 +105,11 @@ export function SubModal({
   bench,
   currentGkId,
   external = false,
+  initialOutId = "",
   onConfirm,
   onClose,
 }) {
-  const [outId, setOutId] = useState("");
+  const [outId, setOutId] = useState(initialOutId || "");
   const [inId, setInId] = useState("");
   const [reason, setReason] = useState("Tática");
   const [takesGoal, setTakesGoal] = useState(true);
@@ -121,8 +122,10 @@ export function SubModal({
     const candidates = onField.filter((p) => p.id !== currentGkId);
     const confirm = () => {
       if (external) {
-        if (!extName.trim()) return setError("Digite o nome do goleiro.");
-        return onConfirm({ playerInId: null, externalName: extName.trim() });
+        return onConfirm({
+          playerInId: null,
+          externalName: extName.trim() || "Goleiro adversário",
+        });
       }
       if (!inId) return setError("Escolha quem vai pro gol.");
       return onConfirm({ playerInId: inId, externalName: null });
@@ -148,7 +151,7 @@ export function SubModal({
           <input
             className="am-input"
             autoFocus
-            placeholder="Nome do goleiro..."
+            placeholder="Nome do goleiro (opcional)"
             value={extName}
             onChange={(e) => setExtName(e.target.value)}
             onKeyDown={(e) => e.key === "Enter" && confirm()}
@@ -253,11 +256,19 @@ export function PickPlayerModal({ title, subtitle, candidates, external = false,
   if (external) {
     return (
       <Modal title={title} subtitle={subtitle} onClose={onClose}>
+        <button
+          type="button"
+          className="am-btn am-btn-block am-btn-primary amx-noname"
+          onClick={() => onPick(null, "")}
+        >
+          Registrar sem nome
+        </button>
+        <label className="am-label">Ou digite o nome / camisa</label>
         <div className="am-inline">
           <input
             className="am-input"
             autoFocus
-            placeholder="Nome do jogador"
+            placeholder="Ex: Camisa 10"
             value={ext}
             onChange={(e) => setExt(e.target.value)}
             onKeyDown={(e) => e.key === "Enter" && ext.trim() && onPick(null, ext.trim())}

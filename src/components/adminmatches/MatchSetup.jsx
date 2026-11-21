@@ -1,5 +1,12 @@
 import React from "react";
-import { MATCH_TYPES, EVENT_THEMES, CHAMP_PHASES, todayISO } from "./adminMatchesUtils";
+import {
+  MATCH_TYPES,
+  EVENT_THEMES,
+  CHAMP_PHASES,
+  GOAL_LIMITS,
+  isSeriesType,
+  todayISO,
+} from "./adminMatchesUtils";
 
 /**
  * Etapa "Jogo": tipo, data, local, fase, tema do evento e opções.
@@ -20,6 +27,8 @@ export default function MatchSetup({
   setGenerateFoul,
   onLoadLast,
   loadingLast,
+  onSeries,
+  gamesWithEvents = 0,
 }) {
   const today = todayISO();
 
@@ -112,6 +121,66 @@ export default function MatchSetup({
         </>
       )}
 
+      {/* FORMATO DO AMISTOSO: vários jogos */}
+      {isSeriesType(matchType) && (
+        <div className="am-series">
+          <label className="am-switch">
+            <input
+              type="checkbox"
+              checked={!!draft.multiGame}
+              onChange={(e) => onSeries({ multiGame: e.target.checked })}
+            />
+            <span>
+              <b>Vários jogos</b>
+              <small>
+                Ex.: 3 jogos de 3 gols. Cada gol e substituição fica no seu
+                jogo; o placar final é a soma dos gols.
+              </small>
+            </span>
+          </label>
+
+          {draft.multiGame && (
+            <div className="am-row-2">
+              <div>
+                <label className="am-label">Jogos previstos</label>
+                <div className="am-seg">
+                  {[1, 2, 3, 4, 5].map((n) => (
+                    <button
+                      key={n}
+                      type="button"
+                      className={draft.gamesCount === n ? "on" : ""}
+                      disabled={n < gamesWithEvents}
+                      onClick={() => onSeries({ gamesCount: n })}
+                    >
+                      {n}
+                    </button>
+                  ))}
+                </div>
+                <p className="am-hint">
+                  Dá pra adicionar mais na hora. Jogos vazios no fim não são
+                  salvos.
+                </p>
+              </div>
+              <div>
+                <label className="am-label">Gols pra acabar cada jogo</label>
+                <div className="am-seg">
+                  {GOAL_LIMITS.map((n) => (
+                    <button
+                      key={n}
+                      type="button"
+                      className={draft.goalLimit === n ? "on" : ""}
+                      onClick={() => onSeries({ goalLimit: n })}
+                    >
+                      {n || "Livre"}
+                    </button>
+                  ))}
+                </div>
+              </div>
+            </div>
+          )}
+        </div>
+      )}
+
       {/* TEMA DO EVENTO */}
       {matchType === "EVENTO" && (
         <>
@@ -150,7 +219,7 @@ export default function MatchSetup({
       </div>
 
       <button type="button" className="am-btn am-btn-block" onClick={onLoadLast} disabled={loadingLast}>
-        {loadingLast ? "Carregando..." : "📋 Usar times do último treino"}
+        {loadingLast ? "Carregando..." : "Usar times do último treino"}
       </button>
     </div>
   );

@@ -225,7 +225,7 @@ const MatchTimeline = ({ events, players = [], match = {}, mode }) => {
   const findPlayer = (id) => players.find((p) => String(p.id) === String(id));
   const nameOf = (id, externalName) => {
     if (!id || id === "EXTERNO" || id === "OPONENTE_EXTERNO")
-      return externalName || "Externo";
+      return externalName || "Adversário";
     const p = findPlayer(id);
     return p ? p.nickname || shortName(p.name) : externalName || "Jogador";
   };
@@ -235,13 +235,47 @@ const MatchTimeline = ({ events, players = [], match = {}, mode }) => {
     return (isIdr ? p.photoIDR1 || p.photo : p.photo) || null;
   };
 
+  // amistoso em vários jogos: ordena por jogo e depois por minuto
   const ordered = useMemo(
     () =>
       (events || [])
-        .map((e, i) => ({ ...e, _i: i, _m: parseMinute(e.minute) }))
-        .sort((a, b) => a._m - b._m || a._i - b._i),
+        .map((e, i) => ({
+          ...e,
+          _i: i,
+          _m: parseMinute(e.minute),
+          _g: Number(e.game) || 1,
+        }))
+        .sort((a, b) => a._g - b._g || a._m - b._m || a._i - b._i),
     [events],
   );
+  const multiGame = ordered.some((e) => e._g > 1);
+
+  // placar de cada jogo, para o marcador "Jogo 2 · 3–1"
+  const gameScores = useMemo(() => {
+    const map = {};
+    ordered.forEach((e) => {
+      const g = (map[e._g] = map[e._g] || { a: 0, b: 0 });
+      if (e.type === "GOAL") e.team === "A" ? g.a++ : g.b++;
+      if (e.type === "OWN_GOAL") e.team === "A" ? g.b++ : g.a++;
+    });
+    return map;
+  }, [ordered]);
+
+  const withGameMarkers = (list) =>
+    list.flatMap((e, idx) => {
+      const card = renderEvent(e);
+      if (!multiGame || (idx > 0 && list[idx - 1]._g === e._g)) return [card];
+      const sc = gameScores[e._g] || { a: 0, b: 0 };
+      return [
+        <MarkerCard
+          key={`game-${e._g}`}
+          icon={<WhistleIcon />}
+          label={`Jogo ${e._g}`}
+          sub={`${sc.a}–${sc.b}`}
+        />,
+        card,
+      ];
+    });
 
   // Placar ao vivo (para o card final)
   const score = useMemo(() => {
@@ -408,9 +442,9 @@ const MatchTimeline = ({ events, players = [], match = {}, mode }) => {
         )}
 
         <div className="mt-strip" ref={scrollRef} onScroll={updateEdges}>
-          <MarkerCard icon={<WhistleIcon />} label="Início" />
+          {!multiGame && <MarkerCard icon={<WhistleIcon />} label="Início" />}
 
-          {ordered.map(renderEvent)}
+          {withGameMarkers(ordered)}
 
           {ordered.length === 0 && (
             <div className="mt-empty">Nenhum lance registrado.</div>

@@ -19,6 +19,11 @@ import MatchStats from "../../components/matchpages/MatchStats/MatchStats.jsx";
 import MatchTimeline from "../../components/matchpages/MatchTimeline/MatchTimeline.jsx";
 import FriendlyGamesTabs from "../../components/matchpages/FriendlyGame/FriendlyGamesTabs.jsx";
 import FriendlyGameField from "../../components/matchpages/FriendlyGame/FriendlyGameField.jsx";
+import {
+  isMultiGameMatch,
+  buildGameView,
+  tacticalForGame,
+} from "../../components/matchpages/FriendlyGame/friendlyGameView.js";
 import Footer from "../../components/Footer.jsx";
 
 /* Ícones (SVG no lugar dos emojis) */
@@ -255,6 +260,29 @@ function MatchPage({ matches, players, isAdmin, setMatchToEdit }) {
     tactical: {},
   };
 
+  /* Amistoso em vários jogos: campo, cards e elenco mostram só o jogo da aba.
+     "fm" é a partida vista daquele jogo (lances, titulares e goleiro dele). */
+  const multiGame = isFriendly && isMultiGameMatch(match);
+  const gameView = multiGame ? buildGameView(match, selectedGameIndex + 1) : null;
+  const fm = gameView ? gameView.view : match;
+  const slotsOf = (formKey) =>
+    ["FUT4", "FUT5", "FUT6", "FUT7", "FUT8"]
+      .map((g) => FORMATIONS_DATA[g]?.[formKey])
+      .find(Boolean)?.slots || [];
+  const friendlyGameShown = gameView
+    ? {
+        ...currentFriendlyGame,
+        scoreA: gameView.score.a,
+        scoreB: gameView.score.b,
+        tactical: tacticalForGame(
+          match,
+          selectedGameIndex + 1,
+          slotsOf,
+          (i) => match.friendlyGames?.[i],
+        ),
+      }
+    : currentFriendlyGame;
+
   const scoreA =
     match.events?.filter(
       (e) =>
@@ -277,11 +305,11 @@ function MatchPage({ matches, players, isAdmin, setMatchToEdit }) {
      Se a troca foi feita por substituição, o flip de SUB já mostra.
      ------------------------------------------------------------------ */
   const getGkSwap = (teamKey) => {
-    const teamData = teamKey === "B" ? match.teamB : match.teamA;
+    const teamData = teamKey === "B" ? fm.teamB : fm.teamA;
     const startGk = teamData?.goalkeeperId
       ? String(teamData.goalkeeperId)
       : null;
-    const changes = (match.events || []).filter(
+    const changes = (fm.events || []).filter(
       (e) => e.type === "GK_CHANGE" && e.team === teamKey && e.playerInId,
     );
     if (!startGk || changes.length === 0) return null;
@@ -290,7 +318,7 @@ function MatchPage({ matches, players, isAdmin, setMatchToEdit }) {
     const finalGk = String(last.playerInId);
     if (finalGk === startGk) return null;
 
-    const subs = (match.events || []).filter(
+    const subs = (fm.events || []).filter(
       (e) => e.type === "SUB" && e.team === teamKey,
     );
     // Goleiro saiu numa substituição e quem entrou foi pro gol: já é o flip de SUB
@@ -324,7 +352,10 @@ function MatchPage({ matches, players, isAdmin, setMatchToEdit }) {
       const pId = g.playerId;
       const pInfo = players.find((p) => String(p.id) === String(pId));
 
-      let rawName = "Desconhecido";
+      let rawName =
+        pId === "EXTERNO" || pId === "OPONENTE_EXTERNO"
+          ? "Adversário"
+          : "Desconhecido";
 
       if (pInfo) {
         rawName = pInfo.name;
@@ -443,16 +474,16 @@ function MatchPage({ matches, players, isAdmin, setMatchToEdit }) {
     const pObj = players.find((player) => String(player.id) === String(pId));
     if (!pObj) return null;
 
-    const teamData = teamKey === "B" ? match.teamB : match.teamA;
+    const teamData = teamKey === "B" ? fm.teamB : fm.teamA;
     const isTeamGK = String(teamData?.goalkeeperId) === String(pId);
     const isCaptain = String(teamData?.captainId) === String(pId);
 
     const isMVP = mvp && String(pObj.id) === String(mvp.id);
     const pEvents =
-      match.events?.filter((e) => String(e.playerId) === String(pId)) || [];
+      fm.events?.filter((e) => String(e.playerId) === String(pId)) || [];
     const goals = pEvents.filter((e) => e.type === "GOAL").length;
     const assists =
-      match.events?.filter(
+      fm.events?.filter(
         (e) => e.type === "GOAL" && String(e.assistId) === String(pId),
       ).length || 0;
     const ownGoals = pEvents.filter((e) => e.type === "OWN_GOAL").length;
@@ -731,17 +762,17 @@ function MatchPage({ matches, players, isAdmin, setMatchToEdit }) {
   };
 
   const renderSlot = (slot, teamKey, teamPlayersIds) => {
-    const teamData = teamKey === "B" ? match.teamB : match.teamA;
+    const teamData = teamKey === "B" ? fm.teamB : fm.teamA;
     const savedGkId = teamData?.goalkeeperId;
     const savedCapId = teamData?.captainId;
 
     const occupantId = isFriendly
-      ? currentFriendlyGame?.tactical?.[slot.id]
+      ? friendlyGameShown?.tactical?.[slot.id]
       : teamKey === "A"
         ? match.tacticalA?.[slot.id]
         : match.tacticalB?.[slot.id];
 
-    const subEvent = match.events
+    const subEvent = fm.events
       ?.slice()
       .reverse()
       .find(
@@ -1155,9 +1186,9 @@ function MatchPage({ matches, players, isAdmin, setMatchToEdit }) {
 
             {isFriendly ? (
               <FriendlyGameField
-                game={currentFriendlyGame}
+                game={friendlyGameShown}
                 players={players}
-                match={match}
+                match={fm}
                 renderSlot={renderSlot}
                 isAdmin={isAdmin}
                 onFormationChange={handleFriendlyFormationChange}

@@ -90,6 +90,7 @@ function TimelineItem({ e, score, playersById, onEditMinute, onRemove }) {
    LINHA DO TEMPO
    ========================================================================== */
 export default function MatchTimeline({
+  title = "Linha do tempo",
   events,
   playersById,
   teamA,
@@ -131,7 +132,7 @@ export default function MatchTimeline({
     <div className="am-panel">
       <div className="am-panel-head">
         <span className="am-kicker">LANCE A LANCE</span>
-        <h2>Linha do tempo</h2>
+        <h2>{title}</h2>
       </div>
 
       <div className="amt-teams">

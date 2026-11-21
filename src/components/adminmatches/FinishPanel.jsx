@@ -1,4 +1,18 @@
 import React from "react";
+import { scorersOf } from "./adminMatchesUtils";
+
+const ScorerList = ({ list }) =>
+  list.length ? (
+    list.map((s) => (
+      <span key={`${s.name}${s.og}`}>
+        {s.name}
+        {s.goals > 1 ? ` (${s.goals})` : ""}
+        {s.og ? " GC" : ""}
+      </span>
+    ))
+  ) : (
+    <span className="am-muted">–</span>
+  );
 
 /**
  * Etapa "Fim": resultado, gol de ouro, goleiros e checklist antes de salvar.
@@ -19,6 +33,7 @@ export default function FinishPanel({
   checklist,
   onGoStep,
   eventsCount,
+  games = null,
 }) {
   const names = { A: teamA.name || "Time A", B: teamB.name || "Time B" };
   const how = {
@@ -52,6 +67,38 @@ export default function FinishPanel({
         </p>
         <small className="am-muted">{eventsCount} lances registrados</small>
       </div>
+
+      {/* JOGOS (amistoso em vários jogos) */}
+      {games && (
+        <>
+          <label className="am-label">Jogo a jogo</label>
+          <div className="am-games-sum">
+            {games.map((g) => (
+              <div key={g.n} className="am-games-sum-row">
+                <span className="am-games-sum-n">Jogo {g.n}</span>
+                <div className="am-games-sum-side">
+                  <ScorerList list={scorersOf(g.events, "A", playersById)} />
+                </div>
+                <b
+                  className={
+                    g.a > g.b ? "win-a" : g.b > g.a ? "win-b" : "is-draw"
+                  }
+                >
+                  {g.a} × {g.b}
+                </b>
+                <div className="am-games-sum-side am-games-sum-b">
+                  <ScorerList list={scorersOf(g.events, "B", playersById)} />
+                </div>
+              </div>
+            ))}
+          </div>
+          <p className="am-hint">
+            Jogos ganhos: {names.A} {games.filter((g) => g.a > g.b).length} ×{" "}
+            {games.filter((g) => g.b > g.a).length} {names.B}. O placar da
+            partida é a soma dos gols.
+          </p>
+        </>
+      )}
 
       {/* GOL DE OURO */}
       <label className="am-label">⚡ Gol de ouro</label>

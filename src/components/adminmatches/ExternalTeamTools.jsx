@@ -27,10 +27,6 @@ export default function ExternalTeamTools({
   }, [events]);
 
   const add = (type) => {
-    if (!name.trim()) {
-      setError("Digite o nome do jogador.");
-      return;
-    }
     onAddEvent(type, name.trim(), type === "GOAL" ? assist.trim() || null : null);
     setName("");
     setAssist("");
@@ -41,11 +37,11 @@ export default function ExternalTeamTools({
 
   return (
     <div className="amx-ext">
-      <label className="am-label">🧤 Goleiro titular do adversário</label>
+      <label className="am-label">Goleiro titular do adversário (opcional)</label>
       <div className="am-inline">
         <input
           className="am-input"
-          placeholder="Nome do goleiro"
+          placeholder="Não sabe? Pode deixar vazio"
           value={team.externalGoalkeeperName || ""}
           onChange={(e) => onSetGkName(e.target.value)}
         />
@@ -57,9 +53,12 @@ export default function ExternalTeamTools({
       <div className="am-divider" />
 
       <label className="am-label">Lance do adversário</label>
+      <p className="am-hint">
+        O nome é opcional: sem nome o lance aparece como "Jogador adversário".
+      </p>
       <input
         className="am-input"
-        placeholder="Nome do jogador"
+        placeholder="Nome ou camisa (opcional)"
         list={listId}
         value={name}
         onChange={(e) => setName(e.target.value)}
@@ -102,7 +101,7 @@ export default function ExternalTeamTools({
               {e.type === "OWN_GOAL" && "⚠️"}
               {e.type === "YELLOW" && "🟨"}
               {e.type === "RED" && "🟥"}
-              {e.type === "GK_CHANGE" && "🧤"} {e.externalName}
+              {e.type === "GK_CHANGE" && "🧤"} {e.externalName || "Sem nome"}
               {e.type === "GOAL" && e.assistId && <small> · 🎯 {e.assistId}</small>}
               <button type="button" onClick={() => onRemoveEvent(e.id)} aria-label="Remover">
                 ✕
