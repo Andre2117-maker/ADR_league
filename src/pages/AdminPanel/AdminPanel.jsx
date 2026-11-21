@@ -12,6 +12,11 @@ import {
 } from "firebase/firestore";
 import dadosIniciais from "../../dados_iniciais.json";
 import PlayerButtons from "./PlayerButtons/PlayerButtons";
+import {
+  fotoAnonimaDe,
+  ehFotoAnonima,
+  camposAnonimosPara,
+} from "../../utils/fotoAnonima";
 
 /* ==========================================================
    O QUE FICA AQUI x O QUE FICA NO ADMIN DO JOGADOR
@@ -47,7 +52,7 @@ const matchesFilter = (p, filter) => {
     case "anon":
       return Boolean(p.isAnonymous);
     case "nophoto":
-      return !p.photo || !p.photoIDR1;
+      return ehFotoAnonima(p.photo) || ehFotoAnonima(p.photoIDR1);
     case "nonumber":
       return p.number === "" || p.number === undefined || p.number === null;
     default:
@@ -67,6 +72,7 @@ const ADM_ICO = {
   eye: "M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12zM12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6z",
   eyeOff: "M3 3l18 18M10.6 6c.5-.1.9-.1 1.4-.1C18 5.9 21.5 12 21.5 12a17 17 0 0 1-2.9 3.6M6.5 7.2A16 16 0 0 0 2.5 12S6 18.5 12 18.5c1.6 0 3-.4 4.3-1M9.9 9.9a3 3 0 0 0 4.2 4.2",
   trash: "M4.5 7h15M9.5 7V4.5h5V7M6.5 7l1 13h9l1-13M10 11v5.5M14 11v5.5",
+  user: "M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM4.5 20.5c.8-3.8 3.8-6 7.5-6s6.7 2.2 7.5 6",
 };
 const AdmIco = ({ n }) => (
   <svg className="adm-ico" viewBox="0 0 24 24" aria-hidden="true">
@@ -143,9 +149,9 @@ function AdminPanel({ players, matches }) {
         manualGoals: 0,
         manualAssists: 0,
         titlesADR: 0,
-        photo: "",
-        photoIDR1: "",
-        photoIDR2: "",
+        photo: fotoAnonimaDe(newGender),
+        photoIDR1: fotoAnonimaDe(newGender),
+        photoIDR2: fotoAnonimaDe(newGender),
         clubRole: "",
         number: "",
         numberIDR: "",
@@ -178,7 +184,12 @@ function AdminPanel({ players, matches }) {
 
   const handleUpdateProfile = async (id, field, value) => {
     try {
-      await updateDoc(doc(db, "players", id), { [field]: value });
+      let extra = {};
+      if (field === "gender") {
+        const p = players.find((x) => x.id === id);
+        if (p) extra = camposAnonimosPara(p, value);
+      }
+      await updateDoc(doc(db, "players", id), { [field]: value, ...extra });
     } catch (err) {
       console.error(err);
     }
@@ -212,6 +223,34 @@ function AdminPanel({ players, matches }) {
     } catch (err) {
       console.error(err);
       alert("Erro na migração.");
+    }
+  };
+
+  /* jogadores que estão sem foto (ou com a anônima do gênero errado) */
+  const semFotoCerta = useMemo(
+    () =>
+      players.filter((p) => Object.keys(camposAnonimosPara(p)).length > 0),
+    [players],
+  );
+
+  const preencherFotosAnonimas = async () => {
+    if (semFotoCerta.length === 0) return;
+    if (
+      !window.confirm(
+        `Colocar a foto anônima (masculina ou feminina) em ${semFotoCerta.length} jogador(es) sem foto?\nFotos de verdade não são alteradas.`,
+      )
+    )
+      return;
+    const batch = writeBatch(db);
+    semFotoCerta.forEach((p) => {
+      batch.update(doc(db, "players", p.id), camposAnonimosPara(p));
+    });
+    try {
+      await batch.commit();
+      alert("Fotos anônimas preenchidas!");
+    } catch (err) {
+      console.error(err);
+      alert("Erro ao salvar no banco.");
     }
   };
 
@@ -367,6 +406,14 @@ function AdminPanel({ players, matches }) {
             partidas e jogadores de uma vez.
           </p>
           <div className="adm-tools-actions">
+            <button
+              onClick={preencherFotosAnonimas}
+              disabled={semFotoCerta.length === 0}
+              title="Coloca a silhueta masculina ou feminina em quem está sem foto"
+            >
+              <AdmIco n="user" /> Preencher fotos anônimas (
+              {semFotoCerta.length})
+            </button>
             <button onClick={handleMigrateJSON}>
               <AdmIco n="upload" /> Migrar JSON
             </button>
