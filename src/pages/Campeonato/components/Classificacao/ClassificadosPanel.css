@@ -1,0 +1,443 @@
+/* ==========================================================================
+   ABA CLASSIFICAÇÃO (regra em palavras, classificados, melhores, repescagem)
+   Usa as variáveis --cp-* da página, então já segue os 4 temas.
+   Cores das vias: --cl-direto, --cl-melhor, --cl-rep, --cl-conv.
+   ========================================================================== */
+.cl-wrap {
+  --cl-direto: var(--cp-accent);
+  --cl-melhor: #c0c6cf;
+  --cl-rep: #e8a33d;
+  --cl-conv: #7cc4ff;
+
+  width: 100%;
+  max-width: 1100px;
+  margin: 0 auto;
+  display: grid;
+  gap: 22px;
+  color: var(--cp-fg);
+}
+
+.cl-wrap .cp-ico {
+  width: 14px;
+  height: 14px;
+  flex-shrink: 0;
+}
+
+.cl-kicker {
+  display: block;
+  color: var(--cp-muted);
+  font-size: 0.6rem;
+  font-weight: 900;
+  letter-spacing: 2.4px;
+  text-transform: uppercase;
+}
+
+/* ---------- a regra ---------- */
+.cl-rule {
+  position: relative;
+  padding: 22px 24px;
+  background: var(--cp-bg);
+  border: 1px solid var(--cp-line);
+  border-left: 3px solid var(--cp-accent);
+}
+
+.cl-rule-title {
+  margin: 8px 0 14px;
+  color: var(--cp-fg);
+  font-size: clamp(1.05rem, 2.6vw, 1.45rem);
+  font-weight: 900;
+  font-style: italic;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+  line-height: 1.2;
+}
+
+.cl-rule-title span {
+  color: var(--cp-accent);
+  white-space: nowrap;
+}
+
+.cl-rule-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: 8px;
+}
+
+.cl-rule-list li {
+  position: relative;
+  padding-left: 16px;
+  color: var(--cp-muted);
+  font-size: 0.84rem;
+  line-height: 1.5;
+}
+
+.cl-rule-list li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.62em;
+  width: 6px;
+  height: 6px;
+  background: var(--cp-accent);
+}
+
+.cl-rule-list b {
+  color: var(--cp-fg);
+}
+
+.cl-alert {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 14px 0 0;
+  padding: 9px 12px;
+  border: 1px solid var(--cp-bad, #ff5252);
+  color: var(--cp-fg);
+  font-size: 0.78rem;
+}
+
+.cl-alert .cp-ico {
+  color: var(--cp-bad, #ff5252);
+}
+
+.cl-go {
+  display: inline-flex !important;
+  align-items: center;
+  gap: 6px;
+  margin-top: 16px;
+  padding: 0 !important;
+  background: none !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  color: var(--cp-accent) !important;
+  font: inherit;
+  font-size: 0.68rem;
+  font-weight: 900;
+  letter-spacing: 1.6px;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+
+/* ---------- blocos ---------- */
+.cl-block {
+  padding: 20px 22px 22px;
+  background: var(--cp-bg);
+  border: 1px solid var(--cp-line);
+}
+
+.cl-block-head {
+  margin-bottom: 16px;
+}
+
+.cl-block-head h3 {
+  margin: 6px 0 4px;
+  color: var(--cp-fg);
+  font-size: 1.05rem;
+  font-weight: 900;
+  font-style: italic;
+  letter-spacing: 0.6px;
+  text-transform: uppercase;
+}
+
+.cl-block-head p {
+  margin: 0;
+  color: var(--cp-muted);
+  font-size: 0.78rem;
+}
+
+/* ---------- lista de classificados ---------- */
+.cl-seeds {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 8px;
+}
+
+.cl-seed {
+  --via: var(--cl-direto);
+  display: grid;
+  grid-template-columns: 34px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 10px;
+  min-height: 52px;
+  padding: 6px 10px 6px 0;
+  border: 1px solid var(--cp-line);
+  border-left: 3px solid var(--via);
+  background: var(--cp-hover);
+}
+
+.cl-seed.via-melhor {
+  --via: var(--cl-melhor);
+}
+
+.cl-seed.via-repescagem {
+  --via: var(--cl-rep);
+}
+
+.cl-seed.via-convidado {
+  --via: var(--cl-conv);
+}
+
+.cl-seed.is-pending {
+  border-style: dashed;
+  border-left-style: solid;
+  background: transparent;
+}
+
+.cl-seed.is-pending b {
+  color: var(--cp-muted);
+  font-style: italic;
+}
+
+.cl-seed.is-cut {
+  opacity: 0.45;
+}
+
+.cl-seed-n {
+  text-align: center;
+  color: var(--via);
+  font-size: 1rem;
+  font-weight: 900;
+  font-style: italic;
+}
+
+.cl-seed-info {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.cl-seed-info b {
+  color: var(--cp-fg);
+  font-size: 0.86rem;
+  font-weight: 800;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.cl-seed-info small {
+  color: var(--cp-muted);
+  font-size: 0.64rem;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.cl-seed-tags {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 3px;
+}
+
+.cl-tag {
+  padding: 1px 6px;
+  border: 1px solid currentColor;
+  color: var(--cl-direto);
+  font-size: 0.5rem;
+  font-style: normal;
+  font-weight: 900;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.cl-tag.via-melhor {
+  color: var(--cl-melhor);
+}
+
+.cl-tag.via-repescagem {
+  color: var(--cl-rep);
+}
+
+.cl-tag.via-convidado {
+  color: var(--cl-conv);
+}
+
+.cl-tag.is-bye {
+  color: var(--cp-on-accent);
+  background: var(--cp-accent);
+  border-color: var(--cp-accent);
+}
+
+/* ---------- ranking dos melhores ---------- */
+.cl-table-scroll {
+  overflow-x: auto;
+}
+
+.cl-table {
+  width: 100%;
+  min-width: 480px;
+  border-collapse: collapse;
+  font-size: 0.8rem;
+}
+
+.cl-table th {
+  padding: 9px 8px;
+  border-bottom: 1px solid var(--cp-line);
+  color: var(--cp-muted);
+  font-size: 0.58rem;
+  font-weight: 900;
+  letter-spacing: 1.4px;
+  text-align: center;
+  text-transform: uppercase;
+}
+
+.cl-table td {
+  padding: 10px 8px;
+  border-bottom: 1px solid var(--cp-line);
+  color: var(--cp-fg);
+  text-align: center;
+}
+
+.cl-table .cl-th-team,
+.cl-table .cl-td-team {
+  text-align: left;
+  font-weight: 800;
+}
+
+.cl-td-pts {
+  font-weight: 900;
+}
+
+.cl-table tr.is-in td:first-child {
+  box-shadow: inset 3px 0 0 var(--cl-melhor);
+  color: var(--cl-melhor);
+  font-weight: 900;
+}
+
+.cl-table tr.is-outside td {
+  color: var(--cp-muted);
+}
+
+/* linha de corte */
+.cl-table tr.is-cutline td {
+  border-bottom: 2px dashed var(--cp-accent);
+}
+
+/* ---------- repescagem ---------- */
+.cl-rep-grid {
+  max-width: none;
+  display: grid !important;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 14px;
+  align-items: start;
+}
+
+.cl-note {
+  margin: 0;
+  color: var(--cp-muted);
+  font-size: 0.78rem;
+}
+
+.cl-note b {
+  color: var(--cp-fg);
+}
+
+@media (max-width: 560px) {
+  .cl-rule,
+  .cl-block {
+    padding: 16px 14px;
+  }
+
+  .cl-seeds {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ==========================================================================
+   IDR: jornal (preto e branco, réguas grossas)
+   ========================================================================== */
+.theme-idr .cl-wrap {
+  --cl-melhor: #555555;
+  --cl-rep: #8a8a8a;
+  --cl-conv: #000000;
+}
+
+.theme-idr .cl-rule,
+.theme-idr .cl-block {
+  border: 2px solid #000;
+  box-shadow: 6px 6px 0 #d6d6d0;
+}
+
+.theme-idr .cl-rule {
+  border-left-width: 8px;
+}
+
+.theme-idr .cl-seed {
+  background: #fff;
+}
+
+.theme-idr .cl-rep-grid {
+  background: transparent;
+}
+
+/* ==========================================================================
+   CLASSIC: figurinhas (cantos arredondados, rosa/roxo)
+   ========================================================================== */
+body.theme-classic .cl-wrap {
+  --cl-melhor: #b18cff;
+  --cl-rep: #ffb347;
+  --cl-conv: #6fd3ff;
+}
+
+body.theme-classic .cl-rule,
+body.theme-classic .cl-block {
+  border: 2px solid rgba(255, 138, 165, 0.4);
+  border-radius: 12px;
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.45);
+}
+
+body.theme-classic .cl-rule {
+  border-left: 2px solid rgba(255, 138, 165, 0.4);
+  background:
+    radial-gradient(circle at 0% 0%, rgba(236, 68, 112, 0.22), transparent 55%),
+    var(--cp-bg);
+}
+
+body.theme-classic .cl-seed {
+  border-radius: 8px;
+}
+
+body.theme-classic .cl-tag {
+  border-radius: 99px;
+}
+
+/* ==========================================================================
+   AERO: vidro azul com pontas
+   ========================================================================== */
+body.theme-aero .cl-wrap {
+  --cl-melhor: #e6fbff;
+  --cl-rep: #ffd76a;
+  --cl-conv: #b9ffda;
+}
+
+body.theme-aero .cl-rule,
+body.theme-aero .cl-block {
+  background: var(--cp-glass, var(--cp-bg));
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.45),
+    0 14px 30px rgba(3, 42, 77, 0.35);
+}
+
+body.theme-aero .cl-rule-title,
+body.theme-aero .cl-block-head h3 {
+  font-style: normal;
+  text-shadow: 0 1px 2px rgba(0, 40, 80, 0.5);
+}
+
+body.theme-aero .cl-seed {
+  background: rgba(255, 255, 255, 0.08);
+  border-color: rgba(255, 255, 255, 0.25);
+}
+
+body.theme-aero .cl-seed-n {
+  font-style: normal;
+}

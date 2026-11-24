@@ -1,0 +1,1543 @@
+/* ==========================================================================
+   1. ESTRUTURA GERAL, BARRA ADMIN E FILTRO MOBILE (DESIGN SHARP ADR)
+   ========================================================================== */
+.bkt-outer-wrapper {
+  --bkt-bg: #050505;
+  --bkt-card-bg: #08080a;
+  --bkt-header-bg: #0c0c0f;
+  --bkt-line: #1f1f24;
+  --bkt-line-strong: #2e2e36;
+  --bkt-gold: #d4af37;
+  --bkt-gold-soft: rgba(212, 175, 55, 0.14);
+  --bkt-win: #16a34a;
+  --bkt-lose: #dc2626;
+  --bkt-text: #ffffff;
+  --bkt-muted: #6b7280;
+
+  width: 100%;
+  max-width: 1440px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  font-family:
+    "Inter",
+    -apple-system,
+    BlinkMacSystemFont,
+    sans-serif;
+}
+
+/* Barra discreta de dicas de atalho para Admin */
+.bkt-admin-hint-bar {
+  width: 100%;
+  max-width: 900px;
+  margin-bottom: 18px;
+  padding: 8px 16px;
+  background: #08080a;
+  border: 1px solid var(--bkt-line);
+  border-left: 3px solid var(--bkt-gold);
+  color: #9ca3af;
+  font-size: 0.68rem;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  text-align: center;
+  box-sizing: border-box;
+}
+
+.bkt-admin-hint-bar strong {
+  color: var(--bkt-gold);
+}
+
+.bkt-admin-hint-bar kbd {
+  display: inline-block;
+  padding: 1px 5px;
+  margin: 0 2px;
+  background: #141418;
+  border: 1px solid #333;
+  color: #fff;
+  font-family: monospace;
+  font-size: 0.68rem;
+}
+
+/* Barra de filtro rápido (Estilo Abas Quadradas igual "2026 PEBARIANOS CUP") */
+.bkt-mobile-nav {
+  display: none;
+  gap: 0;
+  width: 100%;
+  overflow-x: auto;
+  margin-bottom: 18px;
+  border: 1px solid var(--bkt-line);
+  background: #050505;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+}
+
+.bkt-mobile-nav::-webkit-scrollbar {
+  display: none;
+}
+
+.bkt-mob-pill {
+  flex: 1;
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  background: #070709;
+  border: none;
+  border-right: 1px solid var(--bkt-line);
+  border-bottom: 2px solid transparent;
+  color: var(--bkt-muted);
+  padding: 11px 16px;
+  border-radius: 0;
+  font-size: 0.68rem;
+  font-weight: 900;
+  text-transform: uppercase;
+  letter-spacing: 1.5px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.bkt-mob-pill:last-child {
+  border-right: none;
+}
+
+.bkt-pill-sq {
+  width: 5px;
+  height: 5px;
+  background: #333;
+  display: inline-block;
+}
+
+.bkt-mob-pill.active {
+  background: linear-gradient(
+    180deg,
+    rgba(212, 175, 55, 0.14) 0%,
+    #070709 100%
+  );
+  color: #ffffff;
+  border-bottom-color: var(--bkt-gold);
+}
+
+.bkt-mob-pill.active .bkt-pill-sq {
+  background: var(--bkt-gold);
+  box-shadow: 0 0 6px var(--bkt-gold);
+}
+
+/* ==========================================================================
+   2. ÁRVORE DO CHAVEAMENTO E COLUNAS
+   ========================================================================== */
+.bkt-tree-scroll {
+  width: 100%;
+  overflow-x: auto;
+  padding: 10px 10px 44px;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: thin;
+  scrollbar-color: var(--bkt-gold) #0a0a0c;
+}
+
+.bkt-tree-board {
+  display: flex;
+  align-items: stretch;
+  justify-content: center;
+  gap: 54px;
+  min-width: max-content;
+  margin: 0 auto;
+}
+
+.bkt-round-col {
+  display: flex;
+  flex-direction: column;
+  width: 288px;
+  flex-shrink: 0;
+  position: relative;
+}
+
+/* Cabeçalhos das Colunas (Tipografia Itálica Pesada igual "CLASSIFICAÇÃO GERAL") */
+.bkt-col-header {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 4px;
+  margin-bottom: 24px;
+  padding: 12px 10px;
+  background: #08080a;
+  border: 1px solid var(--bkt-line);
+  position: relative;
+}
+
+.bkt-col-header::after {
+  content: "";
+  position: absolute;
+  bottom: -1px;
+  left: 15%;
+  right: 15%;
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(212, 175, 55, 0.45),
+    transparent
+  );
+}
+
+.bkt-col-kicker {
+  font-size: 0.56rem;
+  font-weight: 700;
+  letter-spacing: 3px;
+  color: var(--bkt-muted);
+  text-transform: uppercase;
+}
+
+.bkt-col-title {
+  font-size: 0.92rem;
+  font-weight: 900;
+  font-style: italic;
+  letter-spacing: 2px;
+  color: #ffffff;
+  text-transform: uppercase;
+}
+
+.bkt-header-final {
+  border-color: rgba(212, 175, 55, 0.4);
+  background:
+    radial-gradient(
+      80% 100% at 50% 0%,
+      rgba(212, 175, 55, 0.14),
+      transparent 75%
+    ),
+    #08080a;
+}
+
+.bkt-header-final .bkt-col-title {
+  color: var(--bkt-gold);
+}
+
+.bkt-col-body {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-around;
+  flex: 1;
+  gap: 28px;
+}
+
+/* ==========================================================================
+   3. GEOMETRIA DAS LINHAS CONECTORAS (ÂNGULOS RETOS / SHARP)
+   ========================================================================== */
+.bkt-pair {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-around;
+  gap: 22px;
+  flex: 1;
+  position: relative;
+}
+
+/* Forqueta Quadrada saindo da direita do Par */
+.bkt-round-col.has-next-col .bkt-pair::after {
+  content: "";
+  position: absolute;
+  right: -27px;
+  top: 25%;
+  bottom: 25%;
+  width: 27px;
+  border-top: 1px solid var(--bkt-line-strong);
+  border-bottom: 1px solid var(--bkt-line-strong);
+  border-right: 1px solid var(--bkt-line-strong);
+  border-radius: 0;
+  pointer-events: none;
+  z-index: 1;
+  transition: border-color 0.25s ease;
+}
+
+/* Linha horizontal saindo do meio da Forqueta até a próxima fase */
+.bkt-round-col.has-next-col .bkt-pair::before {
+  content: "";
+  position: absolute;
+  right: -54px;
+  top: 50%;
+  width: 27px;
+  height: 1px;
+  background: var(--bkt-line-strong);
+  transform: translateY(-50%);
+  pointer-events: none;
+  z-index: 1;
+  transition: background-color 0.25s ease;
+}
+
+/* Quando o par já tem vencedor definido, as linhas acendem em Dourado */
+.bkt-round-col.has-next-col .bkt-pair.pair-active::after {
+  border-color: var(--bkt-gold);
+}
+
+.bkt-round-col.has-next-col .bkt-pair.pair-active::before {
+  background: var(--bkt-gold);
+  box-shadow: 0 0 8px rgba(212, 175, 55, 0.4);
+}
+
+/* ==========================================================================
+   4. CARD DO CONFRONTO (ESTILO TABELA CLASSIFICAÇÃO GERAL)
+   ========================================================================== */
+.bkt-card {
+  background: var(--bkt-card-bg);
+  border: 1px solid var(--bkt-line);
+  border-radius: 0;
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.65);
+  overflow: hidden;
+  position: relative;
+  z-index: 2;
+  transition:
+    border-color 0.2s ease,
+    box-shadow 0.2s ease,
+    transform 0.2s ease;
+}
+
+.bkt-card:hover {
+  border-color: #383842;
+}
+
+.bkt-card.bkt-card-highlighted {
+  border-color: var(--bkt-gold);
+  box-shadow: 0 0 22px rgba(212, 175, 55, 0.2);
+}
+
+.bkt-card.bkt-card-dirty {
+  border-color: rgba(212, 175, 55, 0.6);
+}
+
+.bkt-card.bkt-card-final {
+  border-color: rgba(212, 175, 55, 0.55);
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.8);
+}
+
+/* Topo do Card */
+.bkt-card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 7px 11px;
+  background: var(--bkt-header-bg);
+  border-bottom: 1px solid var(--bkt-line);
+}
+
+.bkt-header-left {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.bkt-square-dot {
+  width: 5px;
+  height: 5px;
+  background: var(--bkt-gold);
+  display: inline-block;
+}
+
+.bkt-match-code {
+  font-size: 0.62rem;
+  font-weight: 800;
+  letter-spacing: 2px;
+  color: #9ca3af;
+  text-transform: uppercase;
+}
+
+.bkt-header-right {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.bkt-dirty-badge {
+  font-size: 0.54rem;
+  font-weight: 900;
+  letter-spacing: 1px;
+  color: var(--bkt-gold);
+}
+
+.bkt-quick-tools {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+}
+
+.bkt-tool-btn {
+  width: 20px;
+  height: 20px;
+  padding: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: transparent;
+  border: 1px solid #26262e;
+  color: #888;
+  font-size: 0.68rem;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.bkt-tool-btn:hover,
+.bkt-tool-btn.active {
+  border-color: var(--bkt-gold);
+  color: var(--bkt-gold);
+  background: rgba(212, 175, 55, 0.1);
+}
+
+.bkt-tool-btn.bkt-tool-danger:hover {
+  border-color: var(--bkt-lose);
+  color: var(--bkt-lose);
+  background: rgba(220, 38, 38, 0.1);
+}
+
+.bkt-status-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 0;
+  background: var(--bkt-win);
+  box-shadow: 0 0 6px var(--bkt-win);
+}
+
+/* Corpo das Equipes (Linhas divisórias estilo Tabela de Classificação) */
+.bkt-teams-body {
+  display: flex;
+  flex-direction: column;
+  padding: 0;
+  gap: 0;
+}
+
+.bkt-team-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 9px 11px;
+  background: #08080a;
+  border-bottom: 1px solid #141418;
+  position: relative;
+  transition: background 0.15s ease;
+}
+
+.bkt-team-row:last-child {
+  border-bottom: none;
+}
+
+.bkt-team-row.is-hovered-team {
+  background: rgba(212, 175, 55, 0.14) !important;
+}
+
+.bkt-team-info {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  flex: 1;
+  min-width: 0;
+}
+
+/* Barra vertical lateral igual ao Top 3 da Classificação Geral */
+.bkt-team-indicator {
+  width: 3px;
+  height: 18px;
+  border-radius: 0;
+  background: #232329;
+  flex-shrink: 0;
+}
+
+.bkt-team-name {
+  color: #f3f4f6;
+  font-size: 0.82rem;
+  font-weight: 800;
+  letter-spacing: 0.4px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.bkt-team-name.is-tbd {
+  color: #52525b;
+  font-style: italic;
+  font-weight: 600;
+}
+
+/* Select do Admin */
+.bkt-team-select {
+  width: 100%;
+  background: #0f0f13;
+  color: #ffffff;
+  border: 1px solid #27272f;
+  padding: 5px 8px;
+  border-radius: 0;
+  font-weight: 700;
+  font-size: 0.76rem;
+  outline: none;
+  cursor: pointer;
+}
+
+.bkt-team-select:focus {
+  border-color: var(--bkt-gold);
+}
+
+/* Placar (Input Admin e Pill Visitante Quadrados) */
+.bkt-score-input {
+  width: 46px;
+  height: 28px;
+  text-align: center;
+  background: #040405;
+  color: #ffffff;
+  border: 1px solid #27272f;
+  border-radius: 0;
+  font-weight: 900;
+  font-size: 0.84rem;
+  font-family: "Inter", monospace;
+  font-variant-numeric: tabular-nums;
+  text-transform: uppercase;
+  flex-shrink: 0;
+  padding: 0 2px;
+}
+
+.bkt-score-input:focus {
+  border-color: var(--bkt-gold);
+  outline: none;
+}
+
+.bkt-score-pill {
+  min-width: 34px;
+  height: 26px;
+  padding: 0 7px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: #040405;
+  border: 1px solid #1f1f24;
+  border-radius: 0;
+  color: #71717a;
+  font-weight: 900;
+  font-size: 0.82rem;
+  font-family: "Inter", monospace;
+  font-variant-numeric: tabular-nums;
+  flex-shrink: 0;
+}
+
+/* ==========================================================================
+   5. ESTADOS DE VENCEDOR E PERDEDOR (CORES DA TABELA: DOURADO, VERDE E VERMELHO)
+   ========================================================================== */
+.bkt-team-row.is-winner {
+  background: linear-gradient(
+    90deg,
+    rgba(212, 175, 55, 0.12) 0%,
+    rgba(8, 8, 10, 0.95) 100%
+  );
+}
+
+.bkt-team-row.is-winner .bkt-team-indicator {
+  background: var(--bkt-gold);
+  box-shadow: 0 0 8px rgba(212, 175, 55, 0.6);
+}
+
+.bkt-team-row.is-winner .bkt-team-name {
+  color: var(--bkt-gold);
+  font-weight: 900;
+}
+
+.bkt-team-row.is-loser {
+  opacity: 0.55;
+}
+
+/* Placar Vencedor em Verde e Perdedor em Vermelho (igual colunas V e D da tabela) */
+.bkt-score-input.score-win,
+.bkt-score-pill.score-win {
+  color: #22c55e;
+  border-color: rgba(34, 197, 94, 0.45);
+  background: rgba(34, 197, 94, 0.1);
+}
+
+.bkt-score-input.score-lose,
+.bkt-score-pill.score-lose {
+  color: #ef4444;
+  border-color: rgba(239, 68, 68, 0.3);
+  background: rgba(239, 68, 68, 0.06);
+}
+
+/* ==========================================================================
+   6. GRANDE FINAL, TROFÉU E BANNER DO CAMPEÃO
+   ========================================================================== */
+.bkt-final-showcase {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+}
+
+.bkt-trophy-pedestal {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin-bottom: 16px;
+}
+
+.bkt-trophy-pedestal::before {
+  content: "";
+  position: absolute;
+  width: 110px;
+  height: 110px;
+  background: radial-gradient(
+    circle,
+    rgba(212, 175, 55, 0.25) 0%,
+    transparent 70%
+  );
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+.bkt-trophy-img {
+  width: 72px;
+  height: auto;
+  position: relative;
+  z-index: 1;
+  filter: drop-shadow(0 10px 20px rgba(0, 0, 0, 0.85));
+}
+
+.bkt-final-showcase .bkt-card {
+  width: 100%;
+}
+
+.bkt-champion-banner {
+  margin: 0;
+  padding: 12px 14px;
+  border-top: 1px solid rgba(212, 175, 55, 0.4);
+  background:
+    radial-gradient(
+      90% 100% at 50% 0%,
+      rgba(212, 175, 55, 0.22),
+      transparent 80%
+    ),
+    #060608;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 3px;
+}
+
+.bkt-champ-label {
+  font-size: 0.58rem;
+  font-weight: 900;
+  letter-spacing: 2.5px;
+  color: var(--bkt-gold);
+}
+
+.bkt-champ-team {
+  font-size: 1rem;
+  font-weight: 900;
+  font-style: italic;
+  letter-spacing: 1px;
+  color: #ffffff;
+  text-transform: uppercase;
+}
+
+/* ==========================================================================
+   7. RODAPÉ DE AÇÕES DO CARD E GAVETA DE LINK (BOTÕES QUADRADOS)
+   ========================================================================== */
+.bkt-card-footer {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 8px;
+  background: #060608;
+  border-top: 1px solid var(--bkt-line);
+}
+
+.bkt-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  height: 29px;
+  border-radius: 0;
+  font-size: 0.66rem;
+  font-weight: 900;
+  letter-spacing: 1.4px;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+/* Botão igual ao botão ativo "FASE DE GRUPOS" do seu print */
+.bkt-btn-details {
+  width: 100%;
+  background: var(--bkt-gold);
+  color: #000000;
+  border: 1px solid var(--bkt-gold);
+}
+
+.bkt-btn-details:hover {
+  filter: brightness(1.1);
+}
+
+.bkt-admin-controls {
+  display: flex;
+  gap: 6px;
+  width: 100%;
+}
+
+.bkt-btn-link {
+  flex: 1;
+  background: #0b0b0e;
+  color: #9ca3af;
+  border: 1px solid #26262e;
+}
+
+.bkt-btn-link:hover,
+.bkt-btn-link.active,
+.bkt-btn-link.has-link {
+  border-color: var(--bkt-gold);
+  color: var(--bkt-gold);
+}
+
+.bkt-btn-save {
+  flex: 1;
+  background: #0b0b0e;
+  color: #22c55e;
+  border: 1px solid rgba(34, 197, 94, 0.35);
+}
+
+.bkt-btn-save.is-dirty {
+  background: rgba(212, 175, 55, 0.16);
+  color: var(--bkt-gold);
+  border-color: var(--bkt-gold);
+}
+
+.bkt-btn-save:hover:not(:disabled) {
+  background: var(--bkt-gold);
+  border-color: var(--bkt-gold);
+  color: #000000;
+}
+
+/* Gaveta Inline de Linkar */
+.bkt-link-drawer {
+  display: flex;
+  gap: 5px;
+  padding: 8px;
+  background: #040405;
+  border-top: 1px dashed rgba(212, 175, 55, 0.4);
+}
+
+.bkt-link-input {
+  flex: 1;
+  min-width: 0;
+  height: 26px;
+  background: #0b0b0e;
+  border: 1px solid #27272f;
+  border-radius: 0;
+  color: #fff;
+  font-size: 0.72rem;
+  padding: 0 8px;
+  outline: none;
+}
+
+.bkt-link-input:focus {
+  border-color: var(--bkt-gold);
+}
+
+.bkt-link-drawer-actions {
+  display: flex;
+  gap: 4px;
+}
+
+.bkt-drawer-ok {
+  background: var(--bkt-gold);
+  color: #000;
+  border: none;
+  border-radius: 0;
+  padding: 0 10px;
+  font-size: 0.68rem;
+  font-weight: 900;
+  cursor: pointer;
+}
+
+.bkt-drawer-cancel {
+  background: transparent;
+  color: #888;
+  border: 1px solid #27272f;
+  border-radius: 0;
+  padding: 0 8px;
+  font-size: 0.68rem;
+  cursor: pointer;
+}
+
+/* ==========================================================================
+   8. RESPONSIVIDADE CELULAR (MOBILE)
+   ========================================================================== */
+@media (max-width: 768px) {
+  .bkt-admin-hint-bar {
+    display: none;
+  }
+
+  .bkt-mobile-nav {
+    display: flex;
+  }
+
+  .bkt-tree-board {
+    gap: 36px;
+    justify-content: flex-start;
+  }
+
+  .bkt-round-col {
+    width: 260px;
+  }
+
+  .bkt-round-col.has-next-col .bkt-pair::after {
+    right: -18px;
+    width: 18px;
+  }
+
+  .bkt-round-col.has-next-col .bkt-pair::before {
+    right: -36px;
+    width: 18px;
+  }
+
+  .bkt-tree-scroll.is-filtered-mobile .bkt-tree-board {
+    min-width: 100%;
+    justify-content: center;
+  }
+
+  .bkt-tree-scroll.is-filtered-mobile .bkt-round-col {
+    width: 100%;
+    max-width: 420px;
+  }
+
+  .bkt-tree-scroll.is-filtered-mobile .bkt-pair::after,
+  .bkt-tree-scroll.is-filtered-mobile .bkt-pair::before {
+    display: none;
+  }
+
+  .mob-hidden {
+    display: none !important;
+  }
+}
+
+/* ==========================================================================
+   9. TEMA IDR - CHAVEAMENTO CLEAN (BRANCO & PRETO SHARP)
+   ========================================================================== */
+.theme-idr .bkt-outer-wrapper {
+  --bkt-bg: #ffffff;
+  --bkt-card-bg: #ffffff;
+  --bkt-header-bg: #f8fafc;
+  --bkt-line: #e2e8f0;
+  --bkt-line-strong: #cbd5e1;
+  --bkt-gold: #0f172a;
+}
+
+.theme-idr .bkt-admin-hint-bar {
+  background: #f8fafc;
+  border-color: #cbd5e1;
+  color: #334155;
+}
+
+.theme-idr .bkt-mob-pill {
+  background: #ffffff !important;
+  border-color: #e2e8f0 !important;
+  color: #64748b !important;
+}
+
+.theme-idr .bkt-mob-pill.active {
+  background: #0f172a !important;
+  color: #ffffff !important;
+}
+
+.theme-idr .bkt-col-header {
+  background: #f8fafc !important;
+  border-color: #e2e8f0 !important;
+}
+
+.theme-idr .bkt-col-title {
+  color: #0f172a !important;
+}
+
+.theme-idr .bkt-card {
+  background: #ffffff !important;
+  border-color: #cbd5e1 !important;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.05) !important;
+}
+
+.theme-idr .bkt-card-header {
+  background: #f8fafc !important;
+  border-bottom-color: #e2e8f0 !important;
+}
+
+.theme-idr .bkt-team-row {
+  background: #ffffff !important;
+  border-bottom-color: #f1f5f9 !important;
+}
+
+.theme-idr .bkt-team-name {
+  color: #1e293b !important;
+}
+
+.theme-idr .bkt-team-row.is-winner {
+  background: #f1f5f9 !important;
+}
+
+.theme-idr .bkt-team-row.is-winner .bkt-team-name {
+  color: #000000 !important;
+}
+
+.theme-idr .bkt-score-input,
+.theme-idr .bkt-score-pill {
+  background: #f8fafc !important;
+  border-color: #cbd5e1 !important;
+  color: #0f172a !important;
+}
+
+.theme-idr .bkt-card-footer {
+  background: #f8fafc !important;
+  border-top-color: #e2e8f0 !important;
+}
+
+.theme-idr .bkt-btn-details {
+  background: #0f172a !important;
+  color: #ffffff !important;
+}
+
+.theme-idr .bkt-champion-banner {
+  margin: 0;
+  padding: 12px 14px;
+  border-top: 1px solid rgba(136, 132, 120, 0.4);
+  background:
+    radial-gradient(
+      90% 100% at 50% 0%,
+      rgba(160, 159, 157, 0.22),
+      transparent 80%
+    ),
+    #ffffff;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 3px;
+}
+
+.theme-idr .bkt-champ-team {
+  font-size: 1rem;
+  font-weight: 900;
+  font-style: italic;
+  letter-spacing: 1px;
+  color: #050505;
+  text-transform: uppercase;
+}
+
+/* ==========================================================================
+   10. IDR — ESTILO JORNAL
+   ========================================================================== */
+.theme-idr .bkt-outer-wrapper {
+  --bkt-gold: #000000;
+  --bkt-line-strong: #000000;
+}
+
+.theme-idr .bkt-col-header {
+  background: #fff !important;
+  border: 0 !important;
+  border-top: 5px solid #000 !important;
+  border-bottom: 1px solid #000 !important;
+}
+
+.theme-idr .bkt-col-header::after {
+  display: none;
+}
+
+.theme-idr .bkt-col-title {
+  font-family: "Archivo Black", "Inter", sans-serif;
+  font-weight: 400;
+  font-style: normal;
+  letter-spacing: 0;
+}
+
+.theme-idr .bkt-card {
+  border: 1.5px solid #000 !important;
+  box-shadow: 5px 5px 0 #d6d6d0 !important;
+}
+
+.theme-idr .bkt-card.bkt-card-final {
+  border-width: 3px !important;
+}
+
+.theme-idr .bkt-champion-banner {
+  background: #000 !important;
+  border-top: 0 !important;
+}
+
+.theme-idr .bkt-champ-label,
+.theme-idr .bkt-champ-team {
+  color: #fff !important;
+}
+
+.theme-idr .bkt-trophy-pedestal::before {
+  display: none;
+}
+
+.theme-idr .bkt-trophy-img {
+  filter: grayscale(1) drop-shadow(0 8px 14px rgba(0, 0, 0, 0.2));
+}
+
+/* ==========================================================================
+   11. ADR CLASSIC — CHAVEAMENTO RETRÔ
+   ========================================================================== */
+body.theme-classic .bkt-outer-wrapper {
+  --bkt-bg: #0b0710;
+  --bkt-card-bg: #1d1222;
+  --bkt-header-bg: #170e1b;
+  --bkt-line: rgba(255, 138, 165, 0.2);
+  --bkt-line-strong: rgba(255, 138, 165, 0.35);
+  --bkt-gold: #ec4470;
+  --bkt-gold-soft: rgba(236, 68, 112, 0.16);
+  --bkt-muted: #b79bb8;
+}
+
+body.theme-classic .bkt-admin-hint-bar {
+  background: #170e1b;
+  border-left: 4px solid #ec4470;
+  color: #cdb7cf;
+}
+
+body.theme-classic .bkt-col-header {
+  border: 2px solid #ff8aa5 !important;
+  border-radius: 8px;
+  background:
+    repeating-linear-gradient(-55deg, rgba(255, 255, 255, 0.07) 0 12px, transparent 12px 26px),
+    linear-gradient(120deg, #7b3aa8, #b8307a 55%, #e3263a) !important;
+  box-shadow:
+    0 0 0 3px #120a16,
+    0 0 0 5px #7b3aa8 !important;
+}
+
+body.theme-classic .bkt-col-header::after {
+  display: none;
+}
+
+body.theme-classic .bkt-col-kicker {
+  color: rgba(255, 255, 255, 0.8);
+  font-style: italic;
+}
+
+body.theme-classic .bkt-col-title,
+body.theme-classic .bkt-header-final .bkt-col-title {
+  font-family: "Anton", "Impact", sans-serif !important;
+  font-weight: 400 !important;
+  font-size: 1.15rem;
+  letter-spacing: 0.06em !important;
+  background: none !important;
+  -webkit-text-fill-color: #fff !important;
+  color: #fff !important;
+  text-shadow: 2px 2px 0 #120a16 !important;
+}
+
+body.theme-classic .bkt-card {
+  border: 2px solid rgba(255, 138, 165, 0.55) !important;
+  border-radius: 8px !important;
+  box-shadow:
+    0 0 0 3px #120a16,
+    0 0 0 5px rgba(123, 58, 168, 0.85),
+    0 14px 30px rgba(0, 0, 0, 0.55) !important;
+}
+
+body.theme-classic .bkt-card.bkt-card-highlighted,
+body.theme-classic .bkt-card.bkt-card-final {
+  border-color: #fff !important;
+  box-shadow:
+    0 0 0 3px #120a16,
+    0 0 0 5px #ec4470,
+    0 18px 38px rgba(236, 68, 112, 0.3) !important;
+}
+
+body.theme-classic .bkt-team-row.is-winner {
+  background: linear-gradient(90deg, rgba(236, 68, 112, 0.18), transparent 80%);
+}
+
+body.theme-classic .bkt-team-row.is-winner .bkt-team-indicator {
+  background: #ec4470;
+}
+
+body.theme-classic .bkt-score-pill {
+  border-radius: 4px;
+  font-family: "Anton", "Impact", sans-serif;
+  font-weight: 400;
+}
+
+body.theme-classic .bkt-score-pill.score-win {
+  color: #fff !important;
+  background: linear-gradient(135deg, #e3263a, #b8307a) !important;
+  border-color: transparent !important;
+  box-shadow: 0 3px 0 #5a1f4a;
+}
+
+body.theme-classic .bkt-round-col.has-next-col .bkt-pair.pair-active::after {
+  border-color: #ec4470;
+}
+
+body.theme-classic .bkt-round-col.has-next-col .bkt-pair.pair-active::before {
+  background: #ec4470;
+  box-shadow: 0 0 8px rgba(236, 68, 112, 0.5);
+}
+
+body.theme-classic .bkt-trophy-pedestal::before {
+  background: radial-gradient(circle, rgba(236, 68, 112, 0.35) 0%, transparent 70%);
+}
+
+body.theme-classic .bkt-champion-banner {
+  border-top: 3px solid #120a16 !important;
+  background:
+    repeating-linear-gradient(-55deg, rgba(255, 255, 255, 0.08) 0 12px, transparent 12px 26px),
+    linear-gradient(120deg, #7b3aa8, #b8307a 55%, #e3263a) !important;
+}
+
+body.theme-classic .bkt-champ-label {
+  color: #fff !important;
+  font-style: italic;
+}
+
+body.theme-classic .bkt-champ-team {
+  font-family: "Anton", "Impact", sans-serif;
+  font-weight: 400;
+  font-size: 1.4rem;
+  letter-spacing: 0.05em;
+  color: #fff !important;
+  text-shadow:
+    2px 2px 0 #e3263a,
+    4px 4px 0 #120a16;
+}
+
+body.theme-classic .bkt-mob-pill.active {
+  background: linear-gradient(135deg, #7b3aa8, #b8307a 55%, #e3263a) !important;
+  color: #fff !important;
+  border-color: transparent !important;
+}
+
+body.theme-classic .bkt-btn-details {
+  background: linear-gradient(135deg, #7b3aa8, #b8307a 55%, #e3263a) !important;
+  color: #fff !important;
+  border: 0 !important;
+  border-radius: 4px;
+  box-shadow: 0 3px 0 #5a1f4a;
+}
+
+body.theme-classic .bkt-card-header,
+body.theme-classic .bkt-card-footer {
+  background: #170e1b !important;
+}
+
+body.theme-classic .bkt-team-row {
+  background: #1d1222;
+}
+
+body.theme-classic .bkt-score-pill,
+body.theme-classic .bkt-score-input {
+  background: #140c18;
+  border-color: rgba(255, 138, 165, 0.3);
+  color: #fff;
+}
+
+
+/* ==========================================================================
+   ADR AERO — "BOLHAS E ONDAS": mata-mata — cartões de vidro, placares em pílulas, final de gel
+   ========================================================================== */
+body.theme-aero .bkt-outer-wrapper {
+  --bkt-bg: transparent;
+  --bkt-card-bg: rgba(8, 90, 150, 0.62);
+  --bkt-header-bg: rgba(255, 255, 255, 0.1);
+  --bkt-line: rgba(255, 255, 255, 0.22);
+  --bkt-line-strong: rgba(255, 255, 255, 0.45);
+  --bkt-gold: #8fe3ff;
+  --bkt-gold-soft: rgba(143, 227, 255, 0.18);
+  --bkt-win: #3ddc84;
+  --bkt-lose: #ff8a8a;
+  --bkt-text: #ffffff;
+  --bkt-muted: rgba(220, 244, 255, 0.82);
+}
+
+body.theme-aero .bkt-admin-hint-bar {
+  border: 1.5px solid rgba(255, 255, 255, 0.4);
+  border-radius: 999px;
+  background: rgba(8, 90, 150, 0.45);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+}
+
+body.theme-aero .bkt-col-header {
+  border: 1.5px solid rgba(255, 255, 255, 0.45);
+  border-radius: 999px;
+  background: rgba(8, 90, 150, 0.5);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+}
+
+body.theme-aero .bkt-col-title {
+  font-style: normal;
+  color: #ffffff;
+}
+
+body.theme-aero .bkt-col-kicker {
+  color: #a6ecff;
+}
+
+body.theme-aero .bkt-header-final {
+  border-color: rgba(255, 255, 255, 0.85);
+  background:
+    radial-gradient(ellipse 75% 50% at 50% 12%, rgba(255, 255, 255, 0.9), rgba(255, 255, 255, 0) 72%),
+    linear-gradient(180deg, #63e2ff 0%, #17aee9 52%, #0a80c6 100%);
+}
+
+body.theme-aero .bkt-header-final .bkt-col-title,
+body.theme-aero .bkt-header-final .bkt-col-kicker {
+  color: #ffffff;
+  text-shadow: 0 1px 2px rgba(0, 50, 90, 0.5);
+}
+
+body.theme-aero .bkt-card {
+  overflow: hidden;
+  border: 1.5px solid rgba(255, 255, 255, 0.45);
+  border-radius: 22px;
+  background:
+    radial-gradient(120% 70% at 15% 0%, rgba(255, 255, 255, 0.26), rgba(255, 255, 255, 0) 55%),
+    linear-gradient(180deg, rgba(30, 140, 205, 0.58) 0%, rgba(5, 63, 112, 0.8) 100%);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.7), 0 12px 28px rgba(0, 30, 70, 0.3);
+}
+
+body.theme-aero .bkt-card.bkt-card-final {
+  border-color: #ffffff;
+  box-shadow: 0 0 0 5px rgba(143, 227, 255, 0.25), 0 16px 34px rgba(0, 30, 70, 0.35);
+}
+
+body.theme-aero .bkt-team-row.is-winner {
+  background: linear-gradient(90deg, rgba(143, 227, 255, 0.28), rgba(143, 227, 255, 0));
+}
+
+body.theme-aero .bkt-team-row.is-winner .bkt-team-indicator,
+body.theme-aero .bkt-square-dot,
+body.theme-aero .bkt-status-dot {
+  border-radius: 999px;
+}
+
+body.theme-aero .bkt-score-pill,
+body.theme-aero .bkt-score-input {
+  border: 1.5px solid rgba(255, 255, 255, 0.5);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.12);
+  color: #ffffff;
+}
+
+body.theme-aero .bkt-score-pill.score-win {
+  border-color: #ffffff;
+  background: radial-gradient(circle at 32% 28%, #ffffff 0 9%, #d4f6ff 17%, #8fe3ff 45%, #3cb8ea 78%, #1a93d0 100%);
+  color: #04395a;
+}
+
+body.theme-aero .bkt-team-select,
+body.theme-aero .bkt-link-input {
+  border: 1.5px solid rgba(255, 255, 255, 0.4);
+  border-radius: 999px;
+  background-color: rgba(0, 40, 80, 0.35);
+  color: #ffffff;
+}
+
+body.theme-aero .bkt-team-select option {
+  background: #074a80;
+}
+
+body.theme-aero .bkt-card-footer {
+  border-top: 1px solid rgba(255, 255, 255, 0.18);
+  background: rgba(0, 40, 80, 0.2);
+}
+
+body.theme-aero .bkt-btn,
+body.theme-aero .bkt-tool-btn,
+body.theme-aero .bkt-drawer-cancel {
+  border: 1px solid rgba(255, 255, 255, 0.4);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.1);
+  color: #ffffff;
+}
+
+body.theme-aero .bkt-btn-save,
+body.theme-aero .bkt-drawer-ok,
+body.theme-aero .bkt-btn-details {
+  border: 1px solid rgba(255, 255, 255, 0.85);
+  background:
+    radial-gradient(ellipse 75% 50% at 50% 12%, rgba(255, 255, 255, 0.9), rgba(255, 255, 255, 0) 72%),
+    linear-gradient(180deg, #63e2ff 0%, #17aee9 52%, #0a80c6 100%);
+  color: #ffffff;
+  text-shadow: 0 1px 2px rgba(0, 50, 90, 0.5);
+}
+
+/* troféu num pedestal de bolha */
+body.theme-aero .bkt-trophy-pedestal::before {
+  border-radius: 50%;
+  background:
+    radial-gradient(circle at 30% 25%, rgba(255, 255, 255, 0.55) 0 8%, rgba(255, 255, 255, 0) 24%),
+    radial-gradient(circle, rgba(143, 227, 255, 0.3), rgba(10, 100, 165, 0.25) 70%, transparent 72%);
+}
+
+body.theme-aero .bkt-trophy-img {
+  filter: drop-shadow(0 8px 16px rgba(0, 50, 100, 0.45));
+}
+
+body.theme-aero .bkt-champion-banner {
+  border: 1px solid rgba(255, 255, 255, 0.85);
+  border-radius: 24px;
+  background:
+    radial-gradient(ellipse 75% 50% at 50% 12%, rgba(255, 255, 255, 0.9), rgba(255, 255, 255, 0) 72%),
+    linear-gradient(180deg, #63e2ff 0%, #17aee9 52%, #0a80c6 100%);
+  box-shadow: 0 12px 28px rgba(0, 40, 80, 0.35);
+}
+
+body.theme-aero .bkt-champ-label,
+body.theme-aero .bkt-champ-team {
+  color: #ffffff;
+  font-style: normal;
+  text-shadow: 0 1px 3px rgba(0, 50, 90, 0.5);
+}
+
+body.theme-aero .bkt-mob-pill {
+  border-radius: 999px;
+}
+
+body.theme-aero .bkt-mob-pill.active {
+  border-color: rgba(255, 255, 255, 0.85);
+  background:
+    radial-gradient(ellipse 75% 50% at 50% 12%, rgba(255, 255, 255, 0.9), rgba(255, 255, 255, 0) 72%),
+    linear-gradient(180deg, #63e2ff 0%, #17aee9 52%, #0a80c6 100%);
+  color: #ffffff;
+}
+
+/* fundos fixos que eram pretos */
+body.theme-aero .bkt-admin-hint-bar kbd {
+  border-radius: 6px;
+  background: rgba(255, 255, 255, 0.2);
+  color: #ffffff;
+}
+
+body.theme-aero .bkt-mobile-nav {
+  background: transparent;
+}
+
+body.theme-aero .bkt-mob-pill {
+  border-color: rgba(255, 255, 255, 0.4);
+  background: rgba(8, 90, 150, 0.5);
+  color: #ffffff;
+}
+
+body.theme-aero .bkt-tree-scroll {
+  scrollbar-color: #8fe3ff transparent;
+}
+
+body.theme-aero .bkt-match-code {
+  color: rgba(225, 245, 255, 0.9);
+}
+
+body.theme-aero .bkt-team-row {
+  background: rgba(0, 40, 80, 0.22);
+  border-bottom-color: rgba(255, 255, 255, 0.14);
+}
+
+body.theme-aero .bkt-team-name.is-tbd {
+  color: rgba(220, 244, 255, 0.7);
+}
+
+/* ==========================================================================
+   CHAVE FLEXÍVEL (folgas, pênaltis, 3º lugar, resumo do formato)
+   Usa as variáveis --bkt-* de cada tema.
+   ========================================================================== */
+.bkt-outer-wrapper .cp-ico {
+  width: 13px;
+  height: 13px;
+  flex-shrink: 0;
+}
+
+.bkt-tool-btn .cp-ico {
+  width: 11px;
+  height: 11px;
+}
+
+.bkt-format-bar {
+  width: 100%;
+  max-width: 980px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 16px;
+  margin-bottom: 14px;
+  padding: 10px 14px;
+  border: 1px solid var(--bkt-line);
+  color: var(--bkt-muted);
+  font-size: 0.72rem;
+  letter-spacing: 0.4px;
+}
+
+.bkt-format-bar b {
+  color: var(--bkt-text);
+  font-weight: 900;
+}
+
+.bkt-format-link {
+  padding: 0 !important;
+  background: none !important;
+  border: 0 !important;
+  border-bottom: 1px solid currentColor !important;
+  border-radius: 0 !important;
+  color: var(--bkt-gold) !important;
+  font: inherit;
+  font-size: 0.66rem;
+  font-weight: 900;
+  letter-spacing: 1.2px;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+
+.bkt-warn {
+  width: 100%;
+  max-width: 980px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0 0 14px;
+  padding: 10px 14px;
+  border: 1px solid var(--bkt-lose);
+  color: var(--bkt-text);
+  font-size: 0.74rem;
+}
+
+.bkt-warn .cp-ico {
+  color: var(--bkt-lose);
+}
+
+/* nome + de onde veio (1º do grupo A, 2º melhor 3º...) */
+.bkt-team-text {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+}
+
+.bkt-team-origin {
+  color: var(--bkt-muted);
+  font-size: 0.56rem;
+  font-weight: 700;
+  letter-spacing: 0.8px;
+  text-transform: uppercase;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* folga: o card fica mais apagado */
+.bkt-card-bye {
+  opacity: 0.78;
+}
+
+.bkt-team-row.is-bye .bkt-team-name {
+  color: var(--bkt-muted);
+  font-style: italic;
+  font-weight: 600;
+}
+
+.bkt-bye-tag {
+  margin-left: 8px;
+  padding: 1px 6px;
+  border: 1px solid var(--bkt-gold);
+  color: var(--bkt-gold);
+  font-size: 0.5rem;
+  font-weight: 900;
+  letter-spacing: 1.2px;
+  text-transform: uppercase;
+}
+
+/* pênaltis */
+.bkt-pens {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 6px;
+  padding: 7px 12px;
+  border-top: 1px dashed var(--bkt-line-strong);
+  color: var(--bkt-muted);
+  font-size: 0.56rem;
+  font-weight: 900;
+  letter-spacing: 1.4px;
+  text-transform: uppercase;
+}
+
+.bkt-pens span {
+  margin-right: auto;
+}
+
+.bkt-pens input {
+  width: 34px !important;
+  height: 26px !important;
+  padding: 0 !important;
+  background: transparent !important;
+  border: 1px solid var(--bkt-line-strong) !important;
+  border-radius: 0 !important;
+  color: var(--bkt-text) !important;
+  font: inherit;
+  font-size: 0.8rem !important;
+  text-align: center;
+}
+
+.bkt-pens input:focus {
+  outline: none;
+  border-color: var(--bkt-gold) !important;
+}
+
+.bkt-pens i {
+  font-style: normal;
+}
+
+/* 3º lugar embaixo da final */
+.bkt-third {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 22px;
+  width: 100%;
+}
+
+.bkt-third-label {
+  color: var(--bkt-muted);
+  font-size: 0.58rem;
+  font-weight: 900;
+  letter-spacing: 2px;
+  text-align: center;
+  text-transform: uppercase;
+}
+
+.bkt-btn .cp-ico {
+  width: 12px;
+  height: 12px;
+}
+
+/* cores de texto por tema (o IDR tinha texto branco no fundo branco) */
+.theme-idr .bkt-outer-wrapper {
+  --bkt-text: #0f172a;
+  --bkt-muted: #64748b;
+}
+
+body.theme-classic .bkt-outer-wrapper {
+  --bkt-text: #ffffff;
+}
+
+.theme-idr .bkt-pens input {
+  background: #ffffff !important;
+  border: 2px solid #000000 !important;
+  color: #000000 !important;
+  font-weight: 900;
+}
+
+.bkt-pens input {
+  font-weight: 900;
+}
+
+.theme-idr .bkt-pens {
+  color: #000000;
+}

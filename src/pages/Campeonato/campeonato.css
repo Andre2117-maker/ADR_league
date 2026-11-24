@@ -1694,3 +1694,60 @@ body.theme-aero .camp-spinner {
     border-radius: 24px;
   }
 }
+
+/* ==========================================================================
+   ADIÇÕES: campeão no topo, aviso de erro, ícone do "Nova temporada"
+   ========================================================================== */
+.camp-champion-line {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin: 10px 0 0;
+  padding: 5px 12px;
+  border: 1px solid var(--cp-accent);
+  color: var(--cp-muted);
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 1.4px;
+  text-transform: uppercase;
+}
+
+.camp-champion-line b {
+  color: var(--cp-accent);
+  font-weight: 900;
+}
+
+.camp-champion-line svg {
+  width: 15px;
+  height: 15px;
+  color: var(--cp-accent);
+}
+
+.camp-error {
+  max-width: 980px;
+  margin: 0 auto 16px;
+  padding: 10px 14px;
+  border: 1px solid var(--cp-bad);
+  color: var(--cp-fg);
+  font-size: 0.8rem;
+}
+
+.camp-year-add svg {
+  width: 14px;
+  height: 14px;
+}
+
+body.theme-classic .camp-champion-line {
+  border-radius: 99px;
+}
+
+body.theme-aero .camp-champion-line {
+  background: var(--cp-gel);
+  border-color: rgba(255, 255, 255, 0.6);
+  color: #04395a;
+}
+
+body.theme-aero .camp-champion-line b,
+body.theme-aero .camp-champion-line svg {
+  color: #04395a;
+}
