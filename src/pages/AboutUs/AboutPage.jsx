@@ -4,6 +4,7 @@ import { collection, doc, getDoc, getDocs, setDoc } from "firebase/firestore";
 import { db } from "../../firebase";
 import HistoryCarousel from "../../components/HistoryCarousel";
 import Footer from "../../components/Footer";
+import PresidentsCarousel from "./PresidentsCarousel";
 import "./aboutpage.css";
 
 // ==========================================
@@ -453,6 +454,9 @@ function AboutPage({ players = [], isAdmin }) {
             })}
           </div>
         </section>
+
+        {/* PRESIDENTES (carrossel, abre no presidente do ano atual) */}
+        <PresidentsCarousel players={players} isAdmin={isAdmin} />
 
         {/* ==================================================== */}
         {/* SEÇÃO DINÂMICA: PRIMEIRO ELENCO */}
