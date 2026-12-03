@@ -23,7 +23,7 @@ const ICO = {
   swap: "M4 8h13l-3-3M20 16H7l3 3",
 };
 const Ico = ({ n }) => (
-  <svg className="pr-ico" viewBox="0 0 24 24" aria-hidden="true">
+  <svg className="prs-ico" viewBox="0 0 24 24" aria-hidden="true">
     <path d={ICO[n]} />
   </svg>
 );
@@ -192,7 +192,7 @@ export default function PresidentsCarousel({ players = [], isAdmin = false }) {
       )}
 
       {editando && isAdmin ? (
-        <div className="primordial-editor pr-editor">
+        <div className="primordial-editor prs-editor">
           {rascunho.map((p, idx) => (
             <div key={idx} className="primordial-edit-card">
               <div className="pe-head">
@@ -219,10 +219,10 @@ export default function PresidentsCarousel({ players = [], isAdmin = false }) {
                 </div>
               </div>
 
-              <div className="pr-edit-row">
+              <div className="prs-edit-row">
                 <input
                   type="number"
-                  className="pe-input pr-edit-year"
+                  className="pe-input prs-edit-year"
                   value={p.ano}
                   min="2023"
                   max="2100"
@@ -281,13 +281,13 @@ export default function PresidentsCarousel({ players = [], isAdmin = false }) {
           </button>
         </div>
       ) : !lista.length ? (
-        <p className="pr-empty">Nenhum presidente cadastrado ainda. Use "Editar presidentes".</p>
+        <p className="prs-empty">Nenhum presidente cadastrado ainda. Use "Editar presidentes".</p>
       ) : (
-        <div className="pr-carousel" aria-roledescription="carrossel" aria-label="Presidentes do ADR">
+        <div className="prs-carousel" aria-roledescription="carrossel" aria-label="Presidentes do ADR">
           {lista.length > 1 && (
             <button
               type="button"
-              className="pr-arrow pr-prev"
+              className="prs-arrow prs-prev"
               onClick={() => ir(-1)}
               disabled={ativo === 0}
               aria-label="Presidente anterior"
@@ -297,7 +297,7 @@ export default function PresidentsCarousel({ players = [], isAdmin = false }) {
           )}
 
           <div
-            className="pr-track"
+            className="prs-track"
             ref={trilhoRef}
             onScroll={aoRolar}
             tabIndex={0}
@@ -315,7 +315,7 @@ export default function PresidentsCarousel({ players = [], isAdmin = false }) {
                 <Card
                   key={`${p.ano}-${i}`}
                   ref={(el) => (cardsRef.current[i] = el)}
-                  className={`pr-card ${i === ativo ? "is-active" : ""} ${atual ? "is-current" : ""}`}
+                  className={`prs-card ${i === ativo ? "is-active" : ""} ${atual ? "is-current" : ""}`}
                   aria-current={i === ativo ? "true" : undefined}
                   onClick={(e) => {
                     if (i !== ativo) {
@@ -325,26 +325,26 @@ export default function PresidentsCarousel({ players = [], isAdmin = false }) {
                   }}
                   {...linkProps}
                 >
-                  <span className="pr-year" aria-hidden="true">
+                  <span className="prs-year" aria-hidden="true">
                     {p.ano}
                   </span>
-                  <div className={`pr-avatar ${p.foto ? "has-photo" : ""}`}>
-                    <span className="pr-avatar-img">
+                  <div className={`prs-avatar ${p.foto ? "has-photo" : ""}`}>
+                    <span className="prs-avatar-img">
                       {p.foto ? (
                         <img src={p.foto} alt="" loading="lazy" />
                       ) : (
                         p.nomeExibido.charAt(0).toUpperCase()
                       )}
                     </span>
-                    <span className="pr-crown">
+                    <span className="prs-crown">
                       <Ico n="crown" />
                     </span>
                   </div>
-                  <span className={`pr-tag ${atual ? "is-now" : ""}`}>
+                  <span className={`prs-tag ${atual ? "is-now" : ""}`}>
                     {atual ? "Presidente atual" : futuro ? "Eleito" : `Mandato ${p.ano}`}
                   </span>
-                  <h3 className="pr-name">{p.nomeExibido}</h3>
-                  {p.frase && <p className="pr-quote">“{p.frase}”</p>}
+                  <h3 className="prs-name">{p.nomeExibido}</h3>
+                  {p.frase && <p className="prs-quote">“{p.frase}”</p>}
                 </Card>
               );
             })}
@@ -353,7 +353,7 @@ export default function PresidentsCarousel({ players = [], isAdmin = false }) {
           {lista.length > 1 && (
             <button
               type="button"
-              className="pr-arrow pr-next"
+              className="prs-arrow prs-next"
               onClick={() => ir(1)}
               disabled={ativo === lista.length - 1}
               aria-label="Próximo presidente"
@@ -363,7 +363,7 @@ export default function PresidentsCarousel({ players = [], isAdmin = false }) {
           )}
 
           {lista.length > 1 && (
-            <div className="pr-dots">
+            <div className="prs-dots">
               {lista.map((p, i) => (
                 <button
                   key={`dot-${i}`}

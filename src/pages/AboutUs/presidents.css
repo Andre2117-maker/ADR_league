@@ -1,21 +1,21 @@
 /* ==========================================================================
    PRESIDENTES (carrossel)
    O card do meio é o ativo; os outros ficam menores e apagados.
-   Cada tema troca só as variáveis --pr-* (e alguns detalhes no fim).
+   Cada tema troca só as variáveis --prs-* (e alguns detalhes no fim).
    ========================================================================== */
 .presidents-section {
-  --pr-card-bg: linear-gradient(160deg, #17171c, #0c0c0f);
-  --pr-line: rgba(255, 255, 255, 0.09);
-  --pr-accent: #d4af37;
-  --pr-accent-soft: rgba(212, 175, 55, 0.14);
-  --pr-text: #ffffff;
-  --pr-muted: rgba(255, 255, 255, 0.55);
-  --pr-avatar-bg: linear-gradient(135deg, #f0d36b, #d4af37 50%, #a8861f);
-  --pr-avatar-text: #000000;
-  --pr-radius: 18px;
-  --pr-shadow: 0 16px 34px rgba(0, 0, 0, 0.5);
-  --pr-glow: 0 0 40px rgba(212, 175, 55, 0.28), 0 22px 40px rgba(0, 0, 0, 0.55);
-  --pr-card-w: 250px;
+  --prs-card-bg: linear-gradient(160deg, #17171c, #0c0c0f);
+  --prs-line: rgba(255, 255, 255, 0.09);
+  --prs-accent: #d4af37;
+  --prs-accent-soft: rgba(212, 175, 55, 0.14);
+  --prs-text: #ffffff;
+  --prs-muted: rgba(255, 255, 255, 0.55);
+  --prs-avatar-bg: linear-gradient(135deg, #f0d36b, #d4af37 50%, #a8861f);
+  --prs-avatar-text: #000000;
+  --prs-radius: 18px;
+  --prs-shadow: 0 16px 34px rgba(0, 0, 0, 0.5);
+  --prs-glow: 0 0 40px rgba(212, 175, 55, 0.28), 0 22px 40px rgba(0, 0, 0, 0.55);
+  --prs-card-w: 250px;
 
   position: relative;
   z-index: 1;
@@ -27,7 +27,7 @@
   text-align: center;
 }
 
-.pr-ico {
+.prs-ico {
   width: 1em;
   height: 1em;
   fill: none;
@@ -44,17 +44,17 @@
   gap: 8px;
 }
 
-.pr-empty {
-  color: var(--pr-muted);
+.prs-empty {
+  color: var(--prs-muted);
   font-size: 0.9rem;
 }
 
 /* ---------- carrossel ---------- */
-.pr-carousel {
+.prs-carousel {
   position: relative;
 }
 
-.pr-track {
+.prs-track {
   display: flex;
   align-items: center;
   gap: 18px;
@@ -62,17 +62,17 @@
   scroll-snap-type: x mandatory;
   scrollbar-width: none;
   /* espaço nas pontas para o primeiro e o último ficarem no centro */
-  padding: 28px calc(50% - var(--pr-card-w) / 2) 34px;
+  padding: 28px calc(50% - var(--prs-card-w) / 2) 34px;
   outline: none;
 }
 
-.pr-track::-webkit-scrollbar {
+.prs-track::-webkit-scrollbar {
   display: none;
 }
 
-.pr-card {
+.prs-card {
   position: relative;
-  flex: 0 0 var(--pr-card-w);
+  flex: 0 0 var(--prs-card-w);
   scroll-snap-align: center;
   display: flex;
   flex-direction: column;
@@ -81,11 +81,11 @@
   min-height: 300px;
   padding: 30px 20px 64px;
   overflow: hidden;
-  background: var(--pr-card-bg);
-  border: 1px solid var(--pr-line);
-  border-radius: var(--pr-radius);
-  box-shadow: var(--pr-shadow);
-  color: var(--pr-text);
+  background: var(--prs-card-bg);
+  border: 1px solid var(--prs-line);
+  border-radius: var(--prs-radius);
+  box-shadow: var(--prs-shadow);
+  color: var(--prs-text);
   text-decoration: none;
   cursor: pointer;
   opacity: 0.45;
@@ -99,30 +99,30 @@
     box-shadow 0.4s ease;
 }
 
-.pr-card:hover {
+.prs-card:hover {
   opacity: 0.7;
 }
 
-.pr-card.is-active {
+.prs-card.is-active {
   opacity: 1;
   transform: scale(1);
   filter: none;
-  border-color: var(--pr-accent);
-  box-shadow: var(--pr-glow);
+  border-color: var(--prs-accent);
+  box-shadow: var(--prs-glow);
   cursor: default;
 }
 
-a.pr-card.is-active {
+a.prs-card.is-active {
   cursor: pointer;
 }
 
 /* ano gigante no rodapé do card */
-.pr-year {
+.prs-year {
   position: absolute;
   bottom: -18px;
   left: 50%;
   transform: translateX(-50%);
-  color: var(--pr-accent);
+  color: var(--prs-accent);
   font-family: "Anton", "Archivo Black", Impact, sans-serif;
   font-size: 5.6rem;
   line-height: 1;
@@ -131,7 +131,7 @@ a.pr-card.is-active {
   pointer-events: none;
 }
 
-.pr-avatar {
+.prs-avatar {
   position: relative;
   width: 116px;
   height: 116px;
@@ -139,18 +139,16 @@ a.pr-card.is-active {
   display: grid;
   place-items: center;
   border-radius: 50%;
-  background: var(--pr-avatar-bg);
-  color: var(--pr-avatar-text);
+  background: var(--prs-avatar-bg);
+  color: var(--prs-avatar-text);
   font-size: 3rem;
   font-weight: 900;
-  box-shadow:
-    0 0 0 3px var(--pr-accent-soft),
-    0 10px 24px rgba(0, 0, 0, 0.4);
+  box-shadow: 0 0 0 3px var(--prs-accent-soft), 0 10px 24px rgba(0, 0, 0, 0.4);
 }
 
 /* a foto fica presa dentro do círculo/quadrado (o CSS global de img
    não consegue esticar ela para fora) */
-.pr-avatar-img {
+.prs-avatar-img {
   width: 100%;
   height: 100%;
   display: grid;
@@ -159,7 +157,7 @@ a.pr-card.is-active {
   border-radius: inherit;
 }
 
-.pr-avatar-img img {
+.prs-avatar-img img {
   display: block;
   width: 100% !important;
   height: 100% !important;
@@ -169,7 +167,7 @@ a.pr-card.is-active {
   object-position: top center;
 }
 
-.pr-crown {
+.prs-crown {
   position: absolute;
   top: -12px;
   right: -2px;
@@ -178,34 +176,34 @@ a.pr-card.is-active {
   display: grid;
   place-items: center;
   border-radius: 50%;
-  background: var(--pr-accent);
-  color: var(--pr-avatar-text);
+  background: var(--prs-accent);
+  color: var(--prs-avatar-text);
   font-size: 1.05rem;
   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
   transform: rotate(14deg);
 }
 
-.pr-tag {
+.prs-tag {
   margin-bottom: 8px;
   padding: 4px 10px;
-  border: 1px solid var(--pr-line);
+  border: 1px solid var(--prs-line);
   border-radius: 999px;
-  color: var(--pr-muted);
+  color: var(--prs-muted);
   font-size: 0.62rem;
   font-weight: 900;
   letter-spacing: 2px;
   text-transform: uppercase;
 }
 
-.pr-tag.is-now {
-  border-color: var(--pr-accent);
-  background: var(--pr-accent);
-  color: var(--pr-avatar-text);
+.prs-tag.is-now {
+  border-color: var(--prs-accent);
+  background: var(--prs-accent);
+  color: var(--prs-avatar-text);
 }
 
-.pr-name {
+.prs-name {
   margin: 0;
-  color: var(--pr-text);
+  color: var(--prs-text);
   font-size: 1.5rem;
   font-weight: 900;
   font-style: italic;
@@ -213,16 +211,16 @@ a.pr-card.is-active {
   text-transform: uppercase;
 }
 
-.pr-quote {
+.prs-quote {
   margin: 12px 0 0;
-  color: var(--pr-muted);
+  color: var(--prs-muted);
   font-size: 0.82rem;
   font-style: italic;
   line-height: 1.45;
 }
 
 /* setas */
-.pr-arrow {
+.prs-arrow {
   position: absolute;
   top: 50%;
   z-index: 2;
@@ -233,49 +231,47 @@ a.pr-card.is-active {
   margin-top: -40px;
   padding: 0 !important;
   background: rgba(0, 0, 0, 0.55) !important;
-  border: 1px solid var(--pr-accent) !important;
+  border: 1px solid var(--prs-accent) !important;
   border-radius: 50% !important;
-  color: var(--pr-accent) !important;
+  color: var(--prs-accent) !important;
   font-size: 1.1rem;
   cursor: pointer;
-  transition:
-    opacity 0.2s ease,
-    transform 0.2s ease;
+  transition: opacity 0.2s ease, transform 0.2s ease;
 }
 
-.pr-arrow:hover:not(:disabled) {
+.prs-arrow:hover:not(:disabled) {
   transform: scale(1.08);
 }
 
-.pr-arrow:disabled {
+.prs-arrow:disabled {
   opacity: 0.2;
   cursor: default;
 }
 
-.pr-prev {
+.prs-prev {
   left: 4px;
 }
 
-.pr-next {
+.prs-next {
   right: 4px;
 }
 
 /* anos embaixo */
-.pr-dots {
+.prs-dots {
   display: flex;
   justify-content: center;
   flex-wrap: wrap;
   gap: 8px;
 }
 
-.pr-dots button {
+.prs-dots button {
   min-width: 58px;
   height: 30px;
   padding: 0 12px !important;
   background: transparent !important;
-  border: 1px solid var(--pr-line) !important;
+  border: 1px solid var(--prs-line) !important;
   border-radius: 999px !important;
-  color: var(--pr-muted) !important;
+  color: var(--prs-muted) !important;
   font: inherit;
   font-size: 0.72rem;
   font-weight: 900;
@@ -284,48 +280,48 @@ a.pr-card.is-active {
   transition: all 0.25s ease;
 }
 
-.pr-dots button.on {
-  background: var(--pr-accent) !important;
-  border-color: var(--pr-accent) !important;
-  color: var(--pr-avatar-text) !important;
+.prs-dots button.on {
+  background: var(--prs-accent) !important;
+  border-color: var(--prs-accent) !important;
+  color: var(--prs-avatar-text) !important;
 }
 
 /* editor */
-.pr-editor {
+.prs-editor {
   max-width: 560px;
 }
 
-.pr-edit-row {
+.prs-edit-row {
   display: flex;
   gap: 8px;
 }
 
-.pr-edit-row .pe-input {
+.prs-edit-row .pe-input {
   flex: 1;
   min-width: 0;
 }
 
-.pr-edit-row .pr-edit-year {
+.prs-edit-row .prs-edit-year {
   flex: 0 0 96px;
   width: 96px !important;
 }
 
 @media (max-width: 560px) {
   .presidents-section {
-    --pr-card-w: 230px;
+    --prs-card-w: 230px;
   }
 
-  .pr-arrow {
+  .prs-arrow {
     display: none !important;
   }
 
-  .pr-card {
+  .prs-card {
     min-height: 310px;
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .pr-card {
+  .prs-card {
     transition: none;
   }
 }
@@ -334,57 +330,59 @@ a.pr-card.is-active {
    IDR: jornal (branco, régua preta, sombra reta)
    ========================================================================== */
 .theme-idr .presidents-section {
-  --pr-card-bg: #ffffff;
-  --pr-line: #000000;
-  --pr-accent: #000000;
-  --pr-accent-soft: #d6d6d0;
-  --pr-text: #000000;
-  --pr-muted: #555555;
-  --pr-avatar-bg: #000000;
-  --pr-avatar-text: #ffffff;
-  --pr-radius: 0;
-  --pr-shadow: 6px 6px 0 #d6d6d0;
-  --pr-glow: 8px 8px 0 #000000;
+  --prs-card-bg: #ffffff;
+  --prs-line: #000000;
+  --prs-accent: #000000;
+  --prs-accent-soft: #d6d6d0;
+  --prs-text: #000000;
+  --prs-muted: #555555;
+  --prs-avatar-bg: #000000;
+  --prs-avatar-text: #ffffff;
+  --prs-radius: 0;
+  --prs-shadow: 6px 6px 0 #d6d6d0;
+  --prs-glow: 8px 8px 0 #000000;
 }
 
-.theme-idr .pr-card {
+.theme-idr .prs-card {
   border-width: 2px;
+  filter: grayscale(1);
 }
 
-.theme-idr .pr-card.is-active {
+.theme-idr .prs-card.is-active {
+  filter: grayscale(1);
   border-top-width: 8px;
 }
 
-.theme-idr .pr-name {
+.theme-idr .prs-name {
   font-family: "Archivo Black", "Arial Black", sans-serif;
   font-style: normal;
   font-weight: 400;
 }
 
-.theme-idr .pr-quote {
+.theme-idr .prs-quote {
   font-family: Georgia, "Times New Roman", serif;
   color: #222222;
 }
 
-.theme-idr .pr-year {
+.theme-idr .prs-year {
   color: #000000;
   opacity: 0.07;
 }
 
-.theme-idr .pr-tag,
-.theme-idr .pr-dots button,
-.theme-idr .pr-arrow,
-.theme-idr .pr-crown,
-.theme-idr .pr-avatar {
+.theme-idr .prs-tag,
+.theme-idr .prs-dots button,
+.theme-idr .prs-arrow,
+.theme-idr .prs-crown,
+.theme-idr .prs-avatar {
   border-radius: 0 !important;
 }
 
-.theme-idr .pr-arrow {
+.theme-idr .prs-arrow {
   background: #ffffff !important;
   border-width: 2px !important;
 }
 
-.theme-idr .pr-crown {
+.theme-idr .prs-crown {
   transform: none;
 }
 
@@ -392,38 +390,32 @@ a.pr-card.is-active {
    CLASSIC: figurinha (rosa/roxo, borda dupla, levemente torta)
    ========================================================================== */
 body.theme-classic .presidents-section {
-  --pr-card-bg:
-    repeating-linear-gradient(
-      -55deg,
-      rgba(255, 255, 255, 0.03) 0 12px,
-      transparent 12px 26px
-    ),
+  --prs-card-bg:
+    repeating-linear-gradient(-55deg, rgba(255, 255, 255, 0.03) 0 12px, transparent 12px 26px),
     #1d1222;
-  --pr-line: rgba(255, 138, 165, 0.4);
-  --pr-accent: #ec4470;
-  --pr-accent-soft: rgba(123, 58, 168, 0.6);
-  --pr-text: #ffffff;
-  --pr-muted: #cdb7cf;
-  --pr-avatar-bg: linear-gradient(135deg, #ff8aa5, #ec4470 55%, #7b3aa8);
-  --pr-avatar-text: #ffffff;
-  --pr-radius: 14px;
-  --pr-shadow:
-    0 0 0 3px #120a16, 0 0 0 5px #7b3aa8, 0 16px 34px rgba(0, 0, 0, 0.5);
-  --pr-glow:
-    0 0 0 3px #120a16, 0 0 0 5px #ec4470, 0 20px 40px rgba(236, 68, 112, 0.35);
+  --prs-line: rgba(255, 138, 165, 0.4);
+  --prs-accent: #ec4470;
+  --prs-accent-soft: rgba(123, 58, 168, 0.6);
+  --prs-text: #ffffff;
+  --prs-muted: #cdb7cf;
+  --prs-avatar-bg: linear-gradient(135deg, #ff8aa5, #ec4470 55%, #7b3aa8);
+  --prs-avatar-text: #ffffff;
+  --prs-radius: 14px;
+  --prs-shadow: 0 0 0 3px #120a16, 0 0 0 5px #7b3aa8, 0 16px 34px rgba(0, 0, 0, 0.5);
+  --prs-glow: 0 0 0 3px #120a16, 0 0 0 5px #ec4470, 0 20px 40px rgba(236, 68, 112, 0.35);
 }
 
-body.theme-classic .pr-card {
+body.theme-classic .prs-card {
   border-width: 2px;
   transform: scale(0.84) rotate(-2deg);
 }
 
-body.theme-classic .pr-card.is-active {
+body.theme-classic .prs-card.is-active {
   transform: scale(1) rotate(-1deg);
   border-color: #ffffff;
 }
 
-body.theme-classic .pr-tag.is-now {
+body.theme-classic .prs-tag.is-now {
   background: linear-gradient(90deg, #7b3aa8, #ec4470);
   border-color: transparent;
 }
@@ -432,47 +424,45 @@ body.theme-classic .pr-tag.is-now {
    AERO: vidro e bolhas
    ========================================================================== */
 html body.theme-aero .presidents-section {
-  --pr-card-bg: var(--ab-glass, rgba(255, 255, 255, 0.16));
-  --pr-line: rgba(255, 255, 255, 0.55);
-  --pr-accent: #a6ecff;
-  --pr-accent-soft: rgba(255, 255, 255, 0.45);
-  --pr-text: #ffffff;
-  --pr-muted: rgba(230, 248, 255, 0.85);
-  --pr-avatar-bg: var(
-    --ab-bubble,
-    radial-gradient(circle at 32% 28%, #fff 0 9%, #8fe3ff 45%, #1a93d0)
-  );
-  --pr-avatar-text: #04395a;
-  --pr-radius: 28px;
-  --pr-shadow: var(--ab-shadow, 0 16px 34px rgba(0, 30, 70, 0.35));
-  --pr-glow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.9), 0 26px 50px rgba(0, 30, 70, 0.4),
+  --prs-card-bg: var(--ab-glass, rgba(255, 255, 255, 0.16));
+  --prs-line: rgba(255, 255, 255, 0.55);
+  --prs-accent: #a6ecff;
+  --prs-accent-soft: rgba(255, 255, 255, 0.45);
+  --prs-text: #ffffff;
+  --prs-muted: rgba(230, 248, 255, 0.85);
+  --prs-avatar-bg: var(--ab-bubble, radial-gradient(circle at 32% 28%, #fff 0 9%, #8fe3ff 45%, #1a93d0));
+  --prs-avatar-text: #04395a;
+  --prs-radius: 28px;
+  --prs-shadow: var(--ab-shadow, 0 16px 34px rgba(0, 30, 70, 0.35));
+  --prs-glow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.9),
+    0 26px 50px rgba(0, 30, 70, 0.4),
     0 0 30px rgba(166, 236, 255, 0.45);
 }
 
-html body.theme-aero .pr-card {
+html body.theme-aero .prs-card {
   backdrop-filter: blur(14px) saturate(160%);
   -webkit-backdrop-filter: blur(14px) saturate(160%);
 }
 
-html body.theme-aero .pr-name {
+html body.theme-aero .prs-name {
   font-style: normal;
   text-shadow: 0 2px 6px rgba(0, 40, 80, 0.5);
 }
 
-html body.theme-aero .pr-year {
+html body.theme-aero .prs-year {
   color: #ffffff;
   opacity: 0.18;
 }
 
-html body.theme-aero .pr-arrow {
+html body.theme-aero .prs-arrow {
   background: var(--ab-gel, rgba(255, 255, 255, 0.3)) !important;
   border-color: rgba(255, 255, 255, 0.8) !important;
   color: #04395a !important;
 }
 
-html body.theme-aero .pr-tag.is-now,
-html body.theme-aero .pr-dots button.on {
+html body.theme-aero .prs-tag.is-now,
+html body.theme-aero .prs-dots button.on {
   background: var(--ab-gel, #a6ecff) !important;
   border-color: rgba(255, 255, 255, 0.85) !important;
   color: #04395a !important;
