@@ -124,28 +124,25 @@ const modernBlob = async (node, { background, scale }) => {
   };
   // No Safari/iPhone a 1ª passada às vezes sai sem as fotos; a 2ª sai certa
   if (isSafari()) {
-    try {
-      await toBlob(node, opts);
-    } catch {
-      /* ignora: é só o "aquecimento" */
+    for (let i = 0; i < 2; i += 1) {
+      try {
+        await toBlob(node, opts);
+      } catch {
+        /* ignora: é só o "aquecimento" */
+      }
     }
   }
   return toBlob(node, opts);
 };
 
 /**
- * Exporta `node` como PNG.
- * @returns "shared" | "downloaded" | "cancelled"
+ * Só gera a imagem (PNG) do elemento, sem baixar nem compartilhar.
+ * Use junto com shareOrDownload() quando a geração demora: assim o
+ * compartilhar abre num toque novo (o celular bloqueia se o toque "venceu").
  */
-export const exportNodeImage = async (
+export const renderNodeBlob = async (
   node,
-  {
-    filename = "imagem.png",
-    background = "#050505",
-    scale = 3,
-    share = true,
-    title = "",
-  } = {},
+  { background = "#050505", scale = 3 } = {},
 ) => {
   if (!node) throw new Error("Nada para exportar");
   if (document.fonts?.ready) await document.fonts.ready;
@@ -163,7 +160,18 @@ export const exportNodeImage = async (
   }
   if (!blob) blob = await legacyBlob(node, { background, scale });
   if (!blob) throw new Error("Não foi possível gerar a imagem");
+  return blob;
+};
 
+/**
+ * Compartilha (celular) ou baixa a imagem.
+ * Chame direto no toque de um botão.
+ * @returns "shared" | "downloaded" | "cancelled"
+ */
+export const shareOrDownload = async (
+  blob,
+  { filename = "imagem.png", title = "", share = true } = {},
+) => {
   const file = new File([blob], filename, { type: "image/png" });
   if (share && navigator.canShare?.({ files: [file] })) {
     try {
@@ -171,6 +179,7 @@ export const exportNodeImage = async (
       return "shared";
     } catch (err) {
       if (err?.name === "AbortError") return "cancelled";
+      // NotAllowedError (toque vencido) etc.: tenta baixar
     }
   }
 
@@ -181,6 +190,24 @@ export const exportNodeImage = async (
   document.body.appendChild(link);
   link.click();
   link.remove();
-  setTimeout(() => URL.revokeObjectURL(url), 2000);
+  setTimeout(() => URL.revokeObjectURL(url), 60000);
   return "downloaded";
+};
+
+/**
+ * Exporta `node` como PNG (gera e já compartilha/baixa).
+ * @returns "shared" | "downloaded" | "cancelled"
+ */
+export const exportNodeImage = async (
+  node,
+  {
+    filename = "imagem.png",
+    background = "#050505",
+    scale = 3,
+    share = true,
+    title = "",
+  } = {},
+) => {
+  const blob = await renderNodeBlob(node, { background, scale });
+  return shareOrDownload(blob, { filename, title, share });
 };

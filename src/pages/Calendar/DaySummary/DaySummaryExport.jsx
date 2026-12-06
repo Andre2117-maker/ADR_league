@@ -6,7 +6,8 @@ import React, {
   useState,
 } from "react";
 import { createPortal } from "react-dom";
-import { exportNodeImage } from "../../../utils/exportImage";
+import { renderNodeBlob } from "../../../utils/exportImage";
+import ExportResult from "./ExportResult";
 import "./daysummary.css";
 
 /* ==========================================================================
@@ -252,25 +253,28 @@ export default function DaySummaryExport({
     if (h && Math.abs(h - avail) > 1) setAvail(h);
   });
 
+  // 1º passo: só gera a imagem (o compartilhar vem num toque novo)
+  const [result, setResult] = useState(null);
+  useEffect(() => {
+    if (!open) setResult(null);
+  }, [open]);
   const handleExport = async () => {
     setBusy(true);
     setMsg("");
     try {
-      const res = await exportNodeImage(posterRef.current, {
-        filename: `giro-${day}.png`,
+      const blob = await renderNodeBlob(posterRef.current, {
         background: "#ffffff",
         scale: 2,
-        title,
       });
-      if (res === "downloaded") setMsg("Imagem baixada!");
-      if (res === "shared") setMsg("Compartilhado!");
+      setResult(blob);
     } catch (err) {
-      console.error("Erro ao gerar o giro do dia:", err);
+      console.error("Erro ao gerar a giro do dia:", err);
       setMsg("Não foi possível gerar a imagem.");
     } finally {
       setBusy(false);
     }
   };
+
 
   /* ---------- Card de uma partida ---------- */
   const scorersOf = (m, side) => {
@@ -631,9 +635,17 @@ export default function DaySummaryExport({
               onClick={handleExport}
               disabled={busy || !dayMatches.length}
             >
-              {busy ? "GERANDO..." : "BAIXAR / COMPARTILHAR"}
+              {busy ? "GERANDO A IMAGEM..." : "GERAR IMAGEM"}
             </button>
             {msg && <p className="gd-msg">{msg}</p>}
+            {result && (
+              <ExportResult
+                blob={result}
+                filename={`giro-${day}.png`}
+                title={title}
+                onClose={() => setResult(null)}
+              />
+            )}
           </div>
         </div>,
         document.body,

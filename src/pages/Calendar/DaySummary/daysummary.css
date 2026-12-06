@@ -942,3 +942,80 @@ body.theme-aero .gd-msg {
 body.theme-aero .dt-swaps label span {
   color: rgba(215, 242, 255, 0.85);
 }
+
+/* ==========================================================================
+   IMAGEM PRONTA: aparece por cima da janela, com Compartilhar / Baixar
+   ========================================================================== */
+.gd-result {
+  position: fixed;
+  inset: 0;
+  z-index: 10001;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  padding: 18px 16px 24px;
+  overflow-y: auto;
+  background: rgba(5, 5, 5, 0.96);
+  color: #fff;
+  font-family: "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+.gd-result-head {
+  margin: 0;
+  color: #d4af37;
+  font-size: 0.7rem;
+  font-weight: 900;
+  letter-spacing: 2.5px;
+  text-transform: uppercase;
+}
+
+.gd-result-img {
+  display: block;
+  width: auto;
+  max-width: min(100%, 420px);
+  max-height: 62vh;
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.6);
+  /* deixa o "tocar e segurar > Salvar imagem" do celular funcionar */
+  -webkit-touch-callout: default;
+  user-select: auto;
+}
+
+.gd-result-tip {
+  max-width: 420px;
+  margin: 0;
+  color: #8a8f98;
+  font-size: 0.72rem;
+  text-align: center;
+}
+
+.gd-result-actions {
+  width: 100%;
+  max-width: 420px;
+  display: grid;
+  gap: 8px;
+}
+
+.gd-result-ghost {
+  min-height: 46px;
+  background: transparent;
+  color: #fff;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  font: inherit;
+  font-size: 0.72rem;
+  font-weight: 900;
+  letter-spacing: 2px;
+  cursor: pointer;
+}
+
+.theme-classic .gd-result-head {
+  color: #ff8aa5;
+}
+
+body.theme-aero .gd-result {
+  background: rgba(3, 42, 77, 0.95);
+}
+
+body.theme-aero .gd-result-head {
+  color: #a6ecff;
+}
