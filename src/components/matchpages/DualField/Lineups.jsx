@@ -1,4 +1,5 @@
 import React, { useMemo } from "react";
+import { formatarMinuto, ordemMinuto } from "../../../utils/minuto";
 import { Link } from "react-router-dom";
 
 /* ==========================================================================
@@ -94,11 +95,8 @@ const Glove = () => (
   </svg>
 );
 
-// o admin já salva "5'": não duplica o apóstrofo
-const minuteTxt = (m) => {
-  const v = String(m ?? "").replace(/'/g, "").trim();
-  return v ? `${v}'` : "";
-};
+// minuto como o admin salvou: 5'  ou  5'30"
+const minuteTxt = (m) => formatarMinuto(m);
 
 export default function Lineups({
   match,
@@ -226,7 +224,7 @@ export default function Lineups({
         const ib = info(b.id).subIn;
         if (ia && !ib) return -1;
         if (!ia && ib) return 1;
-        return (parseFloat(ia?.minute) || 0) - (parseFloat(ib?.minute) || 0);
+        return ordemMinuto(ia?.minute) - ordemMinuto(ib?.minute);
       });
 
     return {

@@ -1,0 +1,94 @@
+/* ==========================================================================
+   MINUTO DO LANCE: um quadrado para o minuto (') e outro para os segundos (")
+   Usa as variáveis do admin (--am-*), então segue o tema.
+   ========================================================================== */
+.amx-time {
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 10px;
+  margin: 6px 0 12px;
+}
+
+.amx-time-box {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  cursor: text;
+}
+
+.amx-time-box input {
+  width: 84px !important;
+  height: 72px !important;
+  margin: 0 !important;
+  padding: 0 18px 0 0 !important;
+  box-sizing: border-box;
+  background: transparent !important;
+  border: 2px solid var(--am-line-strong, rgba(255, 255, 255, 0.25)) !important;
+  border-radius: 0 !important;
+  color: var(--am-text, #fff) !important;
+  font: inherit;
+  font-size: 2rem !important;
+  font-weight: 900;
+  font-variant-numeric: tabular-nums;
+  text-align: center !important;
+  outline: none;
+  transition: border-color 0.15s ease;
+}
+
+.amx-time-box input:focus {
+  border-color: var(--am-accent, #d4af37) !important;
+}
+
+.amx-time-box input::placeholder {
+  color: var(--am-muted, rgba(255, 255, 255, 0.35));
+  opacity: 0.5;
+}
+
+.amx-time-box.is-extra input {
+  width: 64px !important;
+  padding: 0 !important;
+}
+
+/* o ' e o " ficam dentro do quadrado, no canto */
+.amx-time-mark {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  color: var(--am-accent, #d4af37);
+  font-size: 1.4rem;
+  font-weight: 900;
+  line-height: 1;
+  pointer-events: none;
+}
+
+.amx-time-box small {
+  color: var(--am-muted, rgba(255, 255, 255, 0.55));
+  font-size: 0.56rem;
+  font-weight: 900;
+  letter-spacing: 1.6px;
+  text-transform: uppercase;
+}
+
+.amx-time-plus {
+  align-self: center;
+  margin-top: -18px;
+  color: var(--am-accent, #d4af37);
+  font-size: 1.4rem;
+  font-weight: 900;
+}
+
+.amx-time-preview {
+  margin: 0 0 12px;
+  color: var(--am-muted, rgba(255, 255, 255, 0.55));
+  font-size: 0.74rem;
+  text-align: center;
+}
+
+.amx-time-preview b {
+  color: var(--am-text, #fff);
+  font-size: 0.9rem;
+  font-variant-numeric: tabular-nums;
+}

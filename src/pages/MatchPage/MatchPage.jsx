@@ -1,4 +1,5 @@
 import React, { useState, useEffect, useMemo } from "react";
+import { formatarMinuto } from "../../utils/minuto";
 import { useParams, useNavigate, Link } from "react-router-dom";
 import { db } from "../../firebase.js";
 import { doc, updateDoc, arrayUnion } from "firebase/firestore";
@@ -492,7 +493,7 @@ function MatchPage({ matches, players, isAdmin, setMatchToEdit }) {
     );
     const yellowReasons = yellowEvents
       .map((e) =>
-        e.minute ? `${e.minute}' - ${e.reason || "Cartão Amarelo"}` : e.reason,
+        e.minute ? `${formatarMinuto(e.minute)} - ${e.reason || "Cartão Amarelo"}` : e.reason,
       )
       .filter(Boolean)
       .join(" • ");
@@ -501,7 +502,7 @@ function MatchPage({ matches, players, isAdmin, setMatchToEdit }) {
     );
     const redReasons = redEvents
       .map((e) =>
-        e.minute ? `${e.minute}' - ${e.reason || "Cartão Vermelho"}` : e.reason,
+        e.minute ? `${formatarMinuto(e.minute)} - ${e.reason || "Cartão Vermelho"}` : e.reason,
       )
       .filter(Boolean)
       .join(" • ");
@@ -849,7 +850,7 @@ function MatchPage({ matches, players, isAdmin, setMatchToEdit }) {
             tabIndex="0"
             title={
               swap?.minute
-                ? `Troca de goleiro aos ${swap.minute}`
+                ? `Troca de goleiro aos ${formatarMinuto(swap.minute)}`
                 : "Troca de goleiro"
             }
           >

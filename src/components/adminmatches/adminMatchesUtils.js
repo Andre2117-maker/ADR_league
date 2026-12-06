@@ -1,3 +1,4 @@
+import { formatarMinuto } from "../../utils/minuto";
 /* ==========================================================================
    ADMIN MATCHES — CONSTANTES E FUNÇÕES PURAS
    (tudo que não é tela fica aqui; os componentes só importam)
@@ -75,13 +76,8 @@ export const norm = (s) =>
 export const fmtClock = (s) =>
   `${String(Math.floor(s / 60)).padStart(2, "0")}:${String(s % 60).padStart(2, "0")}`;
 
-/** "12" -> "12'", "45+2" -> "45+2'", "" -> "" */
-export const normalizeMinute = (raw) => {
-  const v = String(raw || "")
-    .trim()
-    .replace(/[’'`´]+/g, "");
-  return v ? `${v}'` : "";
-};
+/** "12" -> "12'", "12'34\"" fica igual, "45+2" -> "45+2'", "" -> "" */
+export const normalizeMinute = (raw) => formatarMinuto(raw);
 
 export const todayISO = () => {
   const hoje = new Date();

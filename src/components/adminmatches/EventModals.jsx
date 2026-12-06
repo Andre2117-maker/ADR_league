@@ -1,6 +1,8 @@
-import React, { useMemo, useState } from "react";
+import React, { useMemo, useRef, useState } from "react";
 import Modal from "./Modal";
-import { norm, normalizeMinute, CARD_REASONS } from "./adminMatchesUtils";
+import { norm, CARD_REASONS } from "./adminMatchesUtils";
+import { lerMinuto, montarMinuto, formatarMinuto } from "../../utils/minuto";
+import "./minuteModal.css";
 
 /* ==========================================================================
    ASSISTÊNCIA — toque no nome de quem deu o passe (ou "Sem assistência")
@@ -42,12 +44,33 @@ export function AssistModal({ scorerName, candidates, onPick, onClose }) {
 }
 
 /* ==========================================================================
-   MINUTO — digita o número; "+" vira acréscimo; o ' é colocado sozinho
+   MINUTO — um quadrado para o minuto (') e outro para os segundos (")
+   Segundos são opcionais. Acréscimo abre um terceiro quadrado (45 + 2).
    ========================================================================== */
-export function MinuteModal({ title = "⏱️ Minuto do lance", initial = "", suggestion, onSave, onClose }) {
-  const [value, setValue] = useState(String(initial || "").replace(/'/g, ""));
+const soNumero = (v, max) => {
+  const n = String(v ?? "").replace(/\D/g, "").slice(0, max);
+  return n;
+};
 
-  const save = (v = value) => onSave(normalizeMinute(v));
+export function MinuteModal({ title = "Minuto do lance", initial = "", suggestion, onSave, onClose }) {
+  const ini = lerMinuto(initial) || { min: "", extra: 0, sec: null };
+  const [min, setMin] = useState(ini.min === "" ? "" : String(ini.min));
+  const [extra, setExtra] = useState(ini.extra ? String(ini.extra) : "");
+  const [comExtra, setComExtra] = useState(Boolean(ini.extra));
+  const [sec, setSec] = useState(ini.sec === null ? "" : String(ini.sec).padStart(2, "0"));
+  const secRef = useRef(null);
+
+  const valor = montarMinuto({
+    min: min === "" ? "" : Number(min),
+    extra: comExtra && extra ? Number(extra) : 0,
+    sec: sec === "" ? null : Math.min(59, Number(sec)),
+  });
+
+  const save = (v = valor) => onSave(v);
+
+  const teclas = (e) => {
+    if (e.key === "Enter") save();
+  };
 
   return (
     <Modal
@@ -64,27 +87,88 @@ export function MinuteModal({ title = "⏱️ Minuto do lance", initial = "", su
         </>
       }
     >
-      <div className="amx-minute">
-        <input
-          className="am-input amx-minute-input"
-          type="text"
-          inputMode="numeric"
-          autoFocus
-          placeholder="Ex: 15"
-          value={value}
-          onChange={(e) => setValue(e.target.value.replace(/[^0-9+]/g, ""))}
-          onKeyDown={(e) => e.key === "Enter" && save()}
-        />
-        <span className="amx-minute-mark">'</span>
+      <div className="amx-time">
+        <label className="amx-time-box">
+          <input
+            type="text"
+            inputMode="numeric"
+            autoFocus
+            placeholder="00"
+            aria-label="Minutos"
+            value={min}
+            onChange={(e) => {
+              const v = soNumero(e.target.value, 3);
+              setMin(v);
+              // digitou 2 números no minuto: pula pros segundos
+              if (v.length === 2 && !comExtra) secRef.current?.focus();
+            }}
+            onKeyDown={teclas}
+          />
+          <span className="amx-time-mark">'</span>
+          <small>min</small>
+        </label>
+
+        {comExtra && (
+          <>
+            <span className="amx-time-plus">+</span>
+            <label className="amx-time-box is-extra">
+              <input
+                type="text"
+                inputMode="numeric"
+                placeholder="0"
+                aria-label="Acréscimo"
+                value={extra}
+                onChange={(e) => setExtra(soNumero(e.target.value, 2))}
+                onKeyDown={teclas}
+              />
+              <small>acrésc.</small>
+            </label>
+          </>
+        )}
+
+        <label className="amx-time-box">
+          <input
+            ref={secRef}
+            type="text"
+            inputMode="numeric"
+            placeholder="00"
+            aria-label="Segundos"
+            value={sec}
+            onChange={(e) => {
+              const v = soNumero(e.target.value, 2);
+              setSec(v && Number(v) > 59 ? "59" : v);
+            }}
+            onBlur={() => sec.length === 1 && setSec(sec.padStart(2, "0"))}
+            onKeyDown={teclas}
+          />
+          <span className="amx-time-mark">"</span>
+          <small>seg</small>
+        </label>
       </div>
 
+      <p className="amx-time-preview">
+        Vai ficar: <b>{valor || "sem minuto"}</b>
+      </p>
+
       <div className="am-chips">
-        <button type="button" className="am-chip" onClick={() => setValue((v) => (v.includes("+") ? v : `${v}+`))}>
+        <button
+          type="button"
+          className={`am-chip ${comExtra ? "on" : ""}`}
+          onClick={() => {
+            setComExtra((v) => !v);
+            if (comExtra) setExtra("");
+          }}
+        >
           + Acréscimo
         </button>
+        {sec !== "" && (
+          <button type="button" className="am-chip" onClick={() => setSec("")}>
+            Sem segundos
+          </button>
+        )}
         {suggestion && (
-          <button type="button" className="am-chip on" onClick={() => save(String(suggestion))}>
-            Agora ({suggestion}')
+          <button type="button" className="am-chip on" onClick={() => save(formatarMinuto(String(suggestion)))}>
+            Agora ({formatarMinuto(String(suggestion))})
           </button>
         )}
       </div>

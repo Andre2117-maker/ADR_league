@@ -1,4 +1,5 @@
 import React, { useEffect, useMemo, useRef, useState } from "react";
+import { formatarMinuto, ordemMinuto } from "../../../utils/minuto";
 import { PenaltiesResult, buildKicks } from "../PenaltyResult/PenaltyResult";
 import "./MatchTimeline.css";
 
@@ -161,7 +162,7 @@ const EventCard = ({
     className={`mt-item side-${side} kind-${kind} ${photos.length > 1 ? "is-wide" : ""}`}
   >
     <div className={`mt-card ${photos.length > 1 ? "is-double" : ""}`}>
-      {minute && <span className="mt-minute">{minute}'</span>}
+      {minute && <span className="mt-minute">{formatarMinuto(minute)}</span>}
 
       <div className="mt-photos">
         {photos.map((src, i) => (
@@ -202,7 +203,7 @@ const MarkerCard = ({ icon, label, sub }) => (
 /* ==========================================================================
    TIMELINE
    ========================================================================== */
-const parseMinute = (m) => parseFloat(String(m ?? "").replace("+", ".")) || 0;
+const parseMinute = (m) => ordemMinuto(m);
 
 const shortName = (n) => {
   const parts = String(n || "")

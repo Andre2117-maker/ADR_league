@@ -1,4 +1,5 @@
 import React, { useEffect, useMemo, useState } from "react";
+import { formatarMinuto } from "../../../utils/minuto";
 import { createPortal } from "react-dom";
 import { Link } from "react-router-dom";
 
@@ -26,10 +27,7 @@ const GloveIco = () => (
 
 const isYellow = (t) => t === "YELLOW" || t === "YELLOW_CARD";
 const isRed = (t) => t === "RED" || t === "RED_CARD";
-const minTxt = (m) => {
-  const v = String(m ?? "").replace(/'/g, "").trim();
-  return v ? `${v}'` : "";
-};
+const minTxt = (m) => formatarMinuto(m);
 
 export default function OpponentRoster({ match, players = [] }) {
   const team = match?.teamB || {};
