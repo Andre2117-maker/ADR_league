@@ -1,6 +1,6 @@
 import React, { useState, useMemo, useCallback } from "react";
 import { useNavigate } from "react-router-dom";
-import html2canvas from "html2canvas";
+import { renderNodeBlob, shareOrDownload } from "../../utils/exportImage";
 import "./home.css";
 
 // Componentes
@@ -20,68 +20,31 @@ import ClubExplore from "../ClubExplore/ClubExplore";
 import HeadToHead from "./HeadToHead/HeadToHead";
 
 /* ==========================================================================
-   EXPORTAÇÃO: o html2canvas só entende cores em rgb/rgba/hex.
-   Cores modernas (color(), oklab(), oklch(), lab(), lch() — inclusive as que
-   o navegador gera a partir de color-mix) quebram o print. Esta função
-   converte tudo para rgba na CÓPIA usada pelo html2canvas.
+   EXPORTAÇÃO DA TABELA
+   Usa o mesmo motor do Giro do dia (html-to-image): o próprio navegador
+   "fotografa" a tabela, então ela sai com o CSS do tema que estiver ativo
+   (ADR, IDR, Classic ou Aero) — degradês, cores modernas, sombras, fontes.
    ========================================================================== */
-const MODERN_COLOR_RE =
-  /\b(?:color|oklab|oklch|lab|lch)\((?:[^()]|\([^()]*\))*\)/g;
+const TEMAS = ["idr", "classic", "aero"];
 
-const COLOR_PROPS = [
-  "color",
-  "background-color",
-  "border-top-color",
-  "border-right-color",
-  "border-bottom-color",
-  "border-left-color",
-  "outline-color",
-  "text-decoration-color",
-  "column-rule-color",
-  "caret-color",
-  "fill",
-  "stroke",
-  "box-shadow",
-  "text-shadow",
-  "background-image",
-];
+// Descobre o tema olhando o próprio elemento e os pais dele (não a página inteira)
+const temaDoElemento = (el) =>
+  TEMAS.find(
+    (t) =>
+      el.closest(`.theme-${t}`) ||
+      document.body.classList.contains(`theme-${t}`) ||
+      document.documentElement.classList.contains(`theme-${t}`),
+  ) || "adr";
 
-const sanitizeColorsForCanvas = (doc, root) => {
-  const canvas = doc.createElement("canvas");
-  canvas.width = 1;
-  canvas.height = 1;
-  const ctx = canvas.getContext("2d", { willReadFrequently: true });
-  if (!ctx) return;
-  const cache = new Map();
-
-  // Pinta 1 pixel com a cor e lê de volta em RGBA
-  const toRgba = (value) => {
-    if (cache.has(value)) return cache.get(value);
-    ctx.clearRect(0, 0, 1, 1);
-    ctx.fillStyle = "rgba(0, 0, 0, 0)";
-    ctx.fillStyle = value;
-    ctx.fillRect(0, 0, 1, 1);
-    const [r, g, b, a] = ctx.getImageData(0, 0, 1, 1).data;
-    const out = `rgba(${r}, ${g}, ${b}, ${(a / 255).toFixed(3)})`;
-    cache.set(value, out);
-    return out;
-  };
-
-  const view = doc.defaultView || window;
-  [root, ...root.querySelectorAll("*")].forEach((el) => {
-    const cs = view.getComputedStyle(el);
-    COLOR_PROPS.forEach((prop) => {
-      const value = cs.getPropertyValue(prop);
-      if (!value || !MODERN_COLOR_RE.test(value)) return;
-      MODERN_COLOR_RE.lastIndex = 0;
-      el.style.setProperty(
-        prop,
-        value.replace(MODERN_COLOR_RE, toRgba),
-        "important",
-      );
-    });
-    MODERN_COLOR_RE.lastIndex = 0;
-  });
+// Pega a cor de fundo de verdade (primeiro pai com fundo não transparente)
+const fundoDoElemento = (el) => {
+  for (let n = el; n; n = n.parentElement) {
+    const bg = getComputedStyle(n).backgroundColor;
+    const transparente =
+      !bg || bg === "transparent" || /rgba\([^)]*,\s*0\)$/.test(bg);
+    if (!transparente) return bg;
+  }
+  return "#050505";
 };
 
 function Home({ players, matches, getBestPartner, isAdmin }) {
@@ -284,42 +247,28 @@ function Home({ players, matches, getBestPartner, isAdmin }) {
     (a, b) => b.assists - a.assists,
   );
 
+  const [exportando, setExportando] = useState(false);
+
   const exportTabela = async () => {
     const element = document.getElementById("tabela-content");
-    if (!element) return;
+    if (!element || exportando) return;
 
-    const isIdr = Boolean(document.querySelector(".theme-idr"));
-    const isClassic = document.body.classList.contains("theme-classic");
-
-    // Espera as fontes carregarem para o print não sair com fonte errada
-    if (document.fonts?.ready) await document.fonts.ready;
-
+    const tema = temaDoElemento(element);
+    setExportando(true);
     try {
-      const canvas = await html2canvas(element, {
-        backgroundColor: isIdr ? "#ffffff" : isClassic ? "#1d1222" : "#050505",
+      const blob = await renderNodeBlob(element, {
+        background: fundoDoElemento(element),
         scale: 2,
-        useCORS: true,
-        // O html2canvas não entende texto com degradê (background-clip: text)
-        // nem animações: na cópia usada para o print, liga o "modo exportação"
-        onclone: (clonedDoc) => {
-          const root = clonedDoc.getElementById("tabela-content");
-          if (!root) return;
-          root.classList.add("is-exporting");
-          sanitizeColorsForCanvas(clonedDoc, root);
-        },
       });
-
-      const link = document.createElement("a");
-      link.download = isIdr
-        ? "tabela-idr.png"
-        : isClassic
-          ? "tabela-adr-classic.png"
-          : "tabela-adr.png";
-      link.href = canvas.toDataURL("image/png");
-      link.click();
+      await shareOrDownload(blob, {
+        filename: tema === "adr" ? "tabela-adr.png" : `tabela-${tema}.png`,
+        title: "Classificação geral",
+      });
     } catch (err) {
       console.error("Erro ao exportar tabela:", err);
       alert("Não foi possível exportar a tabela. Tente de novo.");
+    } finally {
+      setExportando(false);
     }
   };
 
@@ -362,11 +311,15 @@ function Home({ players, matches, getBestPartner, isAdmin }) {
 
       <div className="home-layout">
         <aside className="side-cards">
-          <button className="export-btn" onClick={exportTabela}>
+          <button
+            className="export-btn"
+            onClick={exportTabela}
+            disabled={exportando}
+          >
             <svg viewBox="0 0 24 24" aria-hidden="true">
               <path d="M12 3v12m0 0l-4.5-4.5M12 15l4.5-4.5M4 17v3h16v-3" />
             </svg>
-            Exportar tabela
+            {exportando ? "Gerando..." : "Exportar tabela"}
           </button>
           <TopScorersCard players={sortedByGoals} limit={3} />
           <TopAssistsCard players={sortedByAssists} limit={3} />

@@ -17,36 +17,22 @@ import "../styles/Tabelas/rankingtable.css";
 /* ==========================================================================
    ÍCONES DE TRAÇO FINO (substituem os emojis; herdam a cor do tema)
    ========================================================================== */
-// Bola clássica: círculo sólido com os gomos recortados na cor do fundo
-const BallIcon = ({ className = "" }) => {
-  const clipId = `rk-ball-${React.useId().replace(/:/g, "")}`;
-  return (
-    <svg
-      className={`rk-glyph ${className}`}
-      viewBox="0 0 24 24"
-      aria-hidden="true"
-      style={{ fill: "currentColor", stroke: "none" }}
-    >
-      <defs>
-        <clipPath id={clipId}>
-          <circle cx="12" cy="12" r="9.4" />
-        </clipPath>
-      </defs>
-      <circle cx="12" cy="12" r="9.4" fill="currentColor" />
-      <g
-        clipPath={`url(#${clipId})`}
-        style={{ fill: "var(--rk-bg, #050505)", stroke: "none" }}
-      >
-        <path d="M12 8.6l3.25 2.36-1.24 3.82H9.99l-1.24-3.82z" />
-        <path d="M12 1.2l2.6 2.2-.4 2.2H9.8l-.4-2.2z" />
-        <path d="M22.6 9.4l-.6 3.4-2 .8-1.4-1.8.8-3z" />
-        <path d="M17.8 21.6l-3.3.4-1-1.9 1.6-1.8 2.9.6z" />
-        <path d="M6.2 21.6l3.3.4 1-1.9-1.6-1.8-2.9.6z" />
-        <path d="M1.4 9.4l.6 3.4 2 .8 1.4-1.8-.8-3z" />
-      </g>
-    </svg>
-  );
-};
+// Bola clássica: círculo sólido com os gomos VAZADOS (furos de verdade).
+// Antes era clipPath + cor do fundo por cima, e na exportação o clipPath
+// se perdia e a bola saía toda preta. Agora é um desenho só, sem clipPath.
+const BALL_PATH =
+  "M21.4 12 L21.38 12.61 L21.32 13.23 L21.22 13.83 L21.08 14.43 L20.9 15.02 L20.68 15.6 L20.43 16.16 L20.14 16.7 L19.82 17.22 L19.46 17.72 L19.07 18.2 L18.65 18.65 L18.2 19.07 L17.72 19.46 L17.22 19.82 L16.7 20.14 L16.16 20.43 L15.6 20.68 L15.02 20.9 L14.43 21.08 L13.83 21.22 L13.23 21.32 L12.61 21.38 L12 21.4 L11.39 21.38 L10.77 21.32 L10.17 21.22 L9.57 21.08 L8.98 20.9 L8.4 20.68 L7.84 20.43 L7.3 20.14 L6.78 19.82 L6.28 19.46 L5.8 19.07 L5.35 18.65 L4.93 18.2 L4.54 17.72 L4.18 17.22 L3.86 16.7 L3.57 16.16 L3.32 15.6 L3.1 15.02 L2.92 14.43 L2.78 13.83 L2.68 13.23 L2.62 12.61 L2.6 12 L2.62 11.39 L2.68 10.77 L2.78 10.17 L2.92 9.57 L3.1 8.98 L3.32 8.4 L3.57 7.84 L3.86 7.3 L4.18 6.78 L4.54 6.28 L4.93 5.8 L5.35 5.35 L5.8 4.93 L6.28 4.54 L6.78 4.18 L7.3 3.86 L7.84 3.57 L8.4 3.32 L8.98 3.1 L9.57 2.92 L10.17 2.78 L10.77 2.68 L11.39 2.62 L12 2.6 L12.61 2.62 L13.23 2.68 L13.83 2.78 L14.43 2.92 L15.02 3.1 L15.6 3.32 L16.16 3.57 L16.7 3.86 L17.22 4.18 L17.72 4.54 L18.2 4.93 L18.65 5.35 L19.07 5.8 L19.46 6.28 L19.82 6.78 L20.14 7.3 L20.43 7.84 L20.68 8.4 L20.9 8.98 L21.08 9.57 L21.22 10.17 L21.32 10.77 L21.38 11.39Z M12 8.6 L15.25 10.96 L14.01 14.78 L9.99 14.78 L8.75 10.96Z M10.12 2.79 L10.17 2.78 L10.77 2.68 L11.39 2.62 L12 2.6 L12.61 2.62 L13.23 2.68 L13.83 2.78 L13.88 2.79 L14.6 3.4 L14.2 5.6 L9.8 5.6 L9.4 3.4Z M20.93 9.09 L21.08 9.57 L21.22 10.17 L21.32 10.77 L21.38 11.39 L21.4 12 L21.38 12.61 L21.34 13.07 L20 13.6 L18.6 11.8 L19.4 8.8Z M17.97 19.25 L17.72 19.46 L17.22 19.82 L16.7 20.14 L16.16 20.43 L15.6 20.68 L15.02 20.9 L14.43 21.08 L14.06 21.17 L13.5 20.1 L15.1 18.3 L18 18.9Z M6.03 19.25 L6.28 19.46 L6.78 19.82 L7.3 20.14 L7.84 20.43 L8.4 20.68 L8.98 20.9 L9.57 21.08 L9.94 21.17 L10.5 20.1 L8.9 18.3 L6 18.9Z M3.07 9.09 L2.92 9.57 L2.78 10.17 L2.68 10.77 L2.62 11.39 L2.6 12 L2.62 12.61 L2.66 13.07 L4 13.6 L5.4 11.8 L4.6 8.8Z";
+
+const BallIcon = ({ className = "" }) => (
+  <svg
+    className={`rk-glyph ${className}`}
+    viewBox="0 0 24 24"
+    aria-hidden="true"
+    style={{ stroke: "none" }}
+  >
+    <path fill="currentColor" fillRule="evenodd" d={BALL_PATH} />
+  </svg>
+);
 
 const ICON_PATHS = {
   // Chuteira de perfil com travas
