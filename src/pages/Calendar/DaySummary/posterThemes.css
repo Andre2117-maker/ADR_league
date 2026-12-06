@@ -1,0 +1,1618 @@
+@import url("https://fonts.googleapis.com/css2?family=Anton&family=Archivo+Black&family=Inter:ital,wght@0,600;0,800;0,900;1,900&display=swap");
+
+/* ==========================================================================
+   PÔSTERES POR TEMA — Giro do dia (.gd-poster), Seleção do dia (.dt-poster)
+   e Líderes (.ld-poster). A classe do estilo fica no próprio pôster:
+     .ps-adr      preto e dourado
+     .ps-idr      jornal (papel, preto e branco)
+     .ps-classic  figurinha retrô (roxo, rosa, vermelho)
+     .ps-aero     vidro azul com bolhas e gel
+     .ps-original o modelo antigo (papel e areia) — sem regras aqui
+   Só muda cor, fonte, borda e fundo: as MEDIDAS são as mesmas em todos,
+   para a distribuição dos jogos continuar certa.
+   ========================================================================== */
+
+/* ---------- Escolha do estilo (na janela) ---------- */
+.gd-styles {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.gd-styles-label {
+  color: #7c8088;
+  font-size: 0.58rem;
+  font-weight: 900;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
+
+.gd-styles-row {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 6px;
+}
+
+.gd-style-btn {
+  display: inline-flex !important;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  width: auto !important;
+  min-height: 36px;
+  margin: 0 !important;
+  padding: 0 6px !important;
+  background: #151515 !important;
+  color: #8a8f98 !important;
+  border: 1px solid rgba(255, 255, 255, 0.12) !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  font: inherit;
+  font-size: 0.6rem !important;
+  font-weight: 900;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+
+.gd-style-btn.on {
+  color: #ffffff !important;
+  border-color: #d4af37 !important;
+  background: rgba(212, 175, 55, 0.1) !important;
+}
+
+.gd-style-swatch {
+  flex-shrink: 0;
+  width: 12px;
+  height: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.4);
+}
+
+.sw-adr .gd-style-swatch {
+  background: linear-gradient(135deg, #050505 50%, #d4af37 50%);
+}
+.sw-idr .gd-style-swatch {
+  background: linear-gradient(135deg, #ffffff 50%, #000000 50%);
+}
+.sw-classic .gd-style-swatch {
+  background: linear-gradient(135deg, #7b3aa8, #b8307a, #e3263a);
+}
+.sw-aero .gd-style-swatch {
+  border-radius: 50%;
+  background: linear-gradient(180deg, #63e2ff, #0a80c6);
+}
+.sw-original .gd-style-swatch {
+  background: linear-gradient(135deg, #f3e8d4 50%, #18c93a 50%);
+}
+
+@media (max-width: 480px) {
+  .gd-styles-row {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+body.theme-aero .gd-styles-label {
+  color: rgba(215, 242, 255, 0.85);
+}
+
+body.theme-aero .gd-style-btn {
+  border-color: rgba(255, 255, 255, 0.35) !important;
+  background: rgba(3, 42, 77, 0.45) !important;
+  color: rgba(230, 248, 255, 0.85) !important;
+}
+
+body.theme-aero .gd-style-btn.on {
+  border-color: #ffffff !important;
+  background: var(--tb-gel, #17aee9) !important;
+  color: #ffffff !important;
+}
+
+/* ==========================================================================
+   1. GIRO DO DIA
+   ========================================================================== */
+
+/* ---------------- ADR: preto e dourado ---------------- */
+.gd-poster.ps-adr {
+  --ps-title-k: 0.8;
+  background:
+    radial-gradient(90% 34% at 50% 0%, rgba(212, 175, 55, 0.2), transparent 70%),
+    #050505;
+  color: #ffffff;
+  font-family: "Inter", "Open Sans", Arial, sans-serif;
+}
+
+.ps-adr .gd-title {
+  font-family: "Inter", "Open Sans", Arial, sans-serif;
+  font-weight: 900;
+  font-style: italic;
+  letter-spacing: 1px;
+  color: #d4af37;
+}
+
+.ps-adr .gd-rule {
+  height: 1px;
+  background: linear-gradient(90deg, transparent, #d4af37 50%, transparent);
+}
+
+.ps-adr .gd-brand {
+  color: #ffffff;
+  letter-spacing: 2px;
+}
+
+.ps-adr .gd-date {
+  color: #d4af37;
+}
+
+.ps-adr .gd-diamond {
+  border-color: #d4af37;
+}
+
+.ps-adr .gd-slot {
+  border-bottom-color: #1f1f1f;
+}
+
+.ps-adr .gd-card {
+  border: 1px solid rgba(212, 175, 55, 0.6);
+  border-radius: 2px;
+  background: #0c0c0c;
+}
+
+.ps-adr .gd-face {
+  background: linear-gradient(180deg, #1b1b1b, #0c0c0c);
+}
+
+.ps-adr .gd-noface {
+  background: #2a2a2a;
+}
+
+.ps-adr .gd-center {
+  background: linear-gradient(180deg, #161616 0%, #050505 100%);
+  border-left: 1px solid rgba(212, 175, 55, 0.35);
+  border-right: 1px solid rgba(212, 175, 55, 0.35);
+}
+
+.ps-adr .gd-label {
+  color: #d4af37;
+  letter-spacing: 1.5px;
+}
+
+.ps-adr .gd-side b {
+  color: #ffffff;
+  font-weight: 900;
+  font-style: italic;
+}
+
+.ps-adr .gd-score i {
+  width: 1px;
+  background: #d4af37;
+}
+
+.ps-adr .gd-pen {
+  color: #d4af37;
+}
+
+.ps-adr .gd-scorers span {
+  color: #b8b8b8;
+}
+
+.ps-adr .gd-photo {
+  border: 1px solid rgba(212, 175, 55, 0.6);
+  border-radius: 2px;
+  background: #111111;
+}
+
+.ps-adr .gd-photo.is-empty {
+  background:
+    radial-gradient(60% 60% at 50% 50%, rgba(212, 175, 55, 0.25), transparent 70%),
+    #0a0a0a;
+}
+
+.ps-adr .gd-empty {
+  color: #8a8a8a;
+}
+
+/* ---------------- IDR: página de jornal ---------------- */
+.gd-poster.ps-idr {
+  --ps-title-k: 0.74;
+  background: #ffffff;
+  color: #0a0a0a;
+  font-family: "Inter", "Open Sans", Arial, sans-serif;
+}
+
+.ps-idr .gd-title {
+  font-family: "Archivo Black", "Arial Black", sans-serif;
+  font-weight: 400;
+  letter-spacing: -0.5px;
+  color: #000000;
+}
+
+.ps-idr .gd-rule {
+  height: 2px;
+  background: #000000;
+}
+
+.ps-idr .gd-rule:first-child {
+  height: 7px;
+}
+
+.ps-idr .gd-brand {
+  font-weight: 800;
+  letter-spacing: 2px;
+}
+
+.ps-idr .gd-date {
+  padding: 2px 8px;
+  background: #000000;
+  color: #ffffff;
+}
+
+.ps-idr .gd-diamond {
+  border-color: #000000;
+  background: #000000;
+}
+
+.ps-idr .gd-slot {
+  border-bottom: 1px solid #000000;
+}
+
+.ps-idr .gd-card {
+  border: 2px solid #000000;
+  border-radius: 0;
+  background: #ffffff;
+}
+
+.ps-idr .gd-face {
+  background: #eeeeea;
+}
+
+.ps-idr .gd-noface {
+  background: #cfcfca;
+}
+
+.ps-idr .gd-center {
+  background: #000000;
+}
+
+.ps-idr .gd-label {
+  color: #ffffff;
+  letter-spacing: 1.5px;
+}
+
+.ps-idr .gd-side b {
+  color: #ffffff;
+  font-family: "Archivo Black", "Arial Black", sans-serif;
+  font-weight: 400;
+}
+
+.ps-idr .gd-score i {
+  background: #ffffff;
+}
+
+.ps-idr .gd-pen {
+  color: #ffffff;
+}
+
+.ps-idr .gd-scorers span {
+  color: #222222;
+  text-transform: uppercase;
+}
+
+.ps-idr .gd-photo {
+  border: 2px solid #000000;
+  border-radius: 0;
+  background: #eeeeea;
+}
+
+.ps-idr .gd-photo.is-empty {
+  background: repeating-linear-gradient(-45deg, #000 0 6px, #1c1c1c 6px 12px);
+}
+
+/* ---------------- CLASSIC: figurinha retrô ---------------- */
+.gd-poster.ps-classic {
+  --ps-title-k: 1;
+  background:
+    repeating-linear-gradient(-55deg, rgba(255, 255, 255, 0.045) 0 12px, transparent 12px 26px),
+    linear-gradient(160deg, #2c1242 0%, #1d1222 50%, #2b0f1f 100%);
+  color: #ffffff;
+  font-family: "Open Sans", Arial, sans-serif;
+}
+
+.ps-classic .gd-title {
+  font-family: "Anton", "Impact", sans-serif;
+  font-weight: 400;
+  font-style: italic;
+  letter-spacing: 1px;
+  color: #ffffff;
+  text-shadow:
+    0.05em 0.05em 0 #e3263a,
+    0.1em 0.1em 0 #7b3aa8;
+}
+
+.ps-classic .gd-rule {
+  height: 4px;
+  border-radius: 2px;
+  background: linear-gradient(90deg, #7b3aa8, #b8307a 50%, #e3263a);
+}
+
+.ps-classic .gd-brand {
+  color: #ffd1dc;
+  letter-spacing: 1.5px;
+}
+
+.ps-classic .gd-date {
+  padding: 1px 8px;
+  border: 2px solid #ffffff;
+  border-radius: 6px;
+  background: #120a16;
+  color: #ffffff;
+  transform: rotate(-2deg);
+}
+
+.ps-classic .gd-diamond {
+  border-color: #ff8aa5;
+}
+
+.ps-classic .gd-slot {
+  border-bottom: 2px dashed rgba(255, 138, 165, 0.3);
+}
+
+.ps-classic .gd-card {
+  border: 2px solid #ffffff;
+  border-radius: 10px;
+  background: linear-gradient(180deg, #8a3cb8 0%, #b8307a 100%);
+  box-shadow: 0 3px 0 #120a16;
+}
+
+.ps-classic .gd-row > .gd-match:nth-child(odd) .gd-card {
+  transform: rotate(-1deg);
+}
+
+.ps-classic .gd-row > .gd-match:nth-child(even) .gd-card {
+  transform: rotate(1deg);
+}
+
+.ps-classic .gd-noface {
+  background: rgba(255, 255, 255, 0.28);
+}
+
+.ps-classic .gd-center {
+  background: #120a16;
+}
+
+.ps-classic .gd-label {
+  color: #ff8aa5;
+  letter-spacing: 1px;
+}
+
+.ps-classic .gd-side b {
+  color: #ffffff;
+  font-family: "Anton", "Impact", sans-serif;
+  font-weight: 400;
+  font-style: italic;
+  text-shadow: 2px 2px 0 #e3263a;
+}
+
+.ps-classic .gd-score i {
+  background: #ff8aa5;
+}
+
+.ps-classic .gd-pen {
+  color: #ffd1dc;
+}
+
+.ps-classic .gd-scorers span {
+  color: #ffd1dc;
+}
+
+.ps-classic .gd-photo {
+  border: 3px solid #ffffff;
+  border-radius: 14px;
+  background: #2a1830;
+}
+
+.ps-classic .gd-photo.is-empty {
+  background:
+    repeating-linear-gradient(-55deg, rgba(255, 255, 255, 0.08) 0 12px, transparent 12px 26px),
+    linear-gradient(120deg, #7b3aa8, #b8307a 55%, #e3263a);
+}
+
+.ps-classic .gd-empty {
+  color: #ffd1dc;
+}
+
+/* ---------------- AERO: vidro azul, bolhas e gel ---------------- */
+.gd-poster.ps-aero {
+  --ps-title-k: 0.8;
+  background:
+    radial-gradient(circle at 12% 88%, rgba(255, 255, 255, 0.16) 0 46px, transparent 47px),
+    radial-gradient(circle at 90% 10%, rgba(255, 255, 255, 0.14) 0 70px, transparent 71px),
+    radial-gradient(circle at 78% 72%, rgba(143, 227, 255, 0.16) 0 26px, transparent 27px),
+    radial-gradient(circle at 26% 30%, rgba(143, 227, 255, 0.12) 0 16px, transparent 17px),
+    linear-gradient(180deg, #1aa3e8 0%, #0d6bab 42%, #074a80 100%);
+  color: #ffffff;
+  font-family: "Segoe UI", "Open Sans", Arial, sans-serif;
+}
+
+.ps-aero .gd-title {
+  font-family: "Segoe UI", "Open Sans", Arial, sans-serif;
+  font-weight: 800;
+  letter-spacing: 1px;
+  color: #ffffff;
+  text-shadow:
+    0 2px 0 rgba(0, 40, 80, 0.35),
+    0 0 18px rgba(143, 227, 255, 0.85);
+}
+
+.ps-aero .gd-rule {
+  height: 2px;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.95) 50%, transparent);
+}
+
+.ps-aero .gd-brand {
+  color: #e6f8ff;
+  letter-spacing: 1.5px;
+}
+
+.ps-aero .gd-date {
+  color: #8fe3ff;
+}
+
+.ps-aero .gd-diamond {
+  border-color: #8fe3ff;
+  border-radius: 50%;
+}
+
+.ps-aero .gd-slot {
+  border-bottom: 1px solid rgba(255, 255, 255, 0.25);
+}
+
+.ps-aero .gd-card {
+  border: 1px solid rgba(255, 255, 255, 0.85);
+  border-radius: 12px;
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.55) 0%,
+    rgba(255, 255, 255, 0.22) 50%,
+    rgba(255, 255, 255, 0.08) 50%,
+    rgba(255, 255, 255, 0.2) 100%
+  );
+  box-shadow: 0 4px 12px rgba(0, 30, 70, 0.35);
+}
+
+.ps-aero .gd-noface {
+  background: rgba(255, 255, 255, 0.35);
+}
+
+.ps-aero .gd-center {
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.5) 0%, rgba(255, 255, 255, 0.12) 50%, rgba(255, 255, 255, 0) 50%),
+    linear-gradient(180deg, #63e2ff 0%, #17aee9 52%, #0a80c6 100%);
+}
+
+.ps-aero .gd-label {
+  color: #ffffff;
+  text-shadow: 0 1px 2px rgba(0, 50, 90, 0.6);
+}
+
+.ps-aero .gd-side b {
+  color: #ffffff;
+  text-shadow: 0 1px 3px rgba(0, 50, 90, 0.7);
+}
+
+.ps-aero .gd-score i {
+  background: rgba(255, 255, 255, 0.9);
+}
+
+.ps-aero .gd-pen {
+  color: #ffffff;
+}
+
+.ps-aero .gd-scorers span {
+  color: #d7f2ff;
+}
+
+.ps-aero .gd-photo {
+  border: 2px solid rgba(255, 255, 255, 0.9);
+  border-radius: 16px;
+  background: #0d6bab;
+  box-shadow: 0 6px 18px rgba(0, 30, 70, 0.4);
+}
+
+.ps-aero .gd-photo.is-empty {
+  background:
+    radial-gradient(circle at 30% 25%, rgba(255, 255, 255, 0.45) 0 30px, transparent 31px),
+    linear-gradient(180deg, #63e2ff 0%, #17aee9 52%, #0a80c6 100%);
+}
+
+.ps-aero .gd-empty {
+  color: #d7f2ff;
+}
+
+/* ==========================================================================
+   2. SELEÇÃO DO DIA
+   ========================================================================== */
+
+/* ---------------- ADR ---------------- */
+.dt-poster.ps-adr {
+  background:
+    radial-gradient(70% 40% at 50% 0%, rgba(212, 175, 55, 0.18), transparent 70%),
+    #050505;
+  color: #ffffff;
+  font-family: "Inter", "Open Sans", Arial, sans-serif;
+}
+
+.ps-adr .dt-title,
+.ps-adr .dt-list-title {
+  font-family: "Inter", "Open Sans", Arial, sans-serif;
+  font-weight: 900;
+  font-style: italic;
+  color: #d4af37;
+}
+
+.ps-adr .dt-title {
+  font-size: 40px;
+}
+
+.ps-adr .dt-list-title {
+  color: #ffffff;
+  font-size: 18px;
+}
+
+.ps-adr .dt-rule {
+  height: 1px;
+  background: linear-gradient(90deg, transparent, #d4af37 50%, transparent);
+}
+
+.ps-adr .dt-brand {
+  letter-spacing: 2px;
+}
+
+.ps-adr .dt-date {
+  color: #d4af37;
+}
+
+.ps-adr .dt-list li {
+  border-bottom-color: #1f1f1f;
+}
+
+.ps-adr .dt-pos {
+  border: 1px solid #d4af37;
+  border-radius: 0;
+  background: transparent;
+  color: #d4af37;
+}
+
+.ps-adr .dt-pos.g-GK {
+  background: #d4af37;
+  color: #000000;
+}
+
+.ps-adr .dt-li-text small,
+.ps-adr .dt-rule-text {
+  color: #8a8a8a;
+}
+
+.ps-adr .dt-pitch {
+  border: 1px solid #d4af37;
+  border-radius: 0;
+  background: repeating-linear-gradient(180deg, #0f1a12 0 12.5%, #0b140e 12.5% 25%);
+}
+
+.ps-adr .dt-pitch::before,
+.ps-adr .dt-pitch-circle,
+.ps-adr .dt-pitch-box {
+  border-color: rgba(212, 175, 55, 0.45);
+}
+
+.ps-adr .dt-pitch-mid {
+  background: rgba(212, 175, 55, 0.45);
+}
+
+.ps-adr .dt-face {
+  border-color: #d4af37;
+  background: #141414;
+}
+
+.ps-adr .dt-chip-name {
+  border: 1px solid #d4af37;
+  border-radius: 0;
+  background: #050505;
+  color: #ffffff;
+}
+
+.ps-adr .dt-chip:first-of-type .dt-face {
+  border-color: #ffffff;
+}
+
+/* ---------------- IDR ---------------- */
+.dt-poster.ps-idr {
+  background: #ffffff;
+  color: #000000;
+  font-family: "Inter", "Open Sans", Arial, sans-serif;
+}
+
+.ps-idr .dt-title,
+.ps-idr .dt-list-title {
+  font-family: "Archivo Black", "Arial Black", sans-serif;
+  font-weight: 400;
+  letter-spacing: -0.5px;
+}
+
+.ps-idr .dt-title {
+  font-size: 38px;
+}
+
+.ps-idr .dt-list-title {
+  font-size: 17px;
+}
+
+.ps-idr .dt-rule {
+  background: #000000;
+}
+
+.ps-idr .dt-head .dt-rule:first-child {
+  height: 6px;
+}
+
+.ps-idr .dt-brand {
+  font-weight: 800;
+  letter-spacing: 2px;
+}
+
+.ps-idr .dt-date {
+  padding: 2px 8px;
+  background: #000000;
+  color: #ffffff;
+}
+
+.ps-idr .dt-list li {
+  border-bottom-color: #000000;
+}
+
+.ps-idr .dt-pos,
+.ps-idr .dt-pos.g-GK {
+  border-radius: 0;
+  background: #000000;
+  color: #ffffff;
+}
+
+.ps-idr .dt-pos.g-GK {
+  outline: 2px solid #000000;
+  outline-offset: 1px;
+}
+
+.ps-idr .dt-li-text small {
+  color: #444444;
+}
+
+.ps-idr .dt-pitch {
+  border: 3px solid #000000;
+  border-radius: 0;
+  background: repeating-linear-gradient(180deg, #f1f1ee 0 12.5%, #e4e4df 12.5% 25%);
+}
+
+.ps-idr .dt-pitch::before,
+.ps-idr .dt-pitch-circle,
+.ps-idr .dt-pitch-box {
+  border-color: #000000;
+}
+
+.ps-idr .dt-pitch-mid {
+  background: #000000;
+}
+
+.ps-idr .dt-face {
+  border-color: #000000;
+  background: #dcdcd6;
+}
+
+.ps-idr .dt-chip-name {
+  border-radius: 0;
+  background: #000000;
+}
+
+.ps-idr .dt-chip:first-of-type .dt-face {
+  border-color: #000000;
+  box-shadow: 0 0 0 3px #ffffff, 0 0 0 5px #000000;
+}
+
+/* ---------------- CLASSIC ---------------- */
+.dt-poster.ps-classic {
+  background:
+    repeating-linear-gradient(-55deg, rgba(255, 255, 255, 0.045) 0 12px, transparent 12px 26px),
+    linear-gradient(160deg, #2c1242 0%, #1d1222 50%, #2b0f1f 100%);
+  color: #ffffff;
+}
+
+.ps-classic .dt-title,
+.ps-classic .dt-list-title {
+  font-family: "Anton", "Impact", sans-serif;
+  font-weight: 400;
+  font-style: italic;
+  color: #ffffff;
+  text-shadow:
+    0.05em 0.05em 0 #e3263a,
+    0.1em 0.1em 0 #7b3aa8;
+}
+
+.ps-classic .dt-title {
+  font-size: 50px;
+}
+
+.ps-classic .dt-rule {
+  height: 4px;
+  border-radius: 2px;
+  background: linear-gradient(90deg, #7b3aa8, #b8307a 50%, #e3263a);
+}
+
+.ps-classic .dt-brand {
+  color: #ffd1dc;
+}
+
+.ps-classic .dt-date {
+  padding: 1px 8px;
+  border: 2px solid #ffffff;
+  border-radius: 6px;
+  background: #120a16;
+  color: #ffffff;
+}
+
+.ps-classic .dt-list li {
+  border-bottom: 2px dashed rgba(255, 138, 165, 0.28);
+}
+
+.ps-classic .dt-pos {
+  border: 2px solid #ffffff;
+  border-radius: 6px;
+  background: #120a16;
+  color: #ff8aa5;
+}
+
+.ps-classic .dt-pos.g-GK {
+  background: linear-gradient(135deg, #f7c548, #e39a1e);
+  color: #3a1d00;
+}
+
+.ps-classic .dt-li-text b {
+  font-family: "Anton", "Impact", sans-serif;
+  font-weight: 400;
+  font-style: italic;
+  font-size: 16px;
+  letter-spacing: 0.5px;
+}
+
+.ps-classic .dt-li-text small,
+.ps-classic .dt-rule-text {
+  color: #c9a3c4;
+}
+
+.ps-classic .dt-pitch {
+  border: 3px solid #ffffff;
+  border-radius: 14px;
+  background: repeating-linear-gradient(180deg, #3d1a52 0 12.5%, #34164a 12.5% 25%);
+  box-shadow: 0 0 0 3px #7b3aa8;
+}
+
+.ps-classic .dt-pitch::before,
+.ps-classic .dt-pitch-circle,
+.ps-classic .dt-pitch-box {
+  border-color: rgba(255, 138, 165, 0.6);
+}
+
+.ps-classic .dt-pitch-mid {
+  background: rgba(255, 138, 165, 0.6);
+}
+
+.ps-classic .dt-face {
+  border-color: #ffffff;
+  background: #b8307a;
+}
+
+.ps-classic .dt-chip-name {
+  border: 2px solid #ffffff;
+  border-radius: 6px;
+  background: #120a16;
+  color: #ffffff;
+  font-family: "Anton", "Impact", sans-serif;
+  font-weight: 400;
+  font-style: italic;
+  letter-spacing: 0.6px;
+}
+
+.ps-classic .dt-chip:first-of-type .dt-face {
+  border-color: #f7c548;
+}
+
+/* ---------------- AERO ---------------- */
+.dt-poster.ps-aero {
+  background:
+    radial-gradient(circle at 8% 90%, rgba(255, 255, 255, 0.16) 0 44px, transparent 45px),
+    radial-gradient(circle at 94% 8%, rgba(255, 255, 255, 0.14) 0 60px, transparent 61px),
+    linear-gradient(180deg, #1aa3e8 0%, #0d6bab 45%, #074a80 100%);
+  color: #ffffff;
+  font-family: "Segoe UI", "Open Sans", Arial, sans-serif;
+}
+
+.ps-aero .dt-title,
+.ps-aero .dt-list-title {
+  font-family: "Segoe UI", "Open Sans", Arial, sans-serif;
+  font-weight: 800;
+  color: #ffffff;
+  text-shadow:
+    0 2px 0 rgba(0, 40, 80, 0.35),
+    0 0 16px rgba(143, 227, 255, 0.85);
+}
+
+.ps-aero .dt-title {
+  font-size: 40px;
+}
+
+.ps-aero .dt-rule {
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.95) 50%, transparent);
+}
+
+.ps-aero .dt-date {
+  color: #8fe3ff;
+}
+
+.ps-aero .dt-list li {
+  border-bottom-color: rgba(255, 255, 255, 0.22);
+}
+
+.ps-aero .dt-pos {
+  border-radius: 999px;
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.5) 0%, rgba(255, 255, 255, 0.12) 50%, rgba(255, 255, 255, 0) 50%),
+    linear-gradient(180deg, #63e2ff 0%, #17aee9 52%, #0a80c6 100%);
+  color: #ffffff;
+  text-shadow: 0 1px 2px rgba(0, 50, 90, 0.6);
+}
+
+.ps-aero .dt-pos.g-GK {
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.5) 0%, rgba(255, 255, 255, 0.12) 50%, rgba(255, 255, 255, 0) 50%),
+    linear-gradient(180deg, #b6f58c 0%, #4cc94a 52%, #23963a 100%);
+}
+
+.ps-aero .dt-li-text small,
+.ps-aero .dt-rule-text {
+  color: #cdeeff;
+}
+
+.ps-aero .dt-pitch {
+  border: 2px solid rgba(255, 255, 255, 0.9);
+  border-radius: 16px;
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.22) 0%, rgba(255, 255, 255, 0) 40%),
+    repeating-linear-gradient(180deg, #3cc46b 0 12.5%, #31b25e 12.5% 25%);
+  box-shadow: 0 6px 18px rgba(0, 30, 70, 0.4);
+}
+
+.ps-aero .dt-face {
+  border-color: #ffffff;
+  background: #0d6bab;
+}
+
+.ps-aero .dt-chip-name {
+  border: 1px solid rgba(255, 255, 255, 0.85);
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.45) 0%, rgba(255, 255, 255, 0.1) 50%, rgba(255, 255, 255, 0) 50%),
+    linear-gradient(180deg, #17aee9 0%, #0a80c6 100%);
+  text-shadow: 0 1px 2px rgba(0, 50, 90, 0.6);
+}
+
+.ps-aero .dt-chip:first-of-type .dt-face {
+  border-color: #b6f58c;
+}
+
+/* ==========================================================================
+   3. LÍDERES — pôster 540 x 675 (sai 1080 x 1350, 4:5)
+   ========================================================================== */
+.ld-poster {
+  position: relative;
+  width: 540px;
+  height: 675px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  box-sizing: border-box;
+  padding: 18px 26px 22px;
+  /* padrão = o modelo original (azul-marinho e verde) */
+  --ld-bg: #07003a;
+  --ld-fg: #ffffff;
+  --ld-accent: #12e612;
+  --ld-deco: #0b2a6e;
+  --ld-hex-bg: #ffffff;
+  --ld-hex-ring: transparent;
+  background: var(--ld-bg);
+  color: var(--ld-fg);
+  font-family: "Open Sans", Arial, sans-serif;
+}
+
+.ld-poster * {
+  box-sizing: border-box;
+}
+
+/* quadradinhos decorativos (posições fixas) */
+.ld-deco {
+  position: absolute;
+  z-index: 0;
+  display: block;
+  background: var(--ld-deco);
+}
+.ld-deco.d1 { left: 38px; top: 0; width: 37px; height: 33px; }
+.ld-deco.d2 { left: 0; top: 71px; width: 37px; height: 37px; }
+.ld-deco.d3 { right: 0; top: 0; width: 188px; height: 145px; opacity: 0.6; }
+.ld-deco.d4 { left: 154px; bottom: 74px; width: 37px; height: 37px; }
+.ld-deco.d5 { right: 198px; bottom: 112px; width: 37px; height: 37px; }
+.ld-deco.d6 { right: 85px; bottom: 36px; width: 37px; height: 37px; }
+.ld-deco.d7 { left: 42px; bottom: 0; width: 37px; height: 36px; }
+.ld-deco.d8 { left: 267px; bottom: 0; width: 37px; height: 36px; }
+
+.ld-head,
+.ld-body,
+.ld-foot {
+  position: relative;
+  z-index: 1;
+}
+
+.ld-head {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+}
+
+.ld-title {
+  margin: 0;
+  color: var(--ld-accent);
+  font-size: 84px;
+  font-weight: 800;
+  line-height: 0.95;
+  letter-spacing: 1px;
+  text-align: center;
+  text-transform: uppercase;
+}
+
+.ld-sub {
+  margin: 4px 0 0;
+  color: var(--ld-fg);
+  font-size: 19px;
+  font-weight: 400;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+}
+
+.ld-sub b {
+  color: var(--ld-accent);
+  font-weight: 400;
+}
+
+.ld-body {
+  flex: 1;
+  width: 100%;
+  display: grid;
+  grid-template-columns: 1fr 96px 1fr;
+  margin-top: 30px;
+}
+
+.ld-col {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding-top: 52px;
+  min-width: 0;
+}
+
+.ld-cat {
+  color: var(--ld-accent);
+  font-size: 17px;
+  font-weight: 400;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+}
+
+/* foto em hexágono (anel = camada de trás um pouco maior) */
+.ld-hex {
+  position: relative;
+  width: 152px;
+  height: 132px;
+  margin-top: 8px;
+  clip-path: polygon(25% 0, 75% 0, 100% 50%, 75% 100%, 25% 100%, 0 50%);
+  background: var(--ld-hex-ring);
+}
+
+.ld-hex-in {
+  position: absolute;
+  inset: 3px 3.5px;
+  overflow: hidden;
+  clip-path: polygon(25% 0, 75% 0, 100% 50%, 75% 100%, 25% 100%, 0 50%);
+  background: var(--ld-hex-bg);
+}
+
+.ld-hex-in img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 12%;
+}
+
+.ld-hex-in i {
+  position: absolute;
+  inset: 22% 30% 0;
+  border-radius: 50% 50% 0 0;
+  background: rgba(0, 0, 0, 0.18);
+}
+
+.ld-name {
+  max-width: 100%;
+  margin-top: 26px;
+  overflow: hidden;
+  color: var(--ld-fg);
+  font-size: 21px;
+  font-weight: 800;
+  line-height: 1.1;
+  text-overflow: ellipsis;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.ld-games {
+  margin-top: 2px;
+  color: var(--ld-fg);
+  font-size: 17px;
+  font-weight: 400;
+  text-transform: uppercase;
+}
+
+.ld-value {
+  margin-top: 14px;
+  color: var(--ld-accent);
+  font-size: 92px;
+  font-weight: 800;
+  line-height: 0.95;
+  letter-spacing: -2px;
+}
+
+/* meio: escudo + linha */
+.ld-mid {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.ld-logo {
+  display: grid;
+  place-items: center;
+  width: 96px;
+  height: 96px;
+  margin-top: -6px;
+  overflow: hidden;
+  border: 4px solid var(--ld-accent);
+  border-radius: 50%;
+  background: var(--ld-bg);
+}
+
+.ld-logo img {
+  width: 78%;
+  height: 78%;
+  object-fit: contain;
+}
+
+.ld-line {
+  flex: 1;
+  width: 2px;
+  margin: 8px 0 54px;
+  background: var(--ld-accent);
+}
+
+.ld-foot {
+  margin-top: 6px;
+  color: var(--ld-fg);
+  font-size: 19px;
+  font-weight: 800;
+  letter-spacing: 0.3px;
+}
+
+/* ---------------- ADR ---------------- */
+.ld-poster.ps-adr {
+  --ld-bg: #050505;
+  --ld-fg: #ffffff;
+  --ld-accent: #d4af37;
+  --ld-deco: transparent;
+  --ld-hex-bg: #f4f1e8;
+  --ld-hex-ring: #d4af37;
+  background:
+    radial-gradient(80% 30% at 50% 0%, rgba(212, 175, 55, 0.22), transparent 70%),
+    radial-gradient(60% 30% at 50% 100%, rgba(212, 175, 55, 0.1), transparent 70%),
+    #050505;
+  font-family: "Inter", "Open Sans", Arial, sans-serif;
+}
+
+.ps-adr .ld-deco {
+  border: 1px solid rgba(212, 175, 55, 0.28);
+}
+
+.ps-adr .ld-deco.d3 {
+  border-color: rgba(212, 175, 55, 0.12);
+  opacity: 1;
+}
+
+.ps-adr .ld-title,
+.ps-adr .ld-value {
+  font-weight: 900;
+  font-style: italic;
+}
+
+.ps-adr .ld-title {
+  font-size: 76px;
+  letter-spacing: 2px;
+}
+
+.ps-adr .ld-sub,
+.ps-adr .ld-cat {
+  font-weight: 800;
+  letter-spacing: 3px;
+  font-size: 15px;
+}
+
+.ps-adr .ld-sub b {
+  font-weight: 800;
+}
+
+.ps-adr .ld-line {
+  width: 1px;
+  background: linear-gradient(180deg, #d4af37, transparent);
+}
+
+.ps-adr .ld-games {
+  color: #9a9a9a;
+  font-size: 14px;
+  font-weight: 800;
+  letter-spacing: 2px;
+}
+
+.ps-adr .ld-logo {
+  border-width: 2px;
+  box-shadow: 0 0 26px rgba(212, 175, 55, 0.4);
+}
+
+.ps-adr .ld-foot {
+  color: #d4af37;
+  letter-spacing: 4px;
+  font-size: 14px;
+  text-transform: uppercase;
+}
+
+/* ---------------- IDR ---------------- */
+.ld-poster.ps-idr {
+  --ld-bg: #ffffff;
+  --ld-fg: #000000;
+  --ld-accent: #000000;
+  --ld-deco: transparent;
+  --ld-hex-bg: #eeeeea;
+  --ld-hex-ring: #000000;
+  border-top: 10px solid #000000;
+  font-family: "Inter", "Open Sans", Arial, sans-serif;
+}
+
+.ps-idr .ld-deco {
+  background: repeating-linear-gradient(-45deg, #000 0 2px, transparent 2px 7px);
+  opacity: 0.25;
+}
+
+.ps-idr .ld-deco.d3 {
+  opacity: 0.12;
+}
+
+.ps-idr .ld-title,
+.ps-idr .ld-value {
+  font-family: "Archivo Black", "Arial Black", sans-serif;
+  font-weight: 400;
+  letter-spacing: -1px;
+}
+
+.ps-idr .ld-title {
+  font-size: 70px;
+  padding-bottom: 8px;
+  border-bottom: 4px double #000000;
+}
+
+.ps-idr .ld-sub {
+  padding: 3px 12px;
+  background: #000000;
+  color: #ffffff;
+  font-size: 14px;
+  font-weight: 800;
+  letter-spacing: 3px;
+}
+
+.ps-idr .ld-sub b {
+  color: #ffffff;
+  font-weight: 800;
+}
+
+.ps-idr .ld-cat {
+  padding: 2px 10px;
+  border: 2px solid #000000;
+  font-size: 13px;
+  font-weight: 900;
+  letter-spacing: 3px;
+}
+
+.ps-idr .ld-name {
+  font-family: "Archivo Black", "Arial Black", sans-serif;
+  font-weight: 400;
+}
+
+.ps-idr .ld-games {
+  color: #555555;
+  font-size: 14px;
+  font-weight: 800;
+  letter-spacing: 2px;
+}
+
+.ps-idr .ld-value {
+  font-size: 84px;
+}
+
+.ps-idr .ld-logo {
+  border-width: 3px;
+  background: #ffffff;
+}
+
+.ps-idr .ld-line {
+  width: 6px;
+  background: linear-gradient(90deg, #000 0 2px, transparent 2px 4px, #000 4px 6px);
+}
+
+.ps-idr .ld-foot {
+  width: 100%;
+  padding-top: 8px;
+  border-top: 2px solid #000000;
+  font-family: "Archivo Black", "Arial Black", sans-serif;
+  font-weight: 400;
+  font-size: 15px;
+  letter-spacing: 1px;
+  text-align: center;
+}
+
+/* ---------------- CLASSIC ---------------- */
+.ld-poster.ps-classic {
+  --ld-bg: #1d1222;
+  --ld-fg: #ffffff;
+  --ld-accent: #ff8aa5;
+  --ld-deco: rgba(255, 138, 165, 0.16);
+  --ld-hex-bg: #f6e9f2;
+  --ld-hex-ring: #ffffff;
+  background:
+    repeating-linear-gradient(-55deg, rgba(255, 255, 255, 0.045) 0 14px, transparent 14px 30px),
+    linear-gradient(160deg, #2c1242 0%, #1d1222 50%, #2b0f1f 100%);
+}
+
+.ps-classic .ld-deco {
+  border-radius: 8px;
+  transform: rotate(-8deg);
+}
+
+.ps-classic .ld-deco.d3 {
+  background: linear-gradient(120deg, #7b3aa8, #b8307a 55%, #e3263a);
+  opacity: 0.35;
+  border-radius: 0 0 0 30px;
+  transform: none;
+}
+
+.ps-classic .ld-title,
+.ps-classic .ld-value {
+  font-family: "Anton", "Impact", sans-serif;
+  font-weight: 400;
+  font-style: italic;
+  color: #ffffff;
+  text-shadow:
+    0.05em 0.05em 0 #e3263a,
+    0.1em 0.1em 0 #7b3aa8;
+}
+
+.ps-classic .ld-title {
+  padding-top: 10px;
+  font-size: 92px;
+  line-height: 1.05;
+  letter-spacing: 2px;
+}
+
+.ps-classic .ld-value {
+  font-size: 104px;
+  letter-spacing: 0;
+}
+
+.ps-classic .ld-sub {
+  margin-top: 10px;
+  padding: 3px 14px;
+  border: 2px solid #ffffff;
+  border-radius: 8px;
+  background: #120a16;
+  font-weight: 800;
+  font-size: 15px;
+  letter-spacing: 2px;
+  transform: rotate(-2deg);
+}
+
+.ps-classic .ld-sub b {
+  font-weight: 800;
+}
+
+.ps-classic .ld-cat {
+  font-family: "Anton", "Impact", sans-serif;
+  font-style: italic;
+  font-size: 20px;
+  letter-spacing: 1px;
+}
+
+.ps-classic .ld-hex {
+  filter: drop-shadow(4px 4px 0 #7b3aa8);
+}
+
+.ps-classic .ld-name {
+  font-family: "Anton", "Impact", sans-serif;
+  font-style: italic;
+  font-weight: 400;
+  font-size: 26px;
+  letter-spacing: 1px;
+}
+
+.ps-classic .ld-games {
+  color: #c9a3c4;
+  font-weight: 700;
+  font-size: 15px;
+}
+
+.ps-classic .ld-logo {
+  border-color: #ffffff;
+  background: linear-gradient(135deg, #7b3aa8, #b8307a 55%, #e3263a);
+  box-shadow: 0 0 0 4px #120a16, 0 0 0 7px #ff8aa5;
+}
+
+.ps-classic .ld-line {
+  width: 4px;
+  border-radius: 2px;
+  background: linear-gradient(180deg, #7b3aa8, #b8307a, #e3263a);
+}
+
+.ps-classic .ld-foot {
+  font-family: "Anton", "Impact", sans-serif;
+  font-style: italic;
+  font-weight: 400;
+  font-size: 22px;
+  letter-spacing: 1px;
+  text-shadow: 2px 2px 0 #e3263a;
+}
+
+/* ---------------- AERO ---------------- */
+.ld-poster.ps-aero {
+  --ld-bg: #0d6bab;
+  --ld-fg: #ffffff;
+  --ld-accent: #ffffff;
+  --ld-deco: rgba(255, 255, 255, 0.14);
+  --ld-hex-bg: #eaf8ff;
+  --ld-hex-ring: rgba(255, 255, 255, 0.95);
+  background:
+    radial-gradient(circle at 10% 82%, rgba(255, 255, 255, 0.16) 0 58px, transparent 59px),
+    radial-gradient(circle at 92% 14%, rgba(255, 255, 255, 0.16) 0 84px, transparent 85px),
+    radial-gradient(circle at 74% 62%, rgba(143, 227, 255, 0.18) 0 30px, transparent 31px),
+    radial-gradient(circle at 30% 36%, rgba(143, 227, 255, 0.14) 0 18px, transparent 19px),
+    linear-gradient(180deg, #1aa3e8 0%, #0d6bab 45%, #074a80 100%);
+  font-family: "Segoe UI", "Open Sans", Arial, sans-serif;
+}
+
+/* os quadrados viram bolhas de vidro */
+.ps-aero .ld-deco {
+  border: 1px solid rgba(255, 255, 255, 0.45);
+  border-radius: 50%;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.45) 0%, rgba(255, 255, 255, 0.05) 60%);
+}
+
+.ps-aero .ld-deco.d3 {
+  display: none;
+}
+
+.ps-aero .ld-title,
+.ps-aero .ld-value {
+  font-weight: 800;
+  text-shadow:
+    0 3px 0 rgba(0, 40, 80, 0.35),
+    0 0 22px rgba(143, 227, 255, 0.9);
+}
+
+.ps-aero .ld-sub b,
+.ps-aero .ld-cat {
+  color: #8fe3ff;
+}
+
+.ps-aero .ld-cat {
+  font-weight: 700;
+  letter-spacing: 2px;
+}
+
+.ps-aero .ld-hex {
+  filter: drop-shadow(0 6px 10px rgba(0, 30, 70, 0.45));
+}
+
+.ps-aero .ld-games {
+  color: #cdeeff;
+}
+
+.ps-aero .ld-logo {
+  border: 2px solid rgba(255, 255, 255, 0.95);
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.55) 0%, rgba(255, 255, 255, 0.12) 50%, rgba(255, 255, 255, 0) 50%),
+    linear-gradient(180deg, #63e2ff 0%, #17aee9 52%, #0a80c6 100%);
+  box-shadow: 0 6px 18px rgba(0, 30, 70, 0.45);
+}
+
+.ps-aero .ld-line {
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.95), rgba(255, 255, 255, 0.1));
+}
+
+.ps-aero .ld-foot {
+  padding: 4px 18px;
+  border: 1px solid rgba(255, 255, 255, 0.8);
+  border-radius: 999px;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.35) 0%, rgba(255, 255, 255, 0.08) 50%, rgba(255, 255, 255, 0) 50%);
+  font-size: 16px;
+}
+
+/* ---------- prévia dos Líderes na janela ---------- */
+.ld-preview {
+  display: flex;
+  justify-content: center;
+  overflow: hidden;
+  padding: 10px 0;
+  background: #1a1a1a;
+}
+
+.ld-scaler {
+  width: 540px;
+  flex-shrink: 0;
+  transform-origin: top center;
+}
+
+.ld-scaler:has(.is-exporting) {
+  transform: none !important;
+  margin-bottom: 0 !important;
+}
+
+body.theme-aero .ld-preview {
+  background: #032a4d;
+  border: 1px solid rgba(255, 255, 255, 0.3);
+}
+
+.ld-side-ctl {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr);
+  gap: 8px;
+  grid-column: 1 / -1;
+}
+
+.ld-side-ctl > b {
+  grid-column: 1 / -1;
+  color: #d4af37;
+  font-size: 0.6rem;
+  font-weight: 900;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
+
+body.theme-aero .ld-side-ctl > b {
+  color: #a6ecff;
+}
+
+.ld-open svg {
+  stroke-width: 1.7;
+}
+
+/* campos de texto dentro de um rótulo (Líderes) não passam da coluna */
+.gd-controls label .gd-title-input {
+  grid-column: auto;
+  box-sizing: border-box;
+}
+
+/* ==========================================================================
+   TÍTULOS DOS PÔSTERES À PROVA DO CSS GLOBAL
+   Alguns temas pintam todo h1/h2 do site (com !important). Aqui o título
+   de cada pôster volta para a cor e a fonte do estilo escolhido.
+   ========================================================================== */
+.gd-poster .gd-title.gd-title.gd-title,
+.dt-poster .dt-title.dt-title.dt-title,
+.dt-poster .dt-list-title.dt-list-title.dt-list-title,
+.ld-poster .ld-title.ld-title.ld-title {
+  background: none !important;
+  -webkit-background-clip: border-box !important;
+  background-clip: border-box !important;
+  animation: none !important;
+}
+
+/* Original (papel) */
+.gd-poster.ps-original .gd-title.gd-title.gd-title,
+.dt-poster.ps-original .dt-title.dt-title.dt-title,
+.dt-poster.ps-original .dt-list-title.dt-list-title.dt-list-title {
+  color: #0a0a0a !important;
+  -webkit-text-fill-color: #0a0a0a !important;
+  font-family: "Abril Fatface", "Bodoni Moda", Georgia, serif !important;
+  font-style: normal !important;
+  font-weight: 400 !important;
+  text-shadow: none !important;
+}
+.ld-poster.ps-original .ld-title.ld-title.ld-title {
+  color: #12e612 !important;
+  -webkit-text-fill-color: #12e612 !important;
+  font-family: "Open Sans", Arial, sans-serif !important;
+  font-style: normal !important;
+  font-weight: 800 !important;
+  text-shadow: none !important;
+}
+
+/* ADR */
+.ps-adr .gd-title.gd-title.gd-title,
+.ps-adr .dt-title.dt-title.dt-title,
+.ps-adr .ld-title.ld-title.ld-title {
+  color: #d4af37 !important;
+  -webkit-text-fill-color: #d4af37 !important;
+  font-family: "Inter", "Open Sans", Arial, sans-serif !important;
+  font-style: italic !important;
+  font-weight: 900 !important;
+  text-shadow: 0 0 24px rgba(212, 175, 55, 0.35) !important;
+}
+.ps-adr .dt-list-title.dt-list-title.dt-list-title {
+  color: #ffffff !important;
+  -webkit-text-fill-color: #ffffff !important;
+  font-family: "Inter", "Open Sans", Arial, sans-serif !important;
+  font-style: italic !important;
+  font-weight: 900 !important;
+  text-shadow: none !important;
+}
+
+/* IDR */
+.ps-idr .gd-title.gd-title.gd-title,
+.ps-idr .dt-title.dt-title.dt-title,
+.ps-idr .dt-list-title.dt-list-title.dt-list-title,
+.ps-idr .ld-title.ld-title.ld-title {
+  color: #000000 !important;
+  -webkit-text-fill-color: #000000 !important;
+  font-family: "Archivo Black", "Arial Black", sans-serif !important;
+  font-style: normal !important;
+  font-weight: 400 !important;
+  text-shadow: none !important;
+}
+
+/* CLASSIC */
+.ps-classic .gd-title.gd-title.gd-title,
+.ps-classic .dt-title.dt-title.dt-title,
+.ps-classic .dt-list-title.dt-list-title.dt-list-title,
+.ps-classic .ld-title.ld-title.ld-title {
+  color: #ffffff !important;
+  -webkit-text-fill-color: #ffffff !important;
+  font-family: "Anton", "Impact", sans-serif !important;
+  font-style: italic !important;
+  font-weight: 400 !important;
+  text-shadow:
+    0.05em 0.05em 0 #e3263a,
+    0.1em 0.1em 0 #7b3aa8 !important;
+}
+
+/* AERO */
+.ps-aero .gd-title.gd-title.gd-title,
+.ps-aero .dt-title.dt-title.dt-title,
+.ps-aero .dt-list-title.dt-list-title.dt-list-title,
+.ps-aero .ld-title.ld-title.ld-title {
+  color: #ffffff !important;
+  -webkit-text-fill-color: #ffffff !important;
+  font-family: "Segoe UI", "Open Sans", Arial, sans-serif !important;
+  font-style: normal !important;
+  font-weight: 800 !important;
+  text-shadow:
+    0 2px 0 rgba(0, 40, 80, 0.35),
+    0 0 18px rgba(143, 227, 255, 0.85) !important;
+}

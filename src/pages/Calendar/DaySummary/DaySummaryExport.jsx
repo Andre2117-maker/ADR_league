@@ -9,6 +9,8 @@ import { createPortal } from "react-dom";
 import { renderNodeBlob } from "../../../utils/exportImage";
 import ExportResult from "./ExportResult";
 import "./daysummary.css";
+import "./posterThemes.css";
+import { POSTER_BG, POSTER_LOGO, StylePicker, usePosterStyle } from "./posterStyle";
 
 /* ==========================================================================
    "GIRO DO DIA": resumo das partidas de um dia como imagem — 1080 x 1440 (3:4)
@@ -147,6 +149,7 @@ export default function DaySummaryExport({
   buttonLabel = "Exportar giro do dia",
 }) {
   const [open, setOpen] = useState(false);
+  const [style, setStyle] = usePosterStyle(open);
   const [busy, setBusy] = useState(false);
   const [msg, setMsg] = useState("");
   const posterRef = useRef(null);
@@ -263,7 +266,7 @@ export default function DaySummaryExport({
     setMsg("");
     try {
       const blob = await renderNodeBlob(posterRef.current, {
-        background: "#ffffff",
+        background: POSTER_BG[style],
         scale: 2,
       });
       setResult(blob);
@@ -368,7 +371,7 @@ export default function DaySummaryExport({
           }}
         />
       ) : (
-        <img className="gd-photo-logo" src="/logo.png" alt="" />
+        <img className="gd-photo-logo" src={POSTER_LOGO[style]} alt="" />
       )}
     </div>
   );
@@ -478,6 +481,7 @@ export default function DaySummaryExport({
             </header>
 
             <div className="gd-controls">
+              <StylePicker value={style} onChange={setStyle} />
               <label>
                 <span>Dia</span>
                 <select value={day} onChange={(e) => setDay(e.target.value)}>
@@ -599,9 +603,14 @@ export default function DaySummaryExport({
             {/* PRÉVIA (é exatamente o que vira imagem) */}
             <div className="gd-preview">
               <div className="gd-scaler">
-                <div className="gd-poster" ref={posterRef}>
+                <div className={`gd-poster ps-${style}`} ref={posterRef}>
                   <span className="gd-rule" />
-                  <h1 className="gd-title" style={{ fontSize: titleSize }}>
+                  <h1
+                    className="gd-title"
+                    style={{
+                      fontSize: `calc(${titleSize}px * var(--ps-title-k, 1))`,
+                    }}
+                  >
                     {title}
                   </h1>
                   <span className="gd-rule" />
@@ -641,7 +650,7 @@ export default function DaySummaryExport({
             {result && (
               <ExportResult
                 blob={result}
-                filename={`giro-${day}.png`}
+                filename={`giro-${day}-${style}.png`}
                 title={title}
                 onClose={() => setResult(null)}
               />

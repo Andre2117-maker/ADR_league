@@ -1,6 +1,7 @@
 import React, { useMemo } from "react";
 import { formatarMinuto, ordemMinuto } from "../../../utils/minuto";
 import { Link } from "react-router-dom";
+import { getShirtNumber, useClubMode } from "../../../utils/Shirtnumber";
 
 /* ==========================================================================
    TITULARES E RESERVAS (abaixo do campo)
@@ -110,6 +111,8 @@ export default function Lineups({
     () => Object.fromEntries(players.map((p) => [String(p.id), p])),
     [players],
   );
+  // número da camisa do tema/clube em uso (ADR, IDR...), igual ao Elenco
+  const clubMode = useClubMode();
   const events = match?.events || [];
 
   const buildTeam = (t) => {
@@ -248,7 +251,9 @@ export default function Lineups({
     const name = p.nickname || p.name || "Jogador";
     const body = (
       <>
-        <span className="lu-num">{p.number ?? "–"}</span>
+        <span className="lu-num">
+          {getShirtNumber(p, clubMode, "") || "–"}
+        </span>
         <span className="lu-photo">
           <img src={p.photo || "/players/default.png"} alt="" loading="lazy" />
         </span>

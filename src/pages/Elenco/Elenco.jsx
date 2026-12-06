@@ -5,6 +5,11 @@ import { db } from "../../firebase";
 import "./Elenco.css";
 import Footer from "../../components/Footer";
 import { getShirtNumber, useClubMode } from "../../utils/Shirtnumber";
+import {
+  useAwards,
+  awardsForPlayer,
+  isDuplicateOfHall,
+} from "../../services/hallAwards";
 
 /* ==========================================================================
    ELENCO — página nova (o visual de cada tema fica no Elenco.css)
@@ -15,7 +20,7 @@ const GENDERS = ["Masculino", "Feminino"];
 const SORTS = [
   { key: "nome", label: "Nome" },
   { key: "numero", label: "Número" },
-  { key: "titulos", label: "Títulos" },
+  { key: "premios", label: "Prêmios" },
 ];
 
 /* Ícones (SVG, herdam a cor do texto) */
@@ -28,6 +33,8 @@ const ICO = {
   trophy:
     "M7 4h10v5a5 5 0 0 1-10 0zM7 6H4v1.5A3.5 3.5 0 0 0 7.5 11M17 6h3v1.5a3.5 3.5 0 0 1-3.5 3.5M12 14v3.5M8.5 20.5h7M9.5 17.5h5v3h-5z",
   search: "M10.5 4a6.5 6.5 0 1 0 0 13 6.5 6.5 0 0 0 0-13zM20 20l-4.8-4.8",
+  medal:
+    "M8 3h8l-2.2 6.2M8 3l2.2 6.2M12 21a5.5 5.5 0 1 0 0-11 5.5 5.5 0 0 0 0 11zM12 13.2l.95 1.9 2.1.3-1.5 1.45.35 2.1L12 18l-1.9 1 .35-2.1-1.5-1.45 2.1-.3z",
   star: "M12 3.5l2.6 5.3 5.9.9-4.25 4.1 1 5.8L12 16.9l-5.25 2.7 1-5.8L3.5 9.7l5.9-.9z",
 };
 
@@ -109,6 +116,20 @@ export default function Elenco() {
     fetchData();
   }, []);
 
+  /* prêmios do Hall da Fama + conquistas do jogador (mesma conta do perfil) */
+  const awardsData = useAwards();
+  const premiosPorId = useMemo(() => {
+    const out = {};
+    players.forEach((p) => {
+      const hall = awardsForPlayer(awardsData, p) || [];
+      const manuais = (p.achievements || []).filter(
+        (a) => !isDuplicateOfHall(a, hall),
+      );
+      out[p.id] = hall.length + manuais.length;
+    });
+    return out;
+  }, [awardsData, players]);
+
   /* elenco da temporada + gênero escolhidos (base dos números do topo) */
   const seasonList = useMemo(() => {
     const activeSeason = parseInt(seasonTab, 10);
@@ -133,9 +154,9 @@ export default function Elenco() {
       atletas: seasonList.length,
       estreantes: seasonList.filter((p) => parseInt(p.entrada, 10) === season)
         .length,
-      titulos: seasonList.reduce((s, p) => s + (Number(p.titlesADR) || 0), 0),
+      premios: seasonList.reduce((s, p) => s + (premiosPorId[p.id] || 0), 0),
     };
-  }, [seasonList, seasonTab]);
+  }, [seasonList, seasonTab, premiosPorId]);
 
   /* busca + ordem (só o que aparece na grade) */
   const shownList = useMemo(() => {
@@ -150,13 +171,13 @@ export default function Elenco() {
         return Number.isNaN(n) ? Infinity : n;
       };
       list.sort((a, b) => num(a) - num(b));
-    } else if (sortBy === "titulos") {
+    } else if (sortBy === "premios") {
       list.sort(
-        (a, b) => (Number(b.titlesADR) || 0) - (Number(a.titlesADR) || 0),
+        (a, b) => (premiosPorId[b.id] || 0) - (premiosPorId[a.id] || 0),
       );
     }
     return list;
-  }, [seasonList, search, sortBy, clubMode]);
+  }, [seasonList, search, sortBy, clubMode, premiosPorId]);
 
   if (loading) {
     return (
@@ -192,8 +213,8 @@ export default function Elenco() {
                 <span>Estreantes</span>
               </div>
               <div className="el-stat">
-                <strong>{stats.titulos}</strong>
-                <span>Títulos no elenco</span>
+                <strong>{stats.premios}</strong>
+                <span>Prêmios no elenco</span>
               </div>
             </div>
           </header>
@@ -281,7 +302,7 @@ export default function Elenco() {
                     : nameParts[0];
                 const num = getShirtNumber(p, clubMode, "-");
                 const hasNum = num !== "-" && num !== "" && num != null;
-                const titles = Number(p.titlesADR) || 0;
+                const premios = premiosPorId[p.id] || 0;
                 const isNew = parseInt(p.entrada, 10) === season;
 
                 return (
@@ -307,13 +328,13 @@ export default function Elenco() {
                       />
 
                       <div className="el-card-tags">
-                        {titles > 0 && (
+                        {premios > 0 && (
                           <span
                             className="el-tag el-tag-titles"
-                            title={`${titles} ${titles === 1 ? "título" : "títulos"}`}
+                            title={`${premios} ${premios === 1 ? "prêmio" : "prêmios"}`}
                           >
-                            <Ico d={ICO.trophy} />
-                            {titles}
+                            <Ico d={ICO.medal} />
+                            {premios}
                           </span>
                         )}
                         {isNew && (

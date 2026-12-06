@@ -4,6 +4,7 @@ import MatchCard from "./MatchCard/MatchCard";
 import Footer from "../../components/Footer";
 import DaySummaryExport from "./DaySummary/DaySummaryExport";
 import DreamTeamExport from "./DaySummary/DreamTeamExport";
+import LeadersExport from "./DaySummary/LeadersExport";
 import "./calendar.css";
 
 function Calendar({
@@ -183,6 +184,13 @@ function Calendar({
             )}
             {/* Seleção do dia (o próprio componente decide quem vê o botão) */}
             <DreamTeamExport
+              matches={matches}
+              players={players}
+              isAdmin={isAdmin}
+            />
+          </span>
+          <span>
+            <LeadersExport
               matches={matches}
               players={players}
               isAdmin={isAdmin}

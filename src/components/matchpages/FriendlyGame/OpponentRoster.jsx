@@ -30,6 +30,7 @@ const isRed = (t) => t === "RED" || t === "RED_CARD";
 const minTxt = (m) => formatarMinuto(m);
 
 export default function OpponentRoster({ match, players = [] }) {
+  const clubMode = useClubMode();
   const team = match?.teamB || {};
   const roster = team.externalRoster || [];
   const loanedIds = team.loanedIds || [];
@@ -80,7 +81,7 @@ export default function OpponentRoster({ match, players = [] }) {
         key: p.id,
         player: p,
         name: p.nickname || p.name,
-        number: p.number,
+        number: getShirtNumber(p, clubMode, ""),
         ...tally((e) => String(e.playerId) === String(p.id)),
       }));
 

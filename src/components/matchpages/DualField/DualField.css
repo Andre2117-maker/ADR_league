@@ -855,3 +855,33 @@ body.theme-aero .pf-stage::before {
 body.theme-aero .pf-viewswitch {
   background: rgba(3, 42, 77, 0.55);
 }
+
+/* ==========================================================================
+   NÚMEROS DA CAMISA NA ESCALAÇÃO — um jeito por tema
+   ========================================================================== */
+/* ADR: dourado, itálico */
+.lu-num {
+  color: var(--pf-accent, #d4af37);
+  font-variant-numeric: tabular-nums;
+}
+
+/* IDR: tipografia de jornal, preto sobre papel */
+.theme-idr .lu-num {
+  color: #0a0a0a;
+  font-family: "Archivo Black", "Arial Black", sans-serif;
+  font-style: normal;
+  font-weight: 400;
+  font-size: 0.85rem;
+}
+
+/* CLASSIC: Anton itálico com sombra dupla rosa/roxa (igual à tabela) */
+body.theme-classic .lu-num {
+  color: #ffffff;
+  font-family: "Anton", "Impact", sans-serif;
+  font-style: italic;
+  font-weight: 400;
+  font-size: 1rem;
+  text-shadow:
+    0.06em 0.06em 0 #e3263a,
+    0.12em 0.12em 0 #7b3aa8;
+}

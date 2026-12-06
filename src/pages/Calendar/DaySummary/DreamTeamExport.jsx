@@ -4,6 +4,8 @@ import { renderNodeBlob } from "../../../utils/exportImage";
 import ExportResult from "./ExportResult";
 import "./daysummary.css"; // janela (modal) igual à do Giro do dia
 import "./dreamteam.css";
+import "./posterThemes.css";
+import { POSTER_BG, StylePicker, usePosterStyle } from "./posterStyle";
 
 /* ==========================================================================
    SELEÇÃO DO DIA — imagem 1280 x 960 com os melhores do dia
@@ -128,6 +130,7 @@ export default function DreamTeamExport({
   buttonLabel = "Seleção do dia",
 }) {
   const [open, setOpen] = useState(false);
+  const [style, setStyle] = usePosterStyle(open);
   const [busy, setBusy] = useState(false);
   const [msg, setMsg] = useState("");
   const posterRef = useRef(null);
@@ -349,7 +352,7 @@ export default function DreamTeamExport({
     setMsg("");
     try {
       const blob = await renderNodeBlob(posterRef.current, {
-        background: "#ffffff",
+        background: POSTER_BG[style],
         scale: 2,
       });
       setResult(blob);
@@ -399,6 +402,7 @@ export default function DreamTeamExport({
             </header>
 
             <div className="gd-controls">
+              <StylePicker value={style} onChange={setStyle} />
               <label>
                 <span>Dia</span>
                 <select value={day} onChange={(e) => setDay(e.target.value)}>
@@ -460,7 +464,7 @@ export default function DreamTeamExport({
                 className="dt-scaler"
                 style={{ transform: `scale(${scale})`, marginBottom: `${(scale - 1) * 480}px` }}
               >
-                <div className="dt-poster" ref={posterRef}>
+                <div className={`dt-poster ps-${style}`} ref={posterRef}>
                   <header className="dt-head">
                     <span className="dt-rule" />
                     <h1 className="dt-title">{title}</h1>
@@ -542,7 +546,7 @@ export default function DreamTeamExport({
             {result && (
               <ExportResult
                 blob={result}
-                filename={`selecao-${day}.png`}
+                filename={`selecao-${day}-${style}.png`}
                 title={title}
                 onClose={() => setResult(null)}
               />
