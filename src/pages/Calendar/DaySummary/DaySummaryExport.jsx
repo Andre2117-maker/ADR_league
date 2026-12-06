@@ -107,23 +107,25 @@ const GAP = 20; // linha entre fileiras (2px + 9px de cada lado)
 const GAP_COL = 16; // linha entre placares na coluna ao lado da foto
 const PHOTO_MIN = 120; // só põe foto se sobrar pelo menos isso
 
-const stackH = (rowsFull, rowsMini, gap = GAP) =>
-  rowsFull * CARD_H +
+const SCORERS_H = 18; // faixa com quem fez os gols, embaixo do placar
+
+const stackH = (rowsFull, rowsMini, gap = GAP, cardH = CARD_H) =>
+  rowsFull * cardH +
   rowsMini * MINI_H +
   Math.max(0, rowsFull + rowsMini - 1) * gap;
 
-const colH = (n) => n * CARD_H + Math.max(0, n - 1) * GAP_COL;
+const colH = (n, cardH = CARD_H) => n * cardH + Math.max(0, n - 1) * GAP_COL;
 
 /* Grade de 2 colunas: quantos jogos ficam no tamanho normal.
    Ordem de tentativa: tudo normal → linhas mais justas → 2 últimos menores
    → (justas) → 4 últimos menores → ... */
 const GAP_TIGHT = 10;
-const planGrid = (n, avail) => {
+const planGrid = (n, avail, cardH = CARD_H) => {
   for (let mini = 0; mini < n + 2; mini += 2) {
     const m = Math.min(mini, n);
     const normal = n - m;
     for (const gap of [GAP, GAP_TIGHT]) {
-      if (stackH(Math.ceil(normal / 2), Math.ceil(m / 2), gap) <= avail)
+      if (stackH(Math.ceil(normal / 2), Math.ceil(m / 2), gap, cardH) <= avail)
         return { normal, tight: gap === GAP_TIGHT };
     }
   }
@@ -203,15 +205,29 @@ export default function DaySummaryExport({
       : `GIRO DO DIA ${day ? Number(day.slice(8, 10)) : ""}`;
   const title = titleMode === "custom" ? customTitle || autoTitle : autoTitle;
 
-  // Libera a foto da memória ao trocar/fechar
-  useEffect(() => () => photo && URL.revokeObjectURL(photo), [photo]);
-
+  /* A foto vira uma imagem "embutida" (data URL), reduzida para no máximo
+     1600 px. Link temporário (blob:) some na hora de gerar o PNG. */
   const pickPhoto = (e) => {
     const file = e.target.files?.[0];
-    if (!file) return;
-    setPhoto(URL.createObjectURL(file));
-    setPhotoPos(50);
     e.target.value = "";
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = () => {
+      const img = new Image();
+      img.onload = () => {
+        const max = 1600;
+        const k = Math.min(1, max / Math.max(img.width, img.height));
+        const canvas = document.createElement("canvas");
+        canvas.width = Math.round(img.width * k);
+        canvas.height = Math.round(img.height * k);
+        canvas.getContext("2d").drawImage(img, 0, 0, canvas.width, canvas.height);
+        setPhoto(canvas.toDataURL("image/jpeg", 0.9));
+        setPhotoPos(50);
+      };
+      img.onerror = () => setMsg("Não consegui abrir essa foto.");
+      img.src = reader.result;
+    };
+    reader.readAsDataURL(file);
   };
 
   useEffect(() => {
@@ -281,10 +297,12 @@ export default function DaySummaryExport({
     const right = isExternalB
       ? { src: m.teamB.logo, logo: true }
       : faceOf(m.teamB, byId);
-    const scA = showScorers ? scorersOf(m, "A") : "";
-    const scB = showScorers ? scorersOf(m, "B") : "";
+    const comNomes = showScorers && !mini;
+    const scA = comNomes ? scorersOf(m, "A") : "";
+    const scB = comNomes ? scorersOf(m, "B") : "";
 
     return (
+      <div className={`gd-match ${comNomes ? "has-scorers" : ""}`}>
       <div className={`gd-card ${mini ? "is-mini" : ""}`}>
         <div className="gd-face">
           {left ? (
@@ -298,12 +316,10 @@ export default function DaySummaryExport({
           <div className="gd-score">
             <span className="gd-side">
               <b>{s.a}</b>
-              {scA && <small>{scA}</small>}
             </span>
             <i />
             <span className="gd-side">
               <b>{s.b}</b>
-              {scB && <small>{scB}</small>}
             </span>
           </div>
           {pen && (
@@ -324,6 +340,13 @@ export default function DaySummaryExport({
           )}
         </div>
       </div>
+      {comNomes && (
+        <div className="gd-scorers">
+          <span>{scA}</span>
+          <span>{scB}</span>
+        </div>
+      )}
+      </div>
     );
   };
 
@@ -331,10 +354,14 @@ export default function DaySummaryExport({
   const PhotoBox = () => (
     <div className={`gd-photo ${photo ? "" : "is-empty"}`}>
       {photo ? (
-        <img
-          src={photo}
-          alt=""
-          style={{ objectPosition: `50% ${photoPos}%` }}
+        <div
+          className="gd-photo-img"
+          role="img"
+          aria-label="Foto do dia"
+          style={{
+            backgroundImage: `url("${photo}")`,
+            backgroundPosition: `50% ${photoPos}%`,
+          }}
         />
       ) : (
         <img className="gd-photo-logo" src="/logo.png" alt="" />
@@ -349,8 +376,10 @@ export default function DaySummaryExport({
     total > 12 ? 46 : title.length > 22 ? 62 : title.length > 16 ? 74 : 86;
 
   /* ---------- Escolhe a distribuição ---------- */
-  const fitsSide = total >= 1 && colH(total) <= avail;
-  const fitsTopside = total >= 3 && CARD_H + GAP + colH(total - 2) <= avail;
+  const cardH = showScorers ? CARD_H + SCORERS_H : CARD_H;
+  const fitsSide = total >= 1 && colH(total, cardH) <= avail;
+  const fitsTopside =
+    total >= 3 && cardH + GAP + colH(total - 2, cardH) <= avail;
 
   let mode = "grid";
   if (layoutChoice === "side" && fitsSide) mode = "side";
@@ -358,7 +387,7 @@ export default function DaySummaryExport({
   const fellBack =
     layoutChoice !== "auto" && layoutChoice !== "bottom" && mode === "grid";
 
-  const grid = planGrid(total, avail);
+  const grid = planGrid(total, avail, cardH);
   const normalItems = list.slice(0, grid.normal);
   const miniItems = list.slice(grid.normal);
   const gridRows = [
@@ -369,6 +398,7 @@ export default function DaySummaryExport({
     Math.ceil(normalItems.length / 2),
     Math.ceil(miniItems.length / 2),
     grid.tight ? GAP_TIGHT : GAP,
+    cardH,
   );
   // Foto só entra se sobrar espaço de verdade
   const gridPhoto =
