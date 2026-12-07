@@ -2566,3 +2566,47 @@ button.amx-roster-chip {
 .amx-who {
   margin: 0 0 10px;
 }
+
+/* ==========================================================================
+   PÊNALTIS: cobrança com ponto marcado no mapa + botão de remover
+   ========================================================================== */
+.am-pen {
+  position: relative;
+}
+
+/* bolinha branca no canto = já tem o ponto do chute */
+.am-pen.has-spot::after {
+  content: "";
+  position: absolute;
+  top: -4px;
+  right: -4px;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--am-text);
+  border: 2px solid var(--am-surface, #0b0b0b);
+}
+
+.am-btn-danger {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  background: transparent;
+  color: var(--am-red);
+  border: 1px solid var(--am-red);
+}
+
+.am-btn-danger:hover:not(:disabled) {
+  background: var(--am-red);
+  color: #ffffff;
+}
+
+.pm-remove {
+  margin-top: 10px;
+}
+
+.amp-act .am-ico {
+  width: 18px;
+  height: 18px;
+}

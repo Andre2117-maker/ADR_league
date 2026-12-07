@@ -686,7 +686,7 @@ function AdminMatches({
   };
 
   /* ---------- PÊNALTIS ---------- */
-  const addPenalty = (side, resultValue, playerId, externalName) =>
+  const addPenalty = (side, resultValue, playerId, externalName, spot) =>
     setDraft((prev) => ({
       ...prev,
       penalties: {
@@ -697,10 +697,24 @@ function AdminMatches({
             result: resultValue,
             playerId: playerId || null,
             externalName: externalName || "",
+            // onde a bola foi no mapa do gol ({x, y} de 0 a 1) — null = ignorado
+            spot: spot || null,
           },
         ],
       },
     }));
+
+  const setPenaltySpot = (side, index, spot) =>
+    setDraft((prev) => {
+      const list = [...(prev.penalties?.[side] || [])];
+      const cur = list[index];
+      if (!cur) return prev;
+      list[index] =
+        typeof cur === "object"
+          ? { ...cur, spot: spot || null }
+          : { result: cur, playerId: null, externalName: "", spot: spot || null };
+      return { ...prev, penalties: { ...prev.penalties, [side]: list } };
+    });
 
   const removePenalty = (side, index) =>
     setDraft((prev) => {
@@ -1151,6 +1165,7 @@ function AdminMatches({
             }}
             onAdd={addPenalty}
             onRemove={removePenalty}
+            onSetSpot={setPenaltySpot}
           />
         )}
       </section>

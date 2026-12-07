@@ -1,4 +1,9 @@
-import React from "react";
+import React, { useMemo, useState } from "react";
+import {
+  PenaltyGoalView,
+  hasSpot,
+  kickOutcomeText,
+} from "../../PenaltyMap/PenaltyMap";
 import "./penaltiesresult.css";
 
 /* ==========================================================================
@@ -102,11 +107,15 @@ export const buildKicks = (draft) => {
   return { kicks, scoreA: a, scoreB: b };
 };
 
+export const kickKey = (k) => `${k.team}-${k.round}`;
+
 export const PenaltiesResult = ({
   draft,
   players = [],
   inline = false,
   mode,
+  activeKey = null, // cobrança destacada (hover no mapa)
+  onHover, // avisa quando o mouse passa numa cobrança
 }) => {
   const { kicks, scoreA, scoreB } = buildKicks(draft);
   if (kicks.length === 0) return null;
@@ -143,11 +152,14 @@ export const PenaltiesResult = ({
         const pending = k.result !== "goal" && k.result !== "miss";
         const ok = k.result === "goal";
         const photo = photoOf(k);
+        const kk = kickKey(k);
         return (
           <div
             key={`${k.team}-${k.round}-${i}`}
-            className={`pr-item side-${k.team.toLowerCase()} ${ok ? "is-goal" : pending ? "is-pending" : "is-miss"}`}
+            className={`pr-item side-${k.team.toLowerCase()} ${ok ? "is-goal" : pending ? "is-pending" : "is-miss"} ${activeKey === kk ? "is-linked" : ""}`}
             style={{ animationDelay: `${Math.min(i, 12) * 40}ms` }}
+            onMouseEnter={onHover && hasSpot(k) ? () => onHover(kk) : undefined}
+            onMouseLeave={onHover && hasSpot(k) ? () => onHover(null) : undefined}
           >
             <div className="pr-card">
               <span className="pr-round">{k.round}ª</span>
@@ -166,7 +178,7 @@ export const PenaltiesResult = ({
               <span className="pr-name">{pending ? "—" : nameOf(k)}</span>
             </div>
             <span className="pr-label">
-              {pending ? "Não cobrou" : ok ? "Gol!" : "Perdeu"}
+              {pending ? "Não cobrou" : ok ? "Gol!" : kickOutcomeText(k)}
             </span>
             <span className="pr-sub">
               {pending ? " " : `${k.scoreA} x ${k.scoreB}`}
@@ -199,6 +211,101 @@ export const PenaltiesResult = ({
       </header>
       <div className="pr-strip">{cards}</div>
     </section>
+  );
+};
+
+/* ==========================================================================
+   MAPA DAS COBRANÇAS (abaixo da faixa, quando alguma tem o ponto marcado)
+   <PenaltyMapPanel match players mode activeKey onHover />
+   ========================================================================== */
+export const PenaltyMapPanel = ({
+  match,
+  players = [],
+  mode,
+  activeKey = null,
+  onHover,
+}) => {
+  const [team, setTeam] = useState("ALL");
+  const { kicks } = buildKicks(match);
+  const isIdr = mode === "idr";
+  const names = {
+    A: match?.teamA?.name || "Time A",
+    B: match?.teamB?.name || "Time B",
+  };
+
+  const nameOf = (k) => {
+    if (!k.playerId || k.playerId === "EXTERNO")
+      return k.externalName || "Sem nome";
+    const p = players.find((x) => String(x.id) === String(k.playerId));
+    return p ? p.nickname || shortName(p.name) : k.externalName || "Jogador";
+  };
+
+  const marked = useMemo(
+    () =>
+      kicks
+        .filter(hasSpot)
+        .map((k) => ({
+          ...k,
+          key: kickKey(k),
+          name: nameOf(k),
+          teamName: names[k.team],
+        })),
+    [kicks, players], // eslint-disable-line react-hooks/exhaustive-deps
+  );
+  if (!marked.length) return null;
+
+  const shown = team === "ALL" ? marked : marked.filter((k) => k.team === team);
+  const semPonto = kicks.filter((k) => !hasSpot(k)).length;
+
+  return (
+    <div className={`pm-panel ${isIdr ? "is-idr" : ""}`}>
+      <PenaltyGoalView
+        kicks={shown}
+        activeKey={activeKey}
+        onHover={onHover}
+        className={isIdr ? "is-idr" : ""}
+      />
+      <div className="pm-panel-side">
+        <h4 className="pm-panel-title">Onde foram as cobranças</h4>
+        <div className="pm-filters">
+          {[
+            ["ALL", "Todas"],
+            ["A", names.A],
+            ["B", names.B],
+          ].map(([id, label]) => (
+            <button
+              key={id}
+              type="button"
+              className={`pm-filter ${team === id ? "is-on" : ""}`}
+              onClick={() => setTeam(id)}
+            >
+              {label}
+            </button>
+          ))}
+        </div>
+        <ul className="pm-legend">
+          <li>
+            <i className="lg-goal" /> Gol
+          </li>
+          <li>
+            <i className="lg-miss" /> Perdeu (defendido, trave ou fora)
+          </li>
+          <li>
+            <i className="lg-a" /> Contorno: {names.A}
+          </li>
+          <li>
+            <i className="lg-b" /> Contorno: {names.B}
+          </li>
+        </ul>
+        <p className="pm-panel-note">
+          Passe o mouse (ou toque) num ponto para ver quem bateu. Visto de quem
+          bate.
+          {semPonto > 0
+            ? ` ${semPonto} ${semPonto === 1 ? "cobrança ficou" : "cobranças ficaram"} sem ponto marcado.`
+            : ""}
+        </p>
+      </div>
+    </div>
   );
 };
 

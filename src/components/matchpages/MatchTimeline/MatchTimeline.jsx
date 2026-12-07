@@ -1,6 +1,10 @@
 import React, { useEffect, useMemo, useRef, useState } from "react";
 import { formatarMinuto, ordemMinuto } from "../../../utils/minuto";
-import { PenaltiesResult, buildKicks } from "../PenaltyResult/PenaltyResult";
+import {
+  PenaltiesResult,
+  PenaltyMapPanel,
+  buildKicks,
+} from "../PenaltyResult/PenaltyResult";
 import "./MatchTimeline.css";
 
 /* ==========================================================================
@@ -217,6 +221,7 @@ const shortName = (n) => {
 const MatchTimeline = ({ events, players = [], match = {}, mode }) => {
   const scrollRef = useRef(null);
   const [edges, setEdges] = useState({ left: false, right: false });
+  const [penKey, setPenKey] = useState(null); // cobrança destacada (faixa x mapa)
 
   const isIdr = mode
     ? mode === "idr"
@@ -458,6 +463,8 @@ const MatchTimeline = ({ events, players = [], match = {}, mode }) => {
               players={players}
               mode={isIdr ? "idr" : "adr"}
               inline
+              activeKey={penKey}
+              onHover={setPenKey}
             />
           )}
 
@@ -483,6 +490,17 @@ const MatchTimeline = ({ events, players = [], match = {}, mode }) => {
           </button>
         )}
       </div>
+
+      {/* Mapa do gol: onde cada pênalti foi batido (se o admin marcou) */}
+      {hasPenalties && (
+        <PenaltyMapPanel
+          match={match}
+          players={players}
+          mode={isIdr ? "idr" : "adr"}
+          activeKey={penKey}
+          onHover={setPenKey}
+        />
+      )}
     </section>
   );
 };

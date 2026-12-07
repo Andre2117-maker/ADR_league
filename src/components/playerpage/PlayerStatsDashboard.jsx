@@ -1,5 +1,6 @@
 import React, { useState, useMemo } from "react";
 import "../../styles/Playerpage/playerdashboard.css";
+import { PenaltyGoalView, hasSpot } from "../PenaltyMap/PenaltyMap";
 import {
   isOfficialMatch,
   playerSide,
@@ -62,6 +63,13 @@ const ICONS = {
     </>
   ),
   bars: <path d="M5 19v-8M12 19V5M19 19v-6" />,
+  target: (
+    <>
+      <circle cx="12" cy="12" r="8.5" />
+      <circle cx="12" cy="12" r="4.5" />
+      <circle cx="12" cy="12" r="1" />
+    </>
+  ),
   // bola com seta voltando: gol contra
   owngoal: (
     <>
@@ -240,7 +248,11 @@ const PlayerStatsDashboard = ({ player, matches }) => {
       hatTricks: 0,
       braces: 0,
       ownGoals: 0,
+      pens: 0, // pênaltis cobrados (disputa)
+      pensGoal: 0,
+      pensMiss: 0,
     };
+    const penKicks = []; // cobranças com ponto marcado (mini mapa)
 
     let activeDays = {};
 
@@ -330,6 +342,30 @@ const PlayerStatsDashboard = ({ player, matches }) => {
 
     pMatchesChrono.forEach((m) => {
       filtered.matchesCount++;
+
+      // PÊNALTIS (disputa): cobranças deste jogador
+      ["A", "B"].forEach((side) => {
+        (m.penalties?.[side] || []).forEach((k, i) => {
+          if (!k || typeof k !== "object") return;
+          if (String(k.playerId) !== pIdStr) return;
+          if (k.result !== "goal" && k.result !== "miss") return;
+          filtered.pens++;
+          if (k.result === "goal") filtered.pensGoal++;
+          else filtered.pensMiss++;
+          if (hasSpot(k)) {
+            penKicks.push({
+              ...k,
+              team: side,
+              round: i + 1,
+              key: `${m.id}-${side}-${i}`,
+              name: m.date
+                ? String(m.date).slice(0, 10).split("-").reverse().join("/")
+                : "Pênalti",
+              teamName: `${i + 1}ª cobrança`,
+            });
+          }
+        });
+      });
 
       const rawDate = m.date?.split("T")[0] || "S/D";
       const displayDate =
@@ -463,6 +499,13 @@ const PlayerStatsDashboard = ({ player, matches }) => {
         hatTricks: filtered.hatTricks,
         braces: filtered.braces,
         ownGoals: filtered.ownGoals,
+        pens: filtered.pens,
+        pensGoal: filtered.pensGoal,
+        pensMiss: filtered.pensMiss,
+        pensRate: filtered.pens
+          ? Math.round((filtered.pensGoal / filtered.pens) * 100)
+          : 0,
+        penKicks,
         maxUnbeatenStreak,
         lastFiveForm,
         gamesAsGK: filtered.gamesAsGK,
@@ -604,7 +647,32 @@ const PlayerStatsDashboard = ({ player, matches }) => {
         </StatCell>
       </div>
 
-      {/* 4. GOLEIRO (só aparece se já jogou no gol) */}
+      {/* 4. PÊNALTIS (disputas) — só aparece se já cobrou */}
+      {d.pens > 0 && (
+        <>
+          <h4 className="psd-section-title">PÊNALTIS</h4>
+          <div className="psd-grid cols-3">
+            <StatCell
+              icon="target"
+              label="Pênaltis cobrados"
+              value={d.pens}
+              sub={`${d.pensRate}% de acerto`}
+            />
+            <StatCell icon="check" label="Convertidos" value={orSlash(d.pensGoal)} />
+            <StatCell icon="cross" label="Perdidos" value={orSlash(d.pensMiss)} />
+            {d.penKicks.length > 0 && (
+              <StatCell icon="goal" label="Onde ele bate" wide>
+                <PenaltyGoalView kicks={d.penKicks} compact className="psd-penmap" />
+                <span className="psd-cell-sub">
+                  Visto de quem bate · passe o mouse num ponto
+                </span>
+              </StatCell>
+            )}
+          </div>
+        </>
+      )}
+
+      {/* 5. GOLEIRO (só aparece se já jogou no gol) */}
       {d.gamesAsGK > 0 && (
         <>
           <h4 className="psd-section-title">GOLEIRO</h4>

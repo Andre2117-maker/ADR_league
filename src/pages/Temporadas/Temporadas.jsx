@@ -24,6 +24,9 @@ import {
   awardIconToAch,
 } from "../../services/hallAwards";
 import { AchIcon } from "../../components/playerpage/achIcons";
+import TopScorersCard from "../../components/TopScorers/TopScorersCard";
+import TopAssistsCard from "../../components/TopAssists/TopAssistsCard";
+import TopGoalkeepersCard from "../../components/TopGoalkeepers/TopGoalkeepersCard";
 
 // visual da tabela = o mesmo da Classificação Geral (já tem as 3 versões)
 import "../../styles/Tabelas/rankingtable.css";
@@ -156,6 +159,37 @@ export default function Temporadas({
   }, [players, matches, y, isCurrent, base.mode]);
 
   const rows = isArchived ? doc_.rows : liveRows;
+
+  /* ---------- artilharia, assistências e goleiros daquela temporada ---------- */
+  const leaders = useMemo(() => {
+    const byId = Object.fromEntries(players.map((p) => [String(p.id), p]));
+    const asPlayer = (r) => ({
+      ...(byId[String(r.id)] || {}),
+      id: r.id,
+      name: r.name || byId[String(r.id)]?.name || "",
+      photo: byId[String(r.id)]?.photo || r.photo || "",
+      goals: Number(r.goals || 0),
+      assists: Number(r.assists || 0),
+    });
+    const list = rows.map(asPlayer);
+    const scorers = [...list]
+      .filter((p) => p.goals > 0)
+      .sort((a, b) => b.goals - a.goals || b.assists - a.assists);
+    const assists = [...list]
+      .filter((p) => p.assists > 0)
+      .sort((a, b) => b.assists - a.assists || b.goals - a.goals);
+    // goleiros: só quando a temporada tem treino com goleiro marcado
+    const gkMatches = seasonMatches(matches, y, isCurrent).filter(
+      (m) =>
+        String(m.type || "TREINO").toUpperCase() === "TREINO" &&
+        (m.teamA?.goalkeeperId || m.teamB?.goalkeeperId),
+    );
+    return { scorers, assists, gkMatches };
+  }, [rows, players, matches, y, isCurrent]);
+  const hasLeaders =
+    leaders.scorers.length > 0 ||
+    leaders.assists.length > 0 ||
+    leaders.gkMatches.length > 0;
   const champion = rows[0];
   const seasonAwards = itemsForYear(awards, y).filter((it) => it.winner);
 
@@ -375,6 +409,25 @@ export default function Temporadas({
           </div>
         ) : (
           <p className="ss-empty">Nenhum jogo registrado nessa temporada.</p>
+        )}
+
+        {/* ---------- líderes da temporada (só os que têm dados) ---------- */}
+        {hasLeaders && (
+          <section className="ss-leaders" aria-label={`Líderes de ${y}`}>
+            {leaders.scorers.length > 0 && (
+              <TopScorersCard players={leaders.scorers} limit={10} />
+            )}
+            {leaders.assists.length > 0 && (
+              <TopAssistsCard players={leaders.assists} limit={10} />
+            )}
+            {leaders.gkMatches.length > 0 && (
+              <TopGoalkeepersCard
+                players={players}
+                matches={leaders.gkMatches}
+                limit={5}
+              />
+            )}
+          </section>
         )}
 
         {/* ---------- regras da temporada ---------- */}

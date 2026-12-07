@@ -1,0 +1,455 @@
+/* ==========================================================================
+   MAPA DO GOL (pênaltis) — admin e página da partida
+   Cores por tema nas variáveis --pm-*
+   ========================================================================== */
+.pm-wrap {
+  --pm-sky: #0c0c0c;
+  --pm-grass: #0f2416;
+  --pm-grass-line: rgba(255, 255, 255, 0.05);
+  --pm-net: rgba(255, 255, 255, 0.12);
+  --pm-zone: rgba(212, 175, 55, 0.18);
+  --pm-frame: #f5f5f5;
+  --pm-line: rgba(255, 255, 255, 0.5);
+  --pm-goal: #22c55e;
+  --pm-miss: #ef4444;
+  --pm-ring-a: #ffffff;
+  --pm-ring-b: #d4af37;
+  --pm-num: #d4d4d4;
+  --pm-tip-bg: #111111;
+  --pm-tip-fg: #ffffff;
+  --pm-tip-line: rgba(212, 175, 55, 0.5);
+  --pm-hint: #8a8f98;
+
+  position: relative;
+  width: 100%;
+  box-sizing: border-box;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.pm-svg {
+  display: block;
+  width: 100% !important;
+  height: auto !important;
+  max-width: none !important;
+  overflow: visible;
+}
+
+.pm-sky {
+  fill: var(--pm-sky);
+}
+.pm-grass {
+  fill: var(--pm-grass);
+}
+.pm-grass-lines {
+  stroke: var(--pm-grass-line);
+  stroke-width: 1;
+  fill: none;
+}
+.pm-net path {
+  stroke: var(--pm-net);
+  stroke-width: 0.8;
+  fill: none;
+}
+.pm-zones {
+  stroke: var(--pm-zone);
+  stroke-width: 0.8;
+  stroke-dasharray: 3 3;
+  fill: none;
+}
+.pm-frame {
+  stroke: var(--pm-frame);
+  stroke-width: 5;
+  stroke-linejoin: round;
+  fill: none;
+}
+.pm-line {
+  stroke: var(--pm-line);
+  stroke-width: 1.4;
+  fill: none;
+}
+
+/* ---------- escolher o ponto (admin) ---------- */
+.pm-picker .pm-svg {
+  cursor: crosshair;
+  touch-action: manipulation;
+}
+
+.pm-ghost circle {
+  fill: none;
+  stroke: var(--pm-goal);
+  stroke-width: 2;
+  stroke-dasharray: 3 2;
+}
+
+.pm-picker.for-miss .pm-ghost circle {
+  stroke: var(--pm-miss);
+}
+
+.pm-hint {
+  margin: 8px 0 0;
+  color: var(--pm-hint);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  text-align: center;
+  min-height: 1.2em;
+}
+
+/* ---------- cobranças (página) ---------- */
+.pm-kick {
+  cursor: pointer;
+}
+
+.pm-hit {
+  fill: transparent;
+}
+
+.pm-dot {
+  stroke-width: 2.2;
+  transition:
+    r 0.15s ease,
+    stroke-width 0.15s ease;
+}
+
+.pm-kick.is-goal .pm-dot {
+  fill: var(--pm-goal);
+}
+
+.pm-kick.is-miss .pm-dot {
+  fill: var(--pm-miss);
+}
+
+.pm-kick.team-a .pm-dot {
+  stroke: var(--pm-ring-a);
+}
+
+.pm-kick.team-b .pm-dot {
+  stroke: var(--pm-ring-b);
+}
+
+.pm-sym {
+  fill: none;
+  stroke: #ffffff;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  pointer-events: none;
+}
+
+.pm-num {
+  fill: var(--pm-num);
+  font-family: "Inter", Arial, sans-serif;
+  font-size: 7.5px;
+  font-weight: 900;
+  pointer-events: none;
+}
+
+.pm-kick.is-active .pm-dot {
+  r: 9;
+  stroke-width: 3;
+}
+
+.pm-wrap.has-active .pm-kick:not(.is-active) {
+  opacity: 0.45;
+}
+
+/* balão do hover */
+.pm-tip {
+  position: absolute;
+  z-index: 5;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 130px;
+  max-width: 200px;
+  padding: 7px 10px;
+  transform: translate(-50%, calc(-100% - 16px));
+  background: var(--pm-tip-bg);
+  color: var(--pm-tip-fg);
+  border: 1px solid var(--pm-tip-line);
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.45);
+  font-family: "Inter", Arial, sans-serif;
+  line-height: 1.25;
+  pointer-events: none;
+  text-align: left;
+}
+
+.pm-tip::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: -6px;
+  width: 10px;
+  height: 10px;
+  transform: translateX(-50%) rotate(45deg);
+  background: var(--pm-tip-bg);
+  border-right: 1px solid var(--pm-tip-line);
+  border-bottom: 1px solid var(--pm-tip-line);
+}
+
+.pm-tip b {
+  font-size: 0.78rem;
+  font-weight: 900;
+}
+
+.pm-tip small {
+  opacity: 0.65;
+  font-size: 0.62rem;
+  font-weight: 700;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+
+.pm-tip span {
+  font-size: 0.7rem;
+  font-weight: 700;
+}
+
+.pm-tip.is-goal span {
+  color: var(--pm-goal);
+}
+
+.pm-tip.is-miss span {
+  color: var(--pm-miss);
+}
+
+/* ==========================================================================
+   TEMAS
+   ========================================================================== */
+.theme-idr .pm-wrap,
+.pm-wrap.is-idr,
+.is-idr .pm-wrap {
+  --pm-sky: #ffffff;
+  --pm-grass: #eeeeea;
+  --pm-grass-line: rgba(0, 0, 0, 0.06);
+  --pm-net: rgba(0, 0, 0, 0.14);
+  --pm-zone: rgba(0, 0, 0, 0.18);
+  --pm-frame: #000000;
+  --pm-line: #000000;
+  --pm-goal: #0f8a3c;
+  --pm-miss: #c81e1e;
+  --pm-ring-a: #000000;
+  --pm-ring-b: #9a9a9a;
+  --pm-num: #000000;
+  --pm-tip-bg: #000000;
+  --pm-tip-fg: #ffffff;
+  --pm-tip-line: #000000;
+  --pm-hint: #555555;
+}
+
+body.theme-classic .pm-wrap {
+  --pm-sky: #1d1222;
+  --pm-grass: #2a1530;
+  --pm-grass-line: rgba(255, 138, 165, 0.1);
+  --pm-net: rgba(255, 209, 220, 0.16);
+  --pm-zone: rgba(255, 138, 165, 0.3);
+  --pm-frame: #ffffff;
+  --pm-line: rgba(255, 138, 165, 0.6);
+  --pm-goal: #3ee08f;
+  --pm-miss: #ff4d5e;
+  --pm-ring-a: #ffffff;
+  --pm-ring-b: #ff8aa5;
+  --pm-num: #ffd1dc;
+  --pm-tip-bg: #120a16;
+  --pm-tip-fg: #ffffff;
+  --pm-tip-line: #ff8aa5;
+  --pm-hint: #c9a3c4;
+}
+
+body.theme-aero .pm-wrap {
+  --pm-sky: rgba(3, 42, 77, 0.55);
+  --pm-grass: #2f9e55;
+  --pm-grass-line: rgba(255, 255, 255, 0.18);
+  --pm-net: rgba(255, 255, 255, 0.25);
+  --pm-zone: rgba(143, 227, 255, 0.4);
+  --pm-frame: #ffffff;
+  --pm-line: rgba(255, 255, 255, 0.85);
+  --pm-goal: #4cc94a;
+  --pm-miss: #ff5a5a;
+  --pm-ring-a: #ffffff;
+  --pm-ring-b: #8fe3ff;
+  --pm-num: #ffffff;
+  --pm-tip-bg: #05406f;
+  --pm-tip-fg: #ffffff;
+  --pm-tip-line: rgba(255, 255, 255, 0.7);
+  --pm-hint: rgba(215, 242, 255, 0.85);
+}
+
+/* ==========================================================================
+   PAINEL "MAPA DAS COBRANÇAS" (página da partida, abaixo da linha do tempo)
+   ========================================================================== */
+.pm-panel {
+  display: grid;
+  grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+  gap: 18px;
+  align-items: start;
+  margin-top: 16px;
+  padding-top: 16px;
+  border-top: 1px solid var(--pm-panel-line, rgba(255, 255, 255, 0.08));
+}
+
+.pm-panel-side {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-width: 0;
+}
+
+.pm-panel-title {
+  margin: 0;
+  color: var(--pm-panel-accent, #d4af37);
+  font-size: 0.62rem;
+  font-weight: 900;
+  letter-spacing: 2.5px;
+  text-transform: uppercase;
+}
+
+.pm-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.pm-filter {
+  width: auto !important;
+  margin: 0 !important;
+  padding: 6px 10px !important;
+  background: transparent !important;
+  color: var(--pm-panel-muted, #8a8f98) !important;
+  border: 1px solid var(--pm-panel-line, rgba(255, 255, 255, 0.14)) !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  font: inherit;
+  font-size: 0.62rem !important;
+  font-weight: 900;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+
+.pm-filter.is-on {
+  color: var(--pm-panel-accent, #d4af37) !important;
+  border-color: var(--pm-panel-accent, #d4af37) !important;
+}
+
+.pm-legend {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  color: var(--pm-panel-muted, #8a8f98);
+  font-size: 0.66rem;
+  font-weight: 700;
+}
+
+.pm-legend li {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.pm-legend i {
+  display: inline-block;
+  width: 12px;
+  height: 12px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  border: 2px solid transparent;
+}
+
+.pm-legend .lg-goal {
+  background: var(--pm-goal, #22c55e);
+}
+.pm-legend .lg-miss {
+  background: var(--pm-miss, #ef4444);
+}
+.pm-legend .lg-a {
+  border-color: var(--pm-ring-a, #fff);
+}
+.pm-legend .lg-b {
+  border-color: var(--pm-ring-b, #d4af37);
+}
+
+.pm-panel-note {
+  margin: 0;
+  color: var(--pm-panel-muted, #8a8f98);
+  font-size: 0.62rem;
+  font-weight: 600;
+}
+
+.is-idr .pm-panel,
+.theme-idr .pm-panel {
+  --pm-panel-line: #000000;
+  --pm-panel-accent: #000000;
+  --pm-panel-muted: #555555;
+}
+
+body.theme-classic .pm-panel {
+  --pm-panel-line: rgba(255, 138, 165, 0.3);
+  --pm-panel-accent: #ff8aa5;
+  --pm-panel-muted: #c9a3c4;
+}
+
+body.theme-aero .pm-panel {
+  --pm-panel-line: rgba(255, 255, 255, 0.3);
+  --pm-panel-accent: #ffffff;
+  --pm-panel-muted: rgba(215, 242, 255, 0.85);
+}
+
+/* as variáveis do mapa valem também para a legenda do painel */
+.pm-panel {
+  --pm-goal: #22c55e;
+  --pm-miss: #ef4444;
+  --pm-ring-a: #ffffff;
+  --pm-ring-b: #d4af37;
+}
+.is-idr .pm-panel,
+.theme-idr .pm-panel {
+  --pm-goal: #0f8a3c;
+  --pm-miss: #c81e1e;
+  --pm-ring-a: #000000;
+  --pm-ring-b: #9a9a9a;
+}
+body.theme-classic .pm-panel {
+  --pm-goal: #3ee08f;
+  --pm-miss: #ff4d5e;
+  --pm-ring-b: #ff8aa5;
+}
+body.theme-aero .pm-panel {
+  --pm-goal: #4cc94a;
+  --pm-miss: #ff5a5a;
+  --pm-ring-b: #8fe3ff;
+}
+
+@media (max-width: 640px) {
+  .pm-panel {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* cobrança destacada na faixa quando o mouse passa no ponto (e vice-versa) */
+.pr-item.is-linked .pr-card {
+  outline: 2px solid var(--pr-accent, #d4af37);
+  outline-offset: 2px;
+}
+
+/* ==========================================================================
+   MODAL DO ADMIN: escolher o ponto
+   ========================================================================== */
+.pm-modal-actions {
+  display: flex;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.pm-modal-actions .am-btn {
+  flex: 1;
+}
+
+/* mini no painel do jogador */
+.pm-wrap.is-compact .pm-num {
+  display: none;
+}

@@ -882,3 +882,27 @@ body.theme-aero .ss-btn.is-danger {
   border-color: rgba(255, 150, 150, 0.8);
   color: #ffd0d0;
 }
+
+
+/* ==========================================================================
+   LÍDERES DA TEMPORADA (artilharia, assistências, goleiros)
+   Usa os mesmos cards da Home; aqui só arruma a grade.
+   ========================================================================== */
+.ss-leaders {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 14px;
+  margin: 22px 0 6px;
+  align-items: start;
+}
+
+.ss-leaders > * {
+  min-width: 0;
+  margin: 0 !important;
+}
+
+@media (max-width: 640px) {
+  .ss-leaders {
+    grid-template-columns: 1fr;
+  }
+}
