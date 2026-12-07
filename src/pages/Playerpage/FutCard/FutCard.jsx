@@ -1,5 +1,10 @@
 import React, { forwardRef } from "react";
 import { getShirtNumber } from "../../../utils/Shirtnumber";
+import {
+  useAwards,
+  awardsForPlayer,
+  isDuplicateOfHall,
+} from "../../../services/hallAwards";
 import LogoADR from "../../../assets/logo.png";
 import LogoIDR from "../../../assets/IDR.png";
 import "./futcard.css";
@@ -151,9 +156,19 @@ const Flag = ({ code }) => {
   );
 };
 
-/* ---------- TÍTULOS ---------- */
-/* Usa a prop `titles`; senão player.titles / player.titulos (número ou lista);
-   senão o número de conquistas cadastradas */
+/* ---------- PRÊMIOS (troféu do card) ---------- */
+/* Mesma conta do Elenco e do perfil: prêmios do Hall da Fama + conquistas
+   cadastradas no jogador (sem contar repetido). A prop `titles` ainda
+   pode forçar um número. */
+export const prizesCount = (player, awardsData) => {
+  const hall = awardsForPlayer(awardsData, player) || [];
+  const manuais = (player?.achievements || []).filter(
+    (a) => !isDuplicateOfHall(a, hall),
+  );
+  return hall.length + manuais.length;
+};
+
+/* (antigo) títulos do cadastro — mantido para quem ainda importa */
 export const titlesCount = (player, titles) => {
   if (titles !== undefined && titles !== null) return Number(titles) || 0;
   const t = player?.titles ?? player?.titulos;
@@ -197,6 +212,7 @@ const FutCard = forwardRef(function FutCard(
   { player, mode = "adr", season, stats, gkShare = 0, titles, className = "" },
   ref,
 ) {
+  const awardsData = useAwards();
   if (!player) return null;
 
   const ovr = playerOvr(player);
@@ -210,7 +226,10 @@ const FutCard = forwardRef(function FutCard(
   const position = resolvePosition(player, gkShare);
   const name = player.nickname || String(player.name || "").split(" ")[0];
   const flag = countryCode(player);
-  const trophies = titlesCount(player, titles);
+  const trophies =
+    titles !== undefined && titles !== null
+      ? Number(titles) || 0
+      : prizesCount(player, awardsData);
 
   return (
     <div
@@ -242,7 +261,7 @@ const FutCard = forwardRef(function FutCard(
             />
           </span>
 
-          <span className="fc-trophies" title={`${trophies} títulos`}>
+          <span className="fc-trophies" title={`${trophies} ${trophies === 1 ? "prêmio" : "prêmios"}`}>
             <TrophyIcon />
             <b>{trophies}</b>
           </span>

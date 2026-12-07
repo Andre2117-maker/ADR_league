@@ -19,6 +19,11 @@ const fmtDate = (d) => {
 
 const GROUPS = ["Totais", "Numa partida", "Sequências"];
 
+const TYPES = [
+  { id: "ALL", label: "Total" },
+  { id: "TREINO", label: "Treinos" },
+];
+
 /**
  * Recordes do clube.
  * Uso: <ClubRecords players={players} matches={matches} />
@@ -27,10 +32,12 @@ export default function ClubRecords({ players = [], matches = [] }) {
   const mode = useClubMode();
   const seasons = useMemo(() => seasonsIn(matches), [matches]);
   const [scope, setScope] = useState("all"); // "all" | ano
+  const [type, setType] = useState("ALL"); // "ALL" (todas oficiais) | "TREINO"
 
   const records = useMemo(
-    () => computeRecords(players, matches, scope === "all" ? null : scope),
-    [players, matches, scope],
+    () =>
+      computeRecords(players, matches, scope === "all" ? null : scope, type),
+    [players, matches, scope, type],
   );
 
   const grouped = GROUPS.map((g) => ({
@@ -62,6 +69,21 @@ export default function ClubRecords({ players = [], matches = [] }) {
               : s === String(CURRENT_SEASON)
                 ? `${s} · atual`
                 : s}
+          </button>
+        ))}
+      </div>
+
+      <div className="cr-scopes cr-types" role="tablist" aria-label="Tipo de partida">
+        {TYPES.map((t) => (
+          <button
+            key={t.id}
+            type="button"
+            role="tab"
+            aria-selected={type === t.id}
+            className={`cr-scope ${type === t.id ? "is-active" : ""}`}
+            onClick={() => setType(t.id)}
+          >
+            {t.label}
           </button>
         ))}
       </div>

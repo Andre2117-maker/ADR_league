@@ -17,6 +17,7 @@ import { useFriendlyStats } from "../../data/useFriendlyStats";
 // Regras únicas de estatística (mesmas do dashboard do jogador)
 import {
   CURRENT_SEASON,
+  manualStatsOf,
   SEASON_STAT_TYPES,
   matchType,
   isOfficialMatch,
@@ -388,7 +389,7 @@ export default function Statics({ players = [], matches = [] }) {
       .filter((p) => p.isAnonymous !== true)
       .map((p) => {
         const stats = getPlayerStats(p.id);
-        const manual26 = p.statsBySeason?.["2026"] || {};
+        const manual26 = manualStatsOf(p);
 
         return {
           ...p,

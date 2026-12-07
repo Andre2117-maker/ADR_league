@@ -2,6 +2,7 @@ import React, { useEffect, useLayoutEffect, useMemo, useRef, useState } from "re
 import { createPortal } from "react-dom";
 import { renderNodeBlob } from "../../../utils/exportImage";
 import ExportResult from "./ExportResult";
+import { seasonOfDay } from "../../../utils/matchStats";
 import "./daysummary.css"; // janela (modal) igual à do Giro do dia
 import "./posterThemes.css";
 import { POSTER_BG, POSTER_LOGO, StylePicker, usePosterStyle } from "./posterStyle";
@@ -137,10 +138,10 @@ export default function LeadersExport({
     if (open) setDay(date && days.includes(date) ? date : days[0] || "");
   }, [open, date, days]);
 
-  const year = day.slice(0, 4);
+  const year = seasonOfDay(day);
   const seasonDayNumber = useMemo(() => {
     if (!day) return 0;
-    return days.filter((d) => d.startsWith(year)).sort().indexOf(day) + 1;
+    return days.filter((d) => seasonOfDay(d) === year).sort().indexOf(day) + 1;
   }, [days, day, year]);
 
   /* ---------- números até o dia escolhido ---------- */
@@ -148,7 +149,7 @@ export default function LeadersExport({
     if (!day) return [];
     const list = matches.filter((m) => {
       const d = dayOf(m);
-      return isRankingMatch(m) && d && d.startsWith(year) && d <= day;
+      return isRankingMatch(m) && d && seasonOfDay(d) === year && d <= day;
     });
     return players
       .filter((p) => !p.isAnonymous && p.name)

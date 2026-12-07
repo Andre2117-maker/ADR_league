@@ -736,3 +736,8 @@ body.theme-aero .cr-match b {
     transform: none;
   }
 }
+
+/* segunda fileira de filtros (Total / Treinos) logo embaixo da de temporada */
+.cr-scopes:has(+ .cr-types) {
+  margin-bottom: 10px;
+}

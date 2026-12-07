@@ -16,6 +16,7 @@ import {
   isDuplicateOfHall,
   SEED,
 } from "../../../services/hallAwards";
+import { CURRENT_SEASON, seasonYears } from "../../../utils/matchStats";
 
 const ALL_POSITIONS = [
   "GOL",
@@ -63,7 +64,7 @@ const PlayerAdminMode = ({
     isAnonymous: Boolean(player?.isAnonymous),
   }));
 
-  const [selectedYear, setSelectedYear] = useState("2026");
+  const [selectedYear, setSelectedYear] = useState(CURRENT_SEASON);
   const [newAch, setNewAch] = useState({
     icon: "trophy",
     title: "",
@@ -616,9 +617,11 @@ const PlayerAdminMode = ({
               value={selectedYear}
               onChange={(e) => setSelectedYear(e.target.value)}
             >
-              <option value="2026">TEMPORADA 2026</option>
-              <option value="2025">TEMPORADA 2025</option>
-              <option value="2024">TEMPORADA 2024</option>
+              {seasonYears(2024).map((y) => (
+                <option key={y} value={y}>
+                  TEMPORADA {y}
+                </option>
+              ))}
             </select>
           </div>
 

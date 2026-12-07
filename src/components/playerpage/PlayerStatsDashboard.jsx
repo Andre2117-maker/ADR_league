@@ -4,6 +4,8 @@ import {
   isOfficialMatch,
   playerSide,
   playerGkLine,
+  matchYear,
+  CURRENT_SEASON,
 } from "../../utils/matchStats";
 
 // ==========================================
@@ -60,6 +62,13 @@ const ICONS = {
     </>
   ),
   bars: <path d="M5 19v-8M12 19V5M19 19v-6" />,
+  // bola com seta voltando: gol contra
+  owngoal: (
+    <>
+      <circle cx="12" cy="12" r="8.5" />
+      <path d="M15.5 8.5l-7 7M8.5 10.5v5h5" />
+    </>
+  ),
   shield: <path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z" />,
   down: <path d="M12 4v13M7 12.5l5 5 5-5" />,
   yellow: (
@@ -93,8 +102,8 @@ const Icon = ({ name }) => (
 );
 
 // Célula do grid (ícone, rótulo, valor e uma linha opcional de apoio)
-const StatCell = ({ icon, label, value, sub, children }) => (
-  <div className="psd-cell">
+const StatCell = ({ icon, label, value, sub, children, wide }) => (
+  <div className={`psd-cell ${wide ? "is-wide" : ""}`}>
     <span className="psd-cell-icon">
       <Icon name={icon} />
     </span>
@@ -202,10 +211,10 @@ const PlayerStatsDashboard = ({ player, matches }) => {
 
   // Temporadas que existem nas partidas (em vez de 2025/2026 fixos)
   const seasonOptions = useMemo(() => {
-    const years = new Set();
+    const years = new Set([CURRENT_SEASON]); // a atual aparece mesmo sem jogos
     (matches || []).forEach((m) => {
-      const y = String(m.date || "").slice(0, 4);
-      if (/^\d{4}$/.test(y)) years.add(y);
+      const y = matchYear(m); // temporada da partida (respeita SEASON_STARTS)
+      if (y) years.add(y);
     });
     Object.keys(player?.statsBySeason || {}).forEach((y) =>
       years.add(String(y)),
@@ -230,6 +239,7 @@ const PlayerStatsDashboard = ({ player, matches }) => {
       goalsAgainst: 0,
       hatTricks: 0,
       braces: 0,
+      ownGoals: 0,
     };
 
     let activeDays = {};
@@ -237,9 +247,8 @@ const PlayerStatsDashboard = ({ player, matches }) => {
     // 1. LÓGICA DE DIAS DE EVENTO E PRESENÇA
     matches.forEach((m) => {
       if (!m.date) return;
-      const matchYear = new Date(m.date).getFullYear();
       const isSelectedSeason =
-        selectedSeason === "ALL" || matchYear === Number(selectedSeason);
+        selectedSeason === "ALL" || matchYear(m) === String(selectedSeason);
       const isSelectedType =
         matchFilter === "ALL_TYPES" || m.type === matchFilter;
 
@@ -293,9 +302,8 @@ const PlayerStatsDashboard = ({ player, matches }) => {
         if (!playerSide(m, pIdStr)) return false;
         if (!isOfficialMatch(m)) return false;
 
-        const matchYear = new Date(m.date).getFullYear();
         const isSelectedSeason =
-          selectedSeason === "ALL" || matchYear === Number(selectedSeason);
+          selectedSeason === "ALL" || matchYear(m) === String(selectedSeason);
         const isSelectedType =
           matchFilter === "ALL_TYPES" || m.type === matchFilter;
 
@@ -378,6 +386,7 @@ const PlayerStatsDashboard = ({ player, matches }) => {
         ) {
           filtered.assists++;
         }
+        if (e.type === "OWN_GOAL" && isAuthor) filtered.ownGoals++;
         if (isAuthor) {
           if (e.type === "YELLOW" || e.type === "YELLOW_CARD")
             filtered.yellow++;
@@ -453,6 +462,7 @@ const PlayerStatsDashboard = ({ player, matches }) => {
         winRate,
         hatTricks: filtered.hatTricks,
         braces: filtered.braces,
+        ownGoals: filtered.ownGoals,
         maxUnbeatenStreak,
         lastFiveForm,
         gamesAsGK: filtered.gamesAsGK,
@@ -544,9 +554,9 @@ const PlayerStatsDashboard = ({ player, matches }) => {
         />
         <StatCell icon="red" label="Cartões vermelhos" value={orSlash(d.red)} />
         <StatCell
-          icon="flame"
-          label="Maior sequência invicta"
-          value={orSlash(d.maxUnbeatenStreak)}
+          icon="owngoal"
+          label="Gols contra"
+          value={orSlash(d.ownGoals)}
         />
       </div>
 
@@ -563,7 +573,12 @@ const PlayerStatsDashboard = ({ player, matches }) => {
           label="Aproveitamento"
           value={`${d.winRate}%`}
         />
-        <StatCell icon="bars" label="Últimos 5 jogos">
+        <StatCell
+          icon="flame"
+          label="Maior sequência invicta"
+          value={orSlash(d.maxUnbeatenStreak)}
+        />
+        <StatCell icon="bars" label="Últimos 5 jogos" wide>
           {d.lastFiveForm.length > 0 ? (
             <div className="psd-bubbles">
               {d.lastFiveForm.map((item, idx) => (

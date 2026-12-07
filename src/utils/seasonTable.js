@@ -6,6 +6,7 @@
    - gols, assistências e jogos manuais da temporada (statsBySeason[ano]) somam
    - desempate: pontos > gols > assistências > nome
    ========================================================================== */
+import { seasonOfDay } from "./matchStats";
 
 const has = (list, id) => (list || []).some((x) => String(x) === id);
 
@@ -57,7 +58,7 @@ export const seasonMatches = (matches, year, isCurrent) =>
     if (!isRankingMatch(m)) return false;
     const d = dayOf(m);
     if (!d) return isCurrent;
-    return d.slice(0, 4) === String(year);
+    return seasonOfDay(d) === String(year);
   });
 
 /** linhas da tabela, já ordenadas */

@@ -10,6 +10,7 @@ import {
   playerSide,
   countMatchGoals,
   playerGkLine,
+  seasonOfDay,
 } from "./matchStats";
 
 const MONTHS = [
@@ -48,7 +49,7 @@ export const matchDay = (m) => {
     ? ""
     : `${dt.getFullYear()}-${pad(dt.getMonth() + 1)}-${pad(dt.getDate())}`;
 };
-export const matchSeason = (m) => matchDay(m).slice(0, 4);
+export const matchSeason = (m) => seasonOfDay(matchDay(m));
 
 /* Mesmas partidas da tabela da temporada: TREINO + EVENTO oficiais */
 export const seasonStatMatch = (m) =>
@@ -503,14 +504,23 @@ export const randomRivalPair = (
 /* ==========================================================================
    RECORDES DO CLUBE
    ========================================================================== */
-export const computeRecords = (players = [], matches = [], season = null) => {
+/* type: "ALL" = todas as partidas oficiais · "TREINO" = só treinos */
+export const computeRecords = (
+  players = [],
+  matches = [],
+  season = null,
+  type = "ALL",
+) => {
   const byId = Object.fromEntries(players.map((p) => [String(p.id), p]));
   const valid = sortChrono(
     matches.filter(
       (m) =>
-        isOfficialMatch(m) && (!season || matchSeason(m) === String(season)),
+        isOfficialMatch(m) &&
+        (!season || matchSeason(m) === String(season)) &&
+        (type !== "TREINO" || matchType(m) === "TREINO"),
     ),
   );
+  const ownGoalsTotal = {}; // gols contra de cada jogador no período
 
   const recs = [];
   const best = (key, value, data) => {
@@ -553,10 +563,16 @@ export const computeRecords = (players = [], matches = [], season = null) => {
         perPlayer[aid] = perPlayer[aid] || { g: 0, a: 0 };
         perPlayer[aid].a += 1;
       }
+      if (e.type === "OWN_GOAL" && pid) {
+        perPlayer[pid] = perPlayer[pid] || { g: 0, a: 0 };
+        perPlayer[pid].og = (perPlayer[pid].og || 0) + 1;
+        ownGoalsTotal[pid] = (ownGoalsTotal[pid] || 0) + 1;
+      }
     });
     Object.entries(perPlayer).forEach(([pid, v]) => {
       best("goalsInMatch", v.g, { playerId: pid, ...matchRef });
       best("assistsInMatch", v.a, { playerId: pid, ...matchRef });
+      best("ownGoalsInMatch", v.og || 0, { playerId: pid, ...matchRef });
     });
   });
 
@@ -568,6 +584,8 @@ export const computeRecords = (players = [], matches = [], season = null) => {
       let curW = 0;
       let curU = 0;
       let curS = 0;
+      let curL = 0;
+      let bestL = 0;
       let bestW = 0;
       let bestU = 0;
       let bestS = 0;
@@ -585,6 +603,8 @@ export const computeRecords = (players = [], matches = [], season = null) => {
         curW = l.outcome === "W" ? curW + 1 : 0;
         curU = l.outcome === "L" ? 0 : curU + 1;
         curS = l.goals > 0 ? curS + 1 : 0;
+        curL = l.outcome === "L" ? curL + 1 : 0;
+        bestL = Math.max(bestL, curL);
         bestW = Math.max(bestW, curW);
         bestU = Math.max(bestU, curU);
         bestS = Math.max(bestS, curS);
@@ -592,10 +612,12 @@ export const computeRecords = (players = [], matches = [], season = null) => {
       const ref = { playerId: id };
       best("winStreak", bestW, ref);
       best("scoringStreak", bestS, ref);
+      best("lossStreak", bestL, ref);
       best("topScorer", goals, ref);
       best("topAssist", assists, ref);
       best("mostGames", games, ref);
       best("cleanSheets", cleanSheets, ref);
+      best("ownGoals", ownGoalsTotal[id] || 0, ref);
     });
 
   const META = {
@@ -607,6 +629,11 @@ export const computeRecords = (players = [], matches = [], season = null) => {
       unit: "jogos sem sofrer gol",
       group: "Totais",
     },
+    ownGoals: {
+      label: "Mais gols contra",
+      unit: "gols contra",
+      group: "Totais",
+    },
     goalsInMatch: {
       label: "Mais gols numa partida",
       unit: "gols",
@@ -615,6 +642,11 @@ export const computeRecords = (players = [], matches = [], season = null) => {
     assistsInMatch: {
       label: "Mais assistências numa partida",
       unit: "assistências",
+      group: "Numa partida",
+    },
+    ownGoalsInMatch: {
+      label: "Mais gols contra numa partida",
+      unit: "gols contra",
       group: "Numa partida",
     },
     biggestWin: {
@@ -630,6 +662,11 @@ export const computeRecords = (players = [], matches = [], season = null) => {
     winStreak: {
       label: "Maior sequência de vitórias",
       unit: "vitórias seguidas",
+      group: "Sequências",
+    },
+    lossStreak: {
+      label: "Maior sequência de derrotas",
+      unit: "derrotas seguidas",
       group: "Sequências",
     },
     scoringStreak: {

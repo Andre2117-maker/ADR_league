@@ -1160,3 +1160,66 @@ body.theme-aero .badge-golden {
   background: var(--tb-gel);
   color: #ffffff;
 }
+
+/* ==========================================================================
+   CARTÕES COM COR DE CARTÃO EM TODOS OS TEMAS
+   O desenho do cartão herdava a cor do texto e saía branco no ADR e no
+   Classic. Agora o cartão é sempre amarelo ou vermelho (com contorno
+   escuro), e o número acompanha a cor.
+   ========================================================================== */
+.stats-badges .badge-tag.badge-yellow,
+.stats-badges .badge-tag.badge-red {
+  gap: 4px;
+}
+
+.stats-badges .badge-tag.badge-yellow {
+  color: #facc15 !important;
+  border-color: rgba(250, 204, 21, 0.45) !important;
+  background: rgba(250, 204, 21, 0.1) !important;
+}
+
+.stats-badges .badge-tag.badge-red {
+  color: #ff5a5a !important;
+  border-color: rgba(225, 29, 46, 0.5) !important;
+  background: rgba(225, 29, 46, 0.12) !important;
+}
+
+.stats-badges .badge-tag .mh-ico-card {
+  width: 9px;
+  height: 12px;
+  stroke: rgba(0, 0, 0, 0.55);
+  stroke-width: 1.2;
+}
+
+.stats-badges .badge-yellow .mh-ico-card,
+.stats-badges .badge-yellow .mh-ico-card path {
+  fill: #facc15 !important;
+  color: #facc15 !important;
+}
+
+.stats-badges .badge-red .mh-ico-card,
+.stats-badges .badge-red .mh-ico-card path {
+  fill: #e11d2e !important;
+  color: #e11d2e !important;
+}
+
+/* Classic: etiqueta arredondada, mesmas cores de cartão */
+body.theme-classic .stats-badges .badge-tag.badge-yellow {
+  background: rgba(250, 204, 21, 0.14) !important;
+}
+
+body.theme-classic .stats-badges .badge-tag.badge-red {
+  background: rgba(225, 29, 46, 0.18) !important;
+}
+
+/* IDR: etiqueta branca com texto preto; o cartão continua colorido */
+.theme-idr .stats-badges .badge-tag.badge-yellow,
+.theme-idr .stats-badges .badge-tag.badge-red {
+  background: #ffffff !important;
+  border-color: #000000 !important;
+  color: #000000 !important;
+}
+
+.theme-idr .stats-badges .badge-tag .mh-ico-card {
+  stroke: #000000;
+}

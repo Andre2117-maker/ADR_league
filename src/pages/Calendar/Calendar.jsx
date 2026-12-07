@@ -1,10 +1,15 @@
-import { useState } from "react";
+import { useMemo, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import MatchCard from "./MatchCard/MatchCard";
 import Footer from "../../components/Footer";
 import DaySummaryExport from "./DaySummary/DaySummaryExport";
 import DreamTeamExport from "./DaySummary/DreamTeamExport";
 import LeadersExport from "./DaySummary/LeadersExport";
+import {
+  CURRENT_SEASON,
+  matchDayISO,
+  matchYear,
+} from "../../utils/matchStats";
 import "./calendar.css";
 
 function Calendar({
@@ -18,8 +23,34 @@ function Calendar({
   const localDate = new Date();
   const currentMonthIndex = localDate.getMonth();
 
+  // Temporadas que têm partidas (+ a atual, mesmo vazia)
+  const seasons = useMemo(() => {
+    const set = new Set([CURRENT_SEASON]);
+    (matches || []).forEach((m) => {
+      const y = matchYear(m);
+      if (y) set.add(y);
+    });
+    return [...set].sort((a, b) => b - a);
+  }, [matches]);
+
+  // Abre na temporada atual; se ela ainda não tem jogos, na mais recente com jogos
+  const [season, setSeason] = useState(null);
+  const temJogos = (y) => (matches || []).some((m) => matchYear(m) === y);
+  const shownSeason =
+    season ??
+    (temJogos(CURRENT_SEASON)
+      ? CURRENT_SEASON
+      : seasons.find((y) => temJogos(y)) || CURRENT_SEASON);
+  const seasonIdx = seasons.indexOf(shownSeason);
+
   // Estados de Filtro
   const [selectedMonth, setSelectedMonth] = useState(currentMonthIndex); // 0 a 11, ou 'ALL'
+
+  const goSeason = (y) => {
+    if (!y) return;
+    setSeason(y);
+    setSelectedMonth("ALL");
+  };
   const [selectedComp, setSelectedComp] = useState("TODAS AS COMPETIÇÕES");
 
   const baseMesesNav = [
@@ -76,8 +107,10 @@ function Calendar({
 
   // Lógica de Filtro
   const filteredMatches = matches.filter((m) => {
-    if (!m.date) return false;
-    const matchMonth = parseInt(m.date.split("-")[1], 10) - 1;
+    const day = matchDayISO(m);
+    if (!day) return false;
+    if (matchYear(m) !== shownSeason) return false;
+    const matchMonth = parseInt(day.split("-")[1], 10) - 1;
 
     const passMonth = selectedMonth === "ALL" || matchMonth === selectedMonth;
     const passComp =
@@ -110,9 +143,35 @@ function Calendar({
       <div className="psg-calendar-wrapper">
         {/* Cabeçalho */}
         <div className="psg-header">
-          <h1 className="psg-season-title">
-            2026 <small>Temporada</small>
-          </h1>
+          <div className="psg-season-nav">
+            <span
+              role="button"
+              tabIndex={0}
+              className={`psg-season-arrow ${seasonIdx >= seasons.length - 1 ? "is-off" : ""}`}
+              aria-label="Temporada anterior"
+              onClick={() => goSeason(seasons[seasonIdx + 1])}
+              onKeyDown={(e) => e.key === "Enter" && goSeason(seasons[seasonIdx + 1])}
+            >
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M15 5l-7 7 7 7" />
+              </svg>
+            </span>
+            <h1 className="psg-season-title">
+              {shownSeason} <small>Temporada</small>
+            </h1>
+            <span
+              role="button"
+              tabIndex={0}
+              className={`psg-season-arrow ${seasonIdx <= 0 ? "is-off" : ""}`}
+              aria-label="Próxima temporada"
+              onClick={() => goSeason(seasons[seasonIdx - 1])}
+              onKeyDown={(e) => e.key === "Enter" && goSeason(seasons[seasonIdx - 1])}
+            >
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M9 5l7 7-7 7" />
+              </svg>
+            </span>
+          </div>
 
           <div style={{ display: "flex", gap: "10px", alignItems: "center" }}>
             {isAdmin && (

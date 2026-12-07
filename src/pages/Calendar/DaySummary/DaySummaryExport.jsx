@@ -8,6 +8,7 @@ import React, {
 import { createPortal } from "react-dom";
 import { renderNodeBlob } from "../../../utils/exportImage";
 import ExportResult from "./ExportResult";
+import { seasonOfDay } from "../../../utils/matchStats";
 import "./daysummary.css";
 import "./posterThemes.css";
 import { POSTER_BG, POSTER_LOGO, StylePicker, usePosterStyle } from "./posterStyle";
@@ -191,7 +192,8 @@ export default function DaySummaryExport({
 
   const seasonDayNumber = useMemo(() => {
     if (!day) return 0;
-    const sameYear = days.filter((d) => d.startsWith(day.slice(0, 4))).sort();
+    const season = seasonOfDay(day);
+    const sameYear = days.filter((d) => seasonOfDay(d) === season).sort();
     return sameYear.indexOf(day) + 1;
   }, [days, day]);
 

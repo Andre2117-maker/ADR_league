@@ -1484,3 +1484,86 @@ body.theme-aero .psg-match-card::after {
 body.theme-aero .psg-match-card.psg-event-card::after {
   display: none;
 }
+
+
+/* ==========================================================================
+   TROCAR DE TEMPORADA (setas ao lado do ano)
+   ========================================================================== */
+.psg-season-nav {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.psg-season-arrow {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 38px;
+  height: 38px;
+  flex-shrink: 0;
+  border: 1px solid rgba(212, 175, 55, 0.45);
+  color: #d4af37;
+  cursor: pointer;
+  transition: background 0.2s ease, color 0.2s ease;
+}
+
+.psg-season-arrow svg {
+  width: 18px;
+  height: 18px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.psg-season-arrow:hover {
+  background: #d4af37;
+  color: #000;
+}
+
+.psg-season-arrow.is-off {
+  opacity: 0.2;
+  pointer-events: none;
+}
+
+.theme-idr .psg-season-arrow {
+  border: 2px solid #000;
+  color: #000;
+}
+
+.theme-idr .psg-season-arrow:hover {
+  background: #000;
+  color: #fff;
+}
+
+body.theme-classic .psg-season-arrow {
+  border: 2px solid #ff8aa5;
+  border-radius: 8px;
+  color: #ff8aa5;
+}
+
+body.theme-classic .psg-season-arrow:hover {
+  background: #ff8aa5;
+  color: #120a16;
+}
+
+body.theme-aero .psg-season-arrow {
+  border: 1px solid rgba(255, 255, 255, 0.7);
+  border-radius: 50%;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.35) 0%, rgba(255, 255, 255, 0.08) 50%, rgba(255, 255, 255, 0) 50%);
+  color: #ffffff;
+}
+
+body.theme-aero .psg-season-arrow:hover {
+  background: var(--tb-gel, #17aee9);
+  color: #ffffff;
+}
+
+@media (max-width: 600px) {
+  .psg-season-arrow {
+    width: 32px;
+    height: 32px;
+  }
+}

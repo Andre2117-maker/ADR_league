@@ -8,6 +8,7 @@ import "./alltimetable.css";
 const SORTS = [
   { key: "goals", label: "Gols" },
   { key: "assists", label: "Assist." },
+  { key: "ownGoals", label: "Gols contra" },
   { key: "points", label: "Pontos" },
   { key: "matches", label: "Jogos" },
   { key: "wins", label: "Vitórias" },
@@ -41,6 +42,7 @@ const AllTimeTable = ({ matches = [], players = [] }) => {
         losses: 0,
         goals: 0,
         assists: 0,
+        ownGoals: 0, // gols contra
       };
       Object.values(p.statsBySeason || {}).forEach((s) => {
         r.matches += Number(s.matches || s.games || 0);
@@ -49,6 +51,7 @@ const AllTimeTable = ({ matches = [], players = [] }) => {
         r.losses += Number(s.losses || 0);
         r.goals += Number(s.goals || 0);
         r.assists += Number(s.assists || 0);
+        r.ownGoals += Number(s.ownGoals || 0);
       });
       map[id] = r;
     });
@@ -68,6 +71,11 @@ const AllTimeTable = ({ matches = [], players = [] }) => {
       });
 
       (m.events || []).forEach((e) => {
+        if (e.type === "OWN_GOAL") {
+          const og = map[String(e.playerId)];
+          if (og) og.ownGoals += 1;
+          return;
+        }
         if (e.type !== "GOAL") return;
         const scorer = map[String(e.playerId)];
         const assist = e.assistId ? map[String(e.assistId)] : null;
@@ -98,6 +106,7 @@ const AllTimeTable = ({ matches = [], players = [] }) => {
         return b.assists - a.assists || a.matches - b.matches;
       if (sortBy === "assists")
         return b.goals - a.goals || a.matches - b.matches;
+      if (sortBy === "ownGoals") return a.matches - b.matches;
       if (sortBy === "points" || sortBy === "rate")
         return b.wins - a.wins || b.goals - a.goals;
       return b.goals - a.goals;
@@ -147,6 +156,9 @@ const AllTimeTable = ({ matches = [], players = [] }) => {
               <th title="Assistências" className={hl("assists")}>
                 A
               </th>
+              <th title="Gols contra" className={hl("ownGoals")}>
+                GC
+              </th>
               <th title="Jogos" className={hl("matches")}>
                 J
               </th>
@@ -187,6 +199,7 @@ const AllTimeTable = ({ matches = [], players = [] }) => {
                   <td className={hl("points", "bold")}>{r.points}</td>
                   <td className={hl("goals", "bold")}>{r.goals}</td>
                   <td className={hl("assists")}>{r.assists}</td>
+                  <td className={hl("ownGoals", "at-og")}>{r.ownGoals}</td>
                   <td className={hl("matches")}>{r.matches}</td>
                   <td className={hl("wins", "color-win")}>{r.wins}</td>
                   <td className="color-loss">{r.losses}</td>
@@ -199,6 +212,9 @@ const AllTimeTable = ({ matches = [], players = [] }) => {
       </div>
 
       <div className="alltime-foot">
+        {sortBy === "ownGoals" && (
+          <span className="alltime-note">GC: gols contra (empate: menos jogos fica na frente).</span>
+        )}
         {sortBy === "rate" && (
           <span className="alltime-note">
             Aproveitamento: só quem tem {MIN_GAMES_RATE}+ jogos.

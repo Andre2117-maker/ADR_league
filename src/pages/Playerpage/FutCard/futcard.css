@@ -876,3 +876,47 @@ body.theme-aero .fcs-hint,
 body.theme-aero .fcs-msg {
   color: rgba(215, 242, 255, 0.85);
 }
+
+
+/* ==========================================================================
+   CORREÇÕES DA IMAGEM NO CELULAR
+   1) No iPhone/Safari a sombra (box-shadow) da bandeira e do escudo saía
+      como um bloco cinza deslocado ao lado. Agora o contorno é borda,
+      e na exportação nenhuma sombra entra no card.
+   2) Fotos com fundo branco: no card claro (IDR) o branco some na cor do
+      card (multiply), sem aquele retângulo branco atrás do jogador.
+   ========================================================================== */
+.fc-flag {
+  box-shadow: none;
+  border: 1px solid var(--fc-line);
+}
+
+.fc-club-badge {
+  box-shadow: none;
+  border: 2px solid rgba(212, 175, 55, 0.4);
+}
+
+.fc-card.is-idr .fc-club-badge {
+  box-shadow: none;
+  border: 2px solid rgba(0, 0, 0, 0.14);
+}
+
+.fc-card.is-exporting,
+.fc-card.is-exporting * {
+  box-shadow: none !important;
+}
+
+.fc-card.is-idr:not(.tier-icon) .fc-photo {
+  mix-blend-mode: multiply;
+}
+
+/* no card claro, a base da foto some com máscara (a faixa de degradê
+   por cima deixava um retângulo visível com o multiply) */
+.fc-card.is-idr:not(.tier-icon) .fc-photo {
+  -webkit-mask-image: linear-gradient(180deg, #000 68%, transparent 100%);
+  mask-image: linear-gradient(180deg, #000 68%, transparent 100%);
+}
+
+.fc-card.is-idr:not(.tier-icon) .fc-photo-fade {
+  display: none;
+}

@@ -8,6 +8,7 @@ import {
   deleteField,
 } from "firebase/firestore";
 import { db } from "../../firebase";
+import { CURRENT_SEASON, seasonOfDay } from "../../utils/matchStats";
 import primeiro from "../../assets/primeiro.png";
 import segundo from "../../assets/segundo.png";
 import terceiro from "../../assets/terceiro.png";
@@ -100,7 +101,8 @@ export default function Temporadas({
   matches = [],
   isAdmin = false,
 }) {
-  const currentYear = new Date().getFullYear();
+  // temporada atual = a do matchStats.js (não o ano do calendário)
+  const currentYear = Number(CURRENT_SEASON);
   const [saved, setSaved] = useState({}); // { [ano]: doc }
   const [year, setYear] = useState(null);
   const [editingRules, setEditingRules] = useState(null); // texto em edição
@@ -127,7 +129,7 @@ export default function Temporadas({
     ]);
     (matches || []).forEach((m) => {
       const d = dayOf(m);
-      if (d) set.add(Number(d.slice(0, 4)));
+      if (d) set.add(Number(seasonOfDay(d)));
     });
     return [...set].filter((y) => y <= currentYear).sort((a, b) => b - a);
   }, [saved, matches, currentYear]);

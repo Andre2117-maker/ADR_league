@@ -1,6 +1,10 @@
 import React, { useState, useMemo, useCallback } from "react";
 import { useNavigate } from "react-router-dom";
 import { renderNodeBlob, shareOrDownload } from "../../utils/exportImage";
+import {
+  currentSeasonMatches,
+  manualStatsOf,
+} from "../../utils/matchStats";
 import "./home.css";
 
 // Componentes
@@ -48,16 +52,18 @@ const fundoDoElemento = (el) => {
 };
 
 function Home({ players, matches, getBestPartner, isAdmin }) {
+  // tabela, artilharia, goleiros e scout: só a temporada atual
+  // (o ano fica em src/utils/matchStats.js → CURRENT_SEASON)
+  const seasonMatches = useMemo(() => currentSeasonMatches(matches), [matches]);
   const [hoveredPlayer, setHoveredPlayer] = useState(null);
   const navigate = useNavigate();
 
   // --- Lógica de Ordenação e Stats ---
   const sortedMatchesByDate = useMemo(() => {
-    if (!matches) return [];
-    return [...matches].sort(
+    return [...seasonMatches].sort(
       (a, b) => (a.createdAt?.seconds || 0) - (b.createdAt?.seconds || 0),
     );
-  }, [matches]);
+  }, [seasonMatches]);
 
   const handlePlayerClick = (player) => {
     navigate(`/player/${player.id}`);
@@ -213,10 +219,10 @@ function Home({ players, matches, getBestPartner, isAdmin }) {
     [sortedMatchesByDate],
   );
 
-  const playersWith2026Stats = useMemo(() => {
+  const playersWithSeasonStats = useMemo(() => {
     return players.map((p) => {
       const stats = getPlayerStats(p.id);
-      const manual26 = p.statsBySeason?.["2026"] || {};
+      const manual26 = manualStatsOf(p);
 
       return {
         ...p,
@@ -231,7 +237,7 @@ function Home({ players, matches, getBestPartner, isAdmin }) {
     });
   }, [players, getPlayerStats]);
 
-  const sorted = [...playersWith2026Stats].sort(
+  const sorted = [...playersWithSeasonStats].sort(
     (a, b) =>
       b.points - a.points ||
       b.goals - a.goals ||
@@ -239,11 +245,11 @@ function Home({ players, matches, getBestPartner, isAdmin }) {
       a.name.localeCompare(b.name, "pt-BR"),
   );
 
-  const sortedByGoals = [...playersWith2026Stats].sort(
+  const sortedByGoals = [...playersWithSeasonStats].sort(
     (a, b) => b.goals - a.goals,
   );
 
-  const sortedByAssists = [...playersWith2026Stats].sort(
+  const sortedByAssists = [...playersWithSeasonStats].sort(
     (a, b) => b.assists - a.assists,
   );
 
@@ -273,7 +279,7 @@ function Home({ players, matches, getBestPartner, isAdmin }) {
   };
 
   const getTotalAssists = (playerId) => {
-    return matches?.reduce(
+    return seasonMatches.reduce(
       (acc, m) =>
         acc +
         (m.events?.filter(
@@ -323,7 +329,11 @@ function Home({ players, matches, getBestPartner, isAdmin }) {
           </button>
           <TopScorersCard players={sortedByGoals} limit={3} />
           <TopAssistsCard players={sortedByAssists} limit={3} />
-          <TopGoalkeepersCard players={players} matches={matches} limit={5} />
+          <TopGoalkeepersCard
+            players={players}
+            matches={seasonMatches}
+            limit={5}
+          />
         </aside>
 
         <main className="main-content-area">
@@ -337,7 +347,7 @@ function Home({ players, matches, getBestPartner, isAdmin }) {
                 window.innerWidth > 1024 ? setHoveredPlayer : () => {}
               }
               isAdmin={isAdmin}
-              matches={matches}
+              matches={seasonMatches}
             />
           </div>
           <div className="awards-section">
@@ -349,7 +359,7 @@ function Home({ players, matches, getBestPartner, isAdmin }) {
           <aside className="details-panel">
             <PlayerScoutPanel
               player={hoveredPlayer}
-              matches={matches}
+              matches={seasonMatches}
               stats={hoveredPlayer ? getPlayerStats(hoveredPlayer.id) : null}
               bestPartner={
                 hoveredPlayer ? getBestPartner(hoveredPlayer.id) : "Nenhum"

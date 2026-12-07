@@ -3,6 +3,7 @@ import { db } from "../../firebase";
 import { doc, setDoc, onSnapshot } from "firebase/firestore";
 import "./rules.css";
 import Footer from "../../components/Footer";
+import { CURRENT_SEASON } from "../../utils/matchStats";
 
 /* Ícones desenhados (no lugar dos emojis) */
 const ICO = {
@@ -246,7 +247,7 @@ function Regras({ isAdmin }) {
         month: "short",
         year: "numeric",
       })
-    : "Temporada 2026";
+    : `Temporada ${CURRENT_SEASON}`;
 
   return (
     <div>

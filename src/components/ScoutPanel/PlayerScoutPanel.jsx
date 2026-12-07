@@ -14,6 +14,7 @@ import {
   awardsForPlayer,
   isDuplicateOfHall,
 } from "../../services/hallAwards";
+import { manualStatsOf } from "../../utils/matchStats";
 import "./scoutpanel.css";
 
 /* Títulos do ADR: campo do admin (titlesADR) ou, nos cadastros antigos,
@@ -46,7 +47,7 @@ export default function PlayerScoutPanel({ player, stats, bestPartner }) {
   const scoutMetrics = useMemo(() => {
     if (!player) return null;
 
-    const manual26 = player.statsBySeason?.["2026"] || {};
+    const manual26 = manualStatsOf(player);
     const totalGoals =
       Number(stats?.goals ?? player.goals ?? 0) + Number(manual26.goals || 0);
     const totalAssists =

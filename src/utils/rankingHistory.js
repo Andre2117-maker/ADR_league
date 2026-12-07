@@ -3,8 +3,9 @@
    Mesmas regras da tabela da Home:
    - TREINO + EVENTO oficial (isOfficial !== false)
    - ordem das partidas por createdAt
-   - pontos > gols > assistências > nome (gols/assist. somam o manual de 2026)
+   - pontos > gols > assistências > nome (gols/assist. somam o manual da temporada)
    ========================================================================== */
+import { manualStatsOf } from "./matchStats";
 
 export const isRankingMatch = (m) => {
   const type = String(m?.type || "TREINO").toUpperCase();
@@ -84,7 +85,7 @@ export const rankFrom = (players = [], list = []) => {
     .filter((p) => !p.isAnonymous)
     .map((p) => {
       const id = String(p.id);
-      const manual = p.statsBySeason?.["2026"] || {};
+      const manual = manualStatsOf(p);
       const s = t[id] || { points: 0, goals: 0, assists: 0 };
       return {
         id,

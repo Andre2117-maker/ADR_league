@@ -4,6 +4,8 @@ import {
   isOfficialMatch,
   playerSide,
   countMatchGoals,
+  isCurrentSeason,
+  manualStatsOf,
 } from "../utils/matchStats";
 
 export const calculateLiveRanking = (players, matches) => {
@@ -11,7 +13,10 @@ export const calculateLiveRanking = (players, matches) => {
 
   // Treino + Evento, só partidas oficiais (mesma regra da aba Estatísticas)
   const rankedMatches = matches.filter(
-    (m) => SEASON_STAT_TYPES.includes(matchType(m)) && isOfficialMatch(m),
+    (m) =>
+      SEASON_STAT_TYPES.includes(matchType(m)) &&
+      isOfficialMatch(m) &&
+      isCurrentSeason(m),
   );
 
   const calculatedPlayers = players.map((p) => {
@@ -65,7 +70,7 @@ export const calculateLiveRanking = (players, matches) => {
     });
 
     // Pega os stats manuais caso existam
-    const manual26 = p.statsBySeason?.["2026"] || {};
+    const manual26 = manualStatsOf(p);
     const livePoints = totalWins * 3 + totalDraws * 1;
 
     return {

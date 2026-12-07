@@ -4,12 +4,20 @@ import "./TopScorersCard.css";
 function TopScorersCard({ players = [], limit = 3 }) {
   const defaultAvatar = "https://cdn-icons-png.flaticon.com/512/149/149071.png";
 
+  // só quem já marcou (igual ao card de assistências)
+  const topPlayers = (players || [])
+    .filter((p) => Number(p.goals) > 0)
+    .slice(0, limit);
+
   return (
     <div className="ts-card">
       <h3 className="ts-title">ARTILHARIA ADR</h3>
 
       <div className="ts-list">
-        {players.slice(0, limit).map((p, i) => {
+        {topPlayers.length === 0 && (
+          <div className="ts-empty">Nenhum gol registrado</div>
+        )}
+        {topPlayers.map((p, i) => {
           // Variável para identificar se é o 1º colocado (para destacar em dourado/preto)
           const isFirst = i === 0;
 

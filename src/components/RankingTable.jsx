@@ -12,6 +12,7 @@ import fogoVerde from "../assets/medalhas/streak/fogoVer.png";
 import { db } from "../firebase";
 import { doc, getDoc, setDoc } from "firebase/firestore";
 
+import { CURRENT_SEASON, manualStatsOf } from "../utils/matchStats";
 import "../styles/Tabelas/rankingtable.css";
 
 /* ==========================================================================
@@ -205,7 +206,7 @@ const statsAt = (player, list) => {
     }
   });
 
-  const manual = player.statsBySeason?.["2026"] || {};
+  const manual = manualStatsOf(player);
   return {
     id,
     name: player.name || "",
@@ -314,7 +315,7 @@ export default function RankingTable({
     const processed = active.map((p, originalIdx) => {
       const pIdStr = String(p.id);
       const realStats = getPlayerStats ? getPlayerStats(p.id) : {};
-      const manualStats26 = p.statsBySeason?.["2026"] || {};
+      const manualStats26 = manualStatsOf(p);
 
       const manualGoals = Number(manualStats26.goals || 0);
       const manualAssists = Number(manualStats26.assists || 0);
@@ -584,7 +585,7 @@ export default function RankingTable({
       {/* ==================== TOPO DA TABELA ==================== */}
       <header className="rk-header-area">
         <div className="rk-title-wrap">
-          <span className="rk-kicker">TEMPORADA 2026 • O ADR</span>
+          <span className="rk-kicker">TEMPORADA {CURRENT_SEASON} • O ADR</span>
           <h1 className="page-title">Classificação Geral</h1>
         </div>
 

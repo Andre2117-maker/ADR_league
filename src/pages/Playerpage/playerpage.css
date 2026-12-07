@@ -1072,3 +1072,24 @@ body.theme-aero .ppg-skill-cell-val {
   color: #ffffff;
   text-shadow: 0 0 10px rgba(143, 227, 255, 0.8);
 }
+
+/* ==========================================================================
+   TEMA ADR: página do jogador com fundo próprio (sólido)
+   O fundo global com os "+" aparecia através dos blocos translúcidos.
+   Só vale no ADR: IDR, Classic e Aero continuam com o fundo deles.
+   (classe repetida = ganha da regra "caixas transparentes" do backgrounds.css)
+   ========================================================================== */
+html:not(:has(.theme-idr))
+  body:not(.theme-classic):not(.theme-aero)
+  .ppg-screen-wrapper.ppg-screen-wrapper.ppg-screen-wrapper.ppg-screen-wrapper {
+  background-color: #050505 !important;
+  background-image:
+    radial-gradient(
+      ellipse 70% 45% at 100% 0%,
+      rgba(212, 175, 55, 0.07),
+      transparent 70%
+    ),
+    radial-gradient(circle at top right, #161616, #050505 60%) !important;
+  background-repeat: no-repeat !important;
+  background-attachment: scroll !important;
+}

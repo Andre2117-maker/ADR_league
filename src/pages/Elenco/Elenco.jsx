@@ -2,6 +2,7 @@ import React, { useState, useEffect, useMemo } from "react";
 import { useNavigate, useLocation } from "react-router-dom";
 import { collection, getDocs } from "firebase/firestore";
 import { db } from "../../firebase";
+import { CURRENT_SEASON, seasonYears } from "../../utils/matchStats";
 import "./Elenco.css";
 import Footer from "../../components/Footer";
 import { getShirtNumber, useClubMode } from "../../utils/Shirtnumber";
@@ -15,7 +16,7 @@ import {
    ELENCO — página nova (o visual de cada tema fica no Elenco.css)
    ========================================================================== */
 
-const SEASONS = ["2027", "2026", "2025", "2024", "2023"];
+const SEASONS = seasonYears(); // da temporada atual até 2023
 const GENDERS = ["Masculino", "Feminino"];
 const SORTS = [
   { key: "nome", label: "Nome" },
@@ -63,7 +64,7 @@ const pressable = (onActivate) => ({
 export default function Elenco() {
   const [players, setPlayers] = useState([]);
   const [genderTab, setGenderTab] = useState("Masculino");
-  const [seasonTab, setSeasonTab] = useState("2026");
+  const [seasonTab, setSeasonTab] = useState(CURRENT_SEASON);
   const [sortBy, setSortBy] = useState("nome");
   const [search, setSearch] = useState("");
   const [loading, setLoading] = useState(true);
