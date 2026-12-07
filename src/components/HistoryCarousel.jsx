@@ -7,7 +7,7 @@ const HistoryCarousel = () => {
   const dadosHistoricos = [
     { ano: "2023", titulo: "ADR: O INÍCiO", img: "/elenco/2023.png" },
     { ano: "2024", titulo: "ADR 2: A RESSUREIÇÃO", img: "/elenco/2024.png" },
-    { ano: "2025", titulo: "ADR 3: A VINGANÇA", img: "/elenco/2025.png" },
+    { ano: "2025", titulo: "ADR 3: O PRIME", img: "/elenco/2025.png" },
     { ano: "2026", titulo: "ADR 4: IDR", img: "/elenco/2026.png" },
   ];
 
