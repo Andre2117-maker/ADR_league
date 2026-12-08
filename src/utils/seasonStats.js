@@ -521,6 +521,18 @@ export const computeRecords = (
     ),
   );
   const ownGoalsTotal = {}; // gols contra de cada jogador no período
+  const pensGoal = {}; // pênaltis convertidos (disputas)
+  const pensMiss = {}; // pênaltis perdidos (disputas)
+  valid.forEach((m) => {
+    ["A", "B"].forEach((side) => {
+      (m.penalties?.[side] || []).forEach((k) => {
+        if (!k || typeof k !== "object" || !k.playerId) return;
+        const id = String(k.playerId);
+        if (k.result === "goal") pensGoal[id] = (pensGoal[id] || 0) + 1;
+        else if (k.result === "miss") pensMiss[id] = (pensMiss[id] || 0) + 1;
+      });
+    });
+  });
 
   const recs = [];
   const best = (key, value, data) => {
@@ -618,6 +630,8 @@ export const computeRecords = (
       best("mostGames", games, ref);
       best("cleanSheets", cleanSheets, ref);
       best("ownGoals", ownGoalsTotal[id] || 0, ref);
+      best("pensGoal", pensGoal[id] || 0, ref);
+      best("pensMiss", pensMiss[id] || 0, ref);
     });
 
   const META = {
@@ -627,6 +641,16 @@ export const computeRecords = (
     cleanSheets: {
       label: "Paredão",
       unit: "jogos sem sofrer gol",
+      group: "Totais",
+    },
+    pensGoal: {
+      label: "Mais pênaltis convertidos",
+      unit: "pênaltis",
+      group: "Totais",
+    },
+    pensMiss: {
+      label: "Mais pênaltis perdidos",
+      unit: "pênaltis",
       group: "Totais",
     },
     ownGoals: {

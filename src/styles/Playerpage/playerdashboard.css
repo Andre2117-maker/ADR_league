@@ -775,3 +775,19 @@ body.theme-aero .psd-absence-chip {
   max-width: 420px;
   margin: 6px auto 2px;
 }
+
+/* células com texto no lugar de número (pênaltis: "Canto esquerdo · alto") */
+.psd-cell.is-text .psd-cell-value {
+  font-size: 1.05rem !important;
+  line-height: 1.2;
+  letter-spacing: 0;
+  text-transform: uppercase;
+  word-break: normal;
+}
+
+.psd-pen-hint {
+  max-width: 460px;
+  margin: 4px auto 0;
+  line-height: 1.5;
+  text-align: center;
+}

@@ -36,6 +36,12 @@ const PHOTO_FIELDS = [
     label: "IDR HOVER",
     placeholder: "URL da foto (IDR ao passar o mouse)",
   },
+  {
+    // fundo do 1º lugar nas Estatísticas (artilharia, assistências, paredões)
+    field: "celebrationPhoto",
+    label: "COMEMORAÇÃO",
+    placeholder: "URL da foto comemorando (fundo das Estatísticas)",
+  },
 ];
 
 

@@ -1,6 +1,37 @@
 import React, { useState, useMemo } from "react";
 import "../../styles/Playerpage/playerdashboard.css";
-import { PenaltyGoalView, hasSpot } from "../PenaltyMap/PenaltyMap";
+import { PenaltyGoalView, hasSpot, spotZone } from "../PenaltyMap/PenaltyMap";
+
+/* lado do chute (visto de quem bate): o gol vai de 20% a 80% da largura */
+const kickSide = (spot) =>
+  spot.x < 0.4 ? "Esquerda" : spot.x > 0.6 ? "Direita" : "Meio";
+
+/* onde o jogador mais bate: zona e lado preferidos */
+const penaltyHabits = (kicks = []) => {
+  const marked = kicks.filter(hasSpot);
+  if (!marked.length) return null;
+  const tally = (fn, list = marked) => {
+    const c = {};
+    list.forEach((k) => {
+      const key = fn(k.spot);
+      c[key] = (c[key] || 0) + 1;
+    });
+    return Object.entries(c).sort((a, b) => b[1] - a[1])[0];
+  };
+  const [zone, zoneN] = tally(spotZone);
+  const [side, sideN] = tally(kickSide);
+  const goals = marked.filter((k) => k.result === "goal");
+  const best = goals.length ? tally(spotZone, goals) : null;
+  return {
+    total: marked.length,
+    zone,
+    zoneN,
+    side,
+    sidePct: Math.round((sideN / marked.length) * 100),
+    bestZone: best?.[0] || "",
+    bestN: best?.[1] || 0,
+  };
+};
 import {
   isOfficialMatch,
   playerSide,
@@ -110,8 +141,8 @@ const Icon = ({ name }) => (
 );
 
 // Célula do grid (ícone, rótulo, valor e uma linha opcional de apoio)
-const StatCell = ({ icon, label, value, sub, children, wide }) => (
-  <div className={`psd-cell ${wide ? "is-wide" : ""}`}>
+const StatCell = ({ icon, label, value, sub, children, wide, text }) => (
+  <div className={`psd-cell ${wide ? "is-wide" : ""} ${text ? "is-text" : ""}`}>
     <span className="psd-cell-icon">
       <Icon name={icon} />
     </span>
@@ -660,6 +691,44 @@ const PlayerStatsDashboard = ({ player, matches }) => {
             />
             <StatCell icon="check" label="Convertidos" value={orSlash(d.pensGoal)} />
             <StatCell icon="cross" label="Perdidos" value={orSlash(d.pensMiss)} />
+            {(() => {
+              const h = penaltyHabits(d.penKicks);
+              if (!h)
+                return (
+                  <StatCell icon="goal" label="Onde ele bate" wide text>
+                    <span className="psd-cell-sub psd-pen-hint">
+                      Nenhuma cobrança dele tem o ponto marcado no mapa do gol.
+                      Para marcar: abra a partida no admin, vá em Pênaltis e
+                      toque em cada cobrança já lançada.
+                    </span>
+                  </StatCell>
+                );
+              return (
+                <>
+                  <StatCell
+                    icon="target"
+                    label="Onde mais bate"
+                    text
+                    value={h.zone}
+                    sub={`${h.zoneN} de ${h.total} ${h.total === 1 ? "cobrança marcada" : "cobranças marcadas"}`}
+                  />
+                  <StatCell
+                    icon="target"
+                    label="Lado preferido"
+                    text
+                    value={h.side}
+                    sub={`${h.sidePct}% das cobranças`}
+                  />
+                  <StatCell
+                    icon="check"
+                    label="Onde mais converte"
+                    text
+                    value={h.bestZone || "/"}
+                    sub={h.bestN ? `${h.bestN} ${h.bestN === 1 ? "gol" : "gols"} ali` : "Nenhum gol marcado no mapa"}
+                  />
+                </>
+              );
+            })()}
             {d.penKicks.length > 0 && (
               <StatCell icon="goal" label="Onde ele bate" wide>
                 <PenaltyGoalView kicks={d.penKicks} compact className="psd-penmap" />

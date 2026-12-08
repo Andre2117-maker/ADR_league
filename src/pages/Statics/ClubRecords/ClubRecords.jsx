@@ -45,7 +45,13 @@ export default function ClubRecords({ players = [], matches = [] }) {
     items: records.filter((r) => r.group === g),
   })).filter((x) => x.items.length);
 
-  const scopes = ["all", ...seasons.map(String)];
+  // a temporada atual aparece sempre, mesmo antes do primeiro jogo
+  const scopes = [
+    "all",
+    ...[...new Set([String(CURRENT_SEASON), ...seasons.map(String)])].sort(
+      (a, b) => b.localeCompare(a),
+    ),
+  ];
 
   return (
     <section className="cr-section" aria-label="Recordes do clube">

@@ -1,0 +1,583 @@
+@import url("https://fonts.googleapis.com/css2?family=Anton&family=Archivo+Black&display=swap");
+
+/* ==========================================================================
+   CATEGORIAS DAS ESTATÍSTICAS — top 10 à esquerda, 1º lugar no fundo
+   ========================================================================== */
+.lb-block {
+  /* ADR: preto e dourado */
+  --lb-bg: #050505;
+  --lb-fg: #ffffff;
+  --lb-muted: #9a9a9a;
+  --lb-line: rgba(255, 255, 255, 0.1);
+  --lb-accent: #d4af37;
+  --lb-first-bg: #ffffff;
+  --lb-first-fg: #0a0a0a;
+  --lb-first-muted: #555555;
+  --lb-first-accent: #a8861f;
+  --lb-photo-bg: #1a1a1a;
+  --lb-title-font: "Anton", "Impact", sans-serif;
+  --lb-title-style: normal;
+  --lb-glow: rgba(212, 175, 55, 0.22);
+
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  width: 100%;
+  min-height: 660px;
+  margin: 0 0 28px;
+  background: var(--lb-bg);
+  color: var(--lb-fg);
+  border: 1px solid var(--lb-line);
+  box-sizing: border-box;
+  font-family: "Inter", "Open Sans", Arial, sans-serif;
+}
+
+.lb-block * {
+  box-sizing: border-box;
+}
+
+/* ---------- fundo: foto do líder ---------- */
+.lb-hero {
+  position: absolute;
+  z-index: 0;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  width: 66%;
+}
+
+.lb-hero img {
+  display: block;
+  width: 100% !important;
+  height: 100% !important;
+  max-width: none !important;
+  object-fit: cover;
+  object-position: 50% 22%;
+}
+
+/* foto de corpo inteiro: a imagem fica bem mais alta que o bloco, presa
+   no topo, então aparece da cintura para cima (as pernas ficam de fora).
+   Para ajustar o corte, mude --lb-crop (1.8 = 180% da altura do bloco). */
+.lb-block.has-celebration {
+  --lb-crop: 1.8;
+}
+
+.lb-block.has-celebration .lb-hero {
+  overflow: hidden;
+}
+
+.lb-block.has-celebration .lb-hero img {
+  position: absolute;
+  top: 0;
+  left: 0;
+  height: calc(100% * var(--lb-crop)) !important;
+  object-fit: cover;
+  object-position: 50% 0%;
+}
+
+/* sem foto ainda: o nome do líder gigante e apagado no lugar da foto */
+.lb-watermark {
+  position: absolute;
+  z-index: 0;
+  right: -2%;
+  bottom: -6%;
+  max-width: 70%;
+  overflow: hidden;
+  color: var(--lb-fg);
+  font-family: "Anton", "Impact", sans-serif;
+  font-size: clamp(6rem, 18vw, 15rem);
+  line-height: 0.85;
+  text-transform: uppercase;
+  white-space: nowrap;
+  opacity: 0.05;
+  pointer-events: none;
+}
+
+.lb-block.side-right .lb-watermark {
+  right: auto;
+  left: -2%;
+}
+
+/* degradê que junta a foto com o fundo (lado da lista) */
+.lb-shade {
+  position: absolute;
+  z-index: 1;
+  inset: 0;
+  pointer-events: none;
+  background:
+    linear-gradient(90deg, var(--lb-bg) 30%, color-mix(in srgb, var(--lb-bg) 70%, transparent) 46%, transparent 72%),
+    linear-gradient(0deg, color-mix(in srgb, var(--lb-bg) 70%, transparent) 0%, transparent 30%);
+}
+
+/* lista à direita (alternando) */
+.lb-block.side-right .lb-hero {
+  right: auto;
+  left: 0;
+}
+
+.lb-block.side-right .lb-shade {
+  background:
+    linear-gradient(270deg, var(--lb-bg) 30%, color-mix(in srgb, var(--lb-bg) 70%, transparent) 46%, transparent 72%),
+    linear-gradient(0deg, color-mix(in srgb, var(--lb-bg) 70%, transparent) 0%, transparent 30%);
+}
+
+.lb-block.side-right .lb-content {
+  margin-left: auto;
+}
+
+
+
+/* ---------- conteúdo ---------- */
+.lb-content {
+  position: relative;
+  z-index: 2;
+  width: min(540px, 54%);
+  padding: 38px 34px 30px;
+}
+
+.lb-head {
+  margin-bottom: 22px;
+}
+
+.lb-kicker {
+  display: inline-block;
+  margin-bottom: 6px;
+  color: var(--lb-accent);
+  font-size: 0.62rem;
+  font-weight: 900;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+}
+
+.lb-block .lb-title {
+  margin: 0 !important;
+  padding: 0 !important;
+  background: none !important;
+  color: var(--lb-fg) !important;
+  -webkit-text-fill-color: var(--lb-fg) !important;
+  font-family: var(--lb-title-font) !important;
+  font-style: var(--lb-title-style) !important;
+  font-weight: 400 !important;
+  font-size: clamp(3rem, 7vw, 5.6rem) !important;
+  line-height: 0.9 !important;
+  letter-spacing: 0.5px !important;
+  text-align: left !important;
+  text-transform: uppercase;
+  text-shadow: none !important;
+  animation: none !important;
+}
+
+.lb-block .lb-title::after {
+  display: none !important;
+}
+
+.lb-subtitle {
+  margin: 8px 0 0;
+  color: var(--lb-fg);
+  font-size: 0.85rem;
+  font-weight: 900;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+}
+
+.lb-empty {
+  margin: 30px 0;
+  color: var(--lb-muted);
+  font-size: 0.85rem;
+  font-weight: 700;
+}
+
+.lb-info {
+  margin: 14px 0 0;
+  color: var(--lb-muted);
+  font-size: 0.62rem;
+  font-weight: 600;
+  line-height: 1.5;
+}
+
+/* ---------- lista ---------- */
+.lb-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.lb-item {
+  border-bottom: 1px solid var(--lb-line);
+}
+
+.lb-item:last-child {
+  border-bottom: 0;
+}
+
+.lb-link {
+  display: grid;
+  grid-template-columns: 40px 50px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 14px;
+  padding: 9px 12px;
+  color: inherit !important;
+  text-decoration: none !important;
+  transition: background 0.2s ease;
+}
+
+.lb-link:hover {
+  background: color-mix(in srgb, var(--lb-fg) 6%, transparent);
+}
+
+.lb-pos {
+  color: var(--lb-fg);
+  font-family: "Anton", "Impact", sans-serif;
+  font-size: 1.9rem;
+  line-height: 1;
+  text-align: center;
+}
+
+.lb-photo {
+  display: block;
+  width: 50px;
+  height: 50px;
+  overflow: hidden;
+  border-radius: 8px;
+  background: var(--lb-photo-bg);
+}
+
+.lb-photo img {
+  display: block;
+  width: 100% !important;
+  height: 100% !important;
+  max-width: none !important;
+  object-fit: cover;
+  object-position: 50% 10%;
+}
+
+.lb-text {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  min-width: 0;
+}
+
+.lb-name {
+  overflow: hidden;
+  color: var(--lb-fg);
+  font-size: 1rem;
+  font-weight: 900;
+  letter-spacing: 0.3px;
+  text-overflow: ellipsis;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.lb-sub {
+  color: var(--lb-muted);
+  font-size: 0.64rem;
+  font-weight: 800;
+  letter-spacing: 0.8px;
+  text-transform: uppercase;
+}
+
+.lb-value {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  line-height: 1;
+}
+
+.lb-value b {
+  color: var(--lb-accent);
+  font-family: "Anton", "Impact", sans-serif;
+  font-size: 1.75rem;
+  font-weight: 400;
+}
+
+.lb-value small {
+  margin-top: 3px;
+  color: var(--lb-muted);
+  font-size: 0.55rem;
+  font-weight: 900;
+  letter-spacing: 1.2px;
+  text-transform: uppercase;
+}
+
+/* ---------- o 1º lugar: cartão de destaque ---------- */
+.lb-item.is-first {
+  margin-bottom: 8px;
+  border-bottom: 0;
+}
+
+.lb-item.is-first .lb-link {
+  grid-template-columns: 44px 64px minmax(0, 1fr) auto;
+  padding: 16px 18px;
+  background: var(--lb-first-bg);
+  border-radius: 16px;
+  box-shadow: 0 16px 36px rgba(0, 0, 0, 0.35);
+}
+
+.lb-item.is-first .lb-pos,
+.lb-item.is-first .lb-name {
+  color: var(--lb-first-fg);
+}
+
+.lb-item.is-first .lb-pos {
+  font-size: 2.6rem;
+}
+
+.lb-item.is-first .lb-photo {
+  width: 64px;
+  height: 64px;
+}
+
+.lb-item.is-first .lb-name {
+  font-size: 1.15rem;
+}
+
+.lb-item.is-first .lb-sub,
+.lb-item.is-first .lb-value small {
+  color: var(--lb-first-muted);
+}
+
+.lb-item.is-first .lb-value b {
+  color: var(--lb-first-accent);
+  font-size: 2.3rem;
+}
+
+/* ==========================================================================
+   TEMAS
+   ========================================================================== */
+/* IDR: papel branco, 1º lugar em tarja preta */
+.theme-idr .lb-block {
+  --lb-bg: #ffffff;
+  --lb-fg: #000000;
+  --lb-muted: #555555;
+  --lb-line: #000000;
+  --lb-accent: #000000;
+  --lb-first-bg: #000000;
+  --lb-first-fg: #ffffff;
+  --lb-first-muted: #bbbbbb;
+  --lb-first-accent: #ffffff;
+  --lb-photo-bg: #eeeeea;
+  --lb-title-font: "Archivo Black", "Arial Black", sans-serif;
+  --lb-glow: rgba(0, 0, 0, 0.06);
+
+  border: 2px solid #000000;
+  border-top: 8px solid #000000;
+}
+
+.theme-idr .lb-block .lb-title {
+  letter-spacing: -1px !important;
+}
+
+.theme-idr .lb-item.is-first .lb-link {
+  border-radius: 0;
+  box-shadow: 6px 6px 0 #d6d6d0;
+}
+
+.theme-idr .lb-photo {
+  border-radius: 0;
+}
+
+/* CLASSIC: figurinha (roxo, rosa, vermelho) */
+body.theme-classic .lb-block {
+  --lb-bg: #1d1222;
+  --lb-fg: #ffffff;
+  --lb-muted: #c9a3c4;
+  --lb-line: rgba(255, 138, 165, 0.22);
+  --lb-accent: #ff8aa5;
+  --lb-first-bg: linear-gradient(120deg, #7b3aa8, #b8307a 55%, #e3263a);
+  --lb-first-fg: #ffffff;
+  --lb-first-muted: #ffd1dc;
+  --lb-first-accent: #ffffff;
+  --lb-photo-bg: #2a1830;
+  --lb-title-style: italic;
+  --lb-glow: rgba(236, 68, 112, 0.3);
+
+  border: 2px solid #ff8aa5;
+  border-radius: 16px;
+}
+
+body.theme-classic .lb-block .lb-title {
+  text-shadow:
+    0.05em 0.05em 0 #e3263a,
+    0.1em 0.1em 0 #7b3aa8 !important;
+}
+
+body.theme-classic .lb-item.is-first .lb-link {
+  border: 2px solid #ffffff;
+  box-shadow: 0 5px 0 #120a16;
+  transform: rotate(-1deg);
+}
+
+body.theme-classic .lb-pos,
+body.theme-classic .lb-value b {
+  font-style: italic;
+}
+
+/* AERO: vidro azul */
+body.theme-aero .lb-block {
+  --lb-bg: #0a5a94;
+  --lb-fg: #ffffff;
+  --lb-muted: rgba(215, 242, 255, 0.85);
+  --lb-line: rgba(255, 255, 255, 0.22);
+  --lb-accent: #8fe3ff;
+  --lb-first-bg: linear-gradient(180deg, rgba(255, 255, 255, 0.95) 0%, rgba(226, 246, 255, 0.92) 50%, rgba(200, 236, 255, 0.92) 100%);
+  --lb-first-fg: #05406f;
+  --lb-first-muted: #2f6f9e;
+  --lb-first-accent: #0a80c6;
+  --lb-photo-bg: rgba(255, 255, 255, 0.2);
+  --lb-title-font: "Segoe UI", "Open Sans", Arial, sans-serif;
+  --lb-glow: rgba(143, 227, 255, 0.35);
+
+  border: 1px solid rgba(255, 255, 255, 0.5);
+  border-radius: 18px;
+}
+
+body.theme-aero .lb-block .lb-title {
+  font-weight: 800 !important;
+  text-shadow: 0 0 22px rgba(143, 227, 255, 0.8) !important;
+}
+
+body.theme-aero .lb-item.is-first .lb-link {
+  border: 1px solid #ffffff;
+  border-radius: 14px;
+}
+
+body.theme-aero .lb-photo {
+  border-radius: 50%;
+}
+
+/* ==========================================================================
+   CELULAR: a foto vai para cima e a lista vem embaixo
+   ========================================================================== */
+@media (max-width: 760px) {
+  .lb-block {
+    min-height: 0;
+  }
+
+  .lb-hero,
+  .lb-block.side-right .lb-hero {
+    left: 0;
+    right: 0;
+    bottom: auto;
+    width: 100%;
+    height: 340px;
+  }
+
+  .lb-shade,
+  .lb-block.side-right .lb-shade {
+    background: linear-gradient(
+      180deg,
+      transparent 0px,
+      color-mix(in srgb, var(--lb-bg) 30%, transparent) 180px,
+      var(--lb-bg) 330px
+    );
+  }
+
+
+
+  .lb-content,
+  .lb-block.side-right .lb-content {
+    width: 100%;
+    margin: 0;
+    padding: 230px 14px 18px;
+  }
+
+  .lb-block.is-empty .lb-content {
+    padding-top: 28px;
+  }
+
+
+  .lb-link {
+    grid-template-columns: 30px 42px minmax(0, 1fr) auto;
+    gap: 10px;
+    padding: 8px 8px;
+  }
+
+  .lb-photo {
+    width: 42px;
+    height: 42px;
+  }
+
+  .lb-pos {
+    font-size: 1.5rem;
+  }
+
+  .lb-item.is-first .lb-link {
+    grid-template-columns: 34px 52px minmax(0, 1fr) auto;
+    padding: 12px;
+  }
+
+  .lb-item.is-first .lb-photo {
+    width: 52px;
+    height: 52px;
+  }
+
+  .lb-item.is-first .lb-pos {
+    font-size: 2rem;
+  }
+}
+
+/* ==========================================================================
+   AJUSTES: bloco vazio compacto + título que não estoura
+   ========================================================================== */
+/* sem ninguém na lista: o bloco fica baixo e o conteúdo ocupa a largura */
+.lb-block.is-empty {
+  min-height: 0;
+}
+
+.lb-block.is-empty .lb-content,
+.lb-block.is-empty.side-right .lb-content {
+  width: 100%;
+  margin: 0;
+  padding: 28px 30px;
+}
+
+/* títulos longos (ASSISTÊNCIAS) cabem na coluna da lista */
+.lb-block .lb-title {
+  max-width: 100%;
+  white-space: nowrap;
+}
+
+/* a fonte do IDR é bem mais larga: um pouco menor */
+.theme-idr .lb-block .lb-title {
+  font-size: clamp(1.9rem, 3.6vw, 3.1rem) !important;
+  line-height: 0.95 !important;
+}
+
+/* Aero também usa fonte larga */
+body.theme-aero .lb-block .lb-title {
+  font-size: clamp(2.1rem, 4.1vw, 3.6rem) !important;
+}
+
+/* a lista com poucos nomes não precisa de um bloco tão alto */
+.lb-block {
+  min-height: 560px;
+}
+
+@media (max-width: 760px) {
+  .lb-block .lb-title {
+    font-size: clamp(2.2rem, 11vw, 3.4rem) !important;
+  }
+
+  .theme-idr .lb-block .lb-title,
+  body.theme-aero .lb-block .lb-title {
+    font-size: clamp(1.8rem, 9vw, 2.8rem) !important;
+  }
+}
+
+
+/* celular sem foto de comemoração: a lista começa logo embaixo do título */
+@media (max-width: 760px) {
+  .lb-block.no-photo .lb-content,
+  .lb-block.no-photo.side-right .lb-content {
+    padding-top: 28px;
+  }
+
+  .lb-watermark {
+    display: none;
+  }
+
+  .lb-block.has-celebration .lb-hero img {
+    height: calc(100% * var(--lb-crop) * 1.25) !important;
+  }
+}
