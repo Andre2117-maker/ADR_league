@@ -58,6 +58,9 @@ const SEASON_DEFAULTS = {
     mode: "goals",
     subtitle: "A temporada de estreia",
     columns: ["goals"],
+    // esconde os cards de artilharia, assistências e goleiros nessa temporada
+    // (para esconder só um: hideLeaders: ["scorers"] / ["assists"] / ["gk"])
+    hideLeaders: true,
     rules: [
       "Primeira temporada do ADR.",
       "A classificação era só pelos gols marcados no ano.",
@@ -186,10 +189,14 @@ export default function Temporadas({
     );
     return { scorers, assists, gkMatches };
   }, [rows, players, matches, y, isCurrent]);
-  const hasLeaders =
-    leaders.scorers.length > 0 ||
-    leaders.assists.length > 0 ||
-    leaders.gkMatches.length > 0;
+  // temporada pode esconder os cards (SEASON_DEFAULTS[ano].hideLeaders)
+  const hide = (k) =>
+    base.hideLeaders === true ||
+    (Array.isArray(base.hideLeaders) && base.hideLeaders.includes(k));
+  const showScorers = !hide("scorers") && leaders.scorers.length > 0;
+  const showAssists = !hide("assists") && leaders.assists.length > 0;
+  const showGk = !hide("gk") && leaders.gkMatches.length > 0;
+  const hasLeaders = showScorers || showAssists || showGk;
   const champion = rows[0];
   const seasonAwards = itemsForYear(awards, y).filter((it) => it.winner);
 
@@ -414,17 +421,17 @@ export default function Temporadas({
         {/* ---------- líderes da temporada (só os que têm dados) ---------- */}
         {hasLeaders && (
           <section className="ss-leaders" aria-label={`Líderes de ${y}`}>
-            {leaders.scorers.length > 0 && (
+            {showScorers && (
               <TopScorersCard players={leaders.scorers} limit={10} />
             )}
-            {leaders.assists.length > 0 && (
+            {showAssists && (
               <TopAssistsCard players={leaders.assists} limit={10} />
             )}
-            {leaders.gkMatches.length > 0 && (
+            {showGk && (
               <TopGoalkeepersCard
                 players={players}
                 matches={leaders.gkMatches}
-                limit={5}
+                limit={10}
               />
             )}
           </section>
