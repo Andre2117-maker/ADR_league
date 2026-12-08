@@ -1,5 +1,13 @@
 import { useEffect, useRef, useState } from "react";
 import { useLocation, useNavigate } from "react-router-dom";
+import { signInWithEmailAndPassword } from "firebase/auth";
+import { auth } from "../../firebase";
+
+/* E-mail da conta de admin criada no Firebase Authentication.
+   Use um e-mail só para isso (pode ser inventado, ex.: admin@oadr.app):
+   ele vai junto no site, então não use o seu e-mail pessoal.
+   Coloque no .env e na Vercel como VITE_ADMIN_EMAIL. */
+const ADMIN_EMAIL = import.meta.env.VITE_ADMIN_EMAIL || "admin@oadr.app";
 import "./Login.css";
 
 /* ---------- ícones desenhados (sem emoji) ---------- */
@@ -106,19 +114,40 @@ function AdminLogin({ setIsAdmin }) {
 
     setStatus("checking");
 
-    // pequeno atraso: dá o efeito de "verificando" e atrapalha chute em massa
-    setTimeout(() => {
-      if (senha === import.meta.env.VITE_ADMIN_PASSWORD) {
+    // a senha é conferida pelo Firebase (não fica mais dentro do site)
+    signInWithEmailAndPassword(auth, ADMIN_EMAIL, senha)
+      .then(() => {
         saveLock({ tries: 0, until: 0 });
         setErro("");
         setStatus("ok");
         setTimeout(() => {
-          setIsAdmin(true);
+          setIsAdmin?.(true);
           navigate(voltarPara, { replace: true });
         }, 700);
-        return;
-      }
+      })
+      .catch((err) => {
+        const code = err?.code || "";
+        if (code === "auth/network-request-failed") {
+          setStatus("idle");
+          setErro("Sem conexão. Tente de novo.");
+          return;
+        }
+        if (code === "auth/too-many-requests") {
+          setStatus("idle");
+          setErro("O Firebase bloqueou por muitas tentativas. Espere alguns minutos.");
+          return;
+        }
+        if (code === "auth/operation-not-allowed" || code === "auth/configuration-not-found") {
+          setStatus("idle");
+          setErro("Login por e-mail e senha não está ativado no Firebase.");
+          return;
+        }
+        falhou();
+      });
+  };
 
+  // senha errada: conta a tentativa e bloqueia depois de várias
+  const falhou = () => {
       const tries = lock.tries + 1;
       const v =
         tries >= MAX_TRIES
@@ -136,7 +165,6 @@ function AdminLogin({ setIsAdmin }) {
           : `Senha incorreta. ${MAX_TRIES - tries} tentativa${MAX_TRIES - tries > 1 ? "s" : ""} restante${MAX_TRIES - tries > 1 ? "s" : ""}.`,
       );
       inputRef.current?.focus();
-    }, 450);
   };
 
   const checkCaps = (e) => setCaps(e.getModifierState?.("CapsLock") || false);

@@ -1,6 +1,7 @@
-import { useState, useMemo } from "react";
-import { BrowserRouter, Routes, Route } from "react-router-dom";
-import { db } from "./firebase";
+import { useState, useMemo, useEffect } from "react";
+import { BrowserRouter, Routes, Route, Navigate } from "react-router-dom";
+import { onAuthStateChanged, signOut } from "firebase/auth";
+import { db, auth } from "./firebase";
 import { doc, updateDoc, deleteDoc } from "firebase/firestore";
 
 import useCollection from "./hooks/useCollection";
@@ -39,7 +40,31 @@ import Temporadas from "./pages/Temporadas/Temporadas.jsx";
 applyTheme(getSavedTheme());
 
 function App() {
+  /* ADMIN = quem está logado no Firebase Authentication.
+     O login fica salvo no aparelho: recarregar a página não desloga. */
   const [isAdmin, setIsAdmin] = useState(false);
+  const [authReady, setAuthReady] = useState(false);
+  useEffect(
+    () =>
+      onAuthStateChanged(auth, (user) => {
+        setIsAdmin(Boolean(user));
+        setAuthReady(true);
+      }),
+    [],
+  );
+  const logout = () => {
+    signOut(auth).catch((err) => console.error("Erro ao sair:", err));
+    setIsAdmin(false);
+  };
+  // telas de admin: sem login, vai para a tela de login
+  const adminOnly = (el) =>
+    !authReady ? (
+      <div className="loading">Verificando acesso...</div>
+    ) : isAdmin ? (
+      el
+    ) : (
+      <Navigate to="/admin-login" replace />
+    );
   const [matchToEdit, setMatchToEdit] = useState(null);
 
   const players = useCollection("players", "name");
@@ -110,7 +135,7 @@ function App() {
   return (
     <BrowserRouter>
       <ScrollToTop />
-      <Navbar isAdmin={isAdmin} logout={() => setIsAdmin(false)} />
+      <Navbar isAdmin={isAdmin} logout={logout} />
 
       <div className="main-wrapper">
         <Routes>
@@ -258,10 +283,12 @@ function App() {
           />
           <Route
             path="/admin-panel"
-            element={<AdminPanel players={players} matches={matches} />}
+            element={adminOnly(
+              <AdminPanel players={players} matches={matches} />,
+            )}
           />
-          <Route path="/admin" element={adminMatches} />
-          <Route path="/admin-matches" element={adminMatches} />
+          <Route path="/admin" element={adminOnly(adminMatches)} />
+          <Route path="/admin-matches" element={adminOnly(adminMatches)} />
 
           {/* ---------- easter eggs ---------- */}
           <Route path="/quiz-secret" element={<SecretQuiz />} />
