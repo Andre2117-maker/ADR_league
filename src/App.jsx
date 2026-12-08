@@ -229,7 +229,26 @@ function App() {
             element={<AboutPage isAdmin={isAdmin} players={players} />}
           />
           <Route path="/regras" element={<Regras isAdmin={isAdmin} />} />
-          <Route path="/local" element={<LocalTreinos isAdmin={isAdmin} />} />
+          <Route
+            path="/local"
+            element={
+              <LocalTreinos
+                isAdmin={isAdmin}
+                matches={matches}
+                players={players}
+              />
+            }
+          />
+          <Route
+            path="/localidades"
+            element={
+              <LocalTreinos
+                isAdmin={isAdmin}
+                matches={matches}
+                players={players}
+              />
+            }
+          />
           <Route path="/configuracoes" element={<Configuracao />} />
 
           {/* ---------- admin ---------- */}

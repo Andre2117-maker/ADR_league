@@ -49,6 +49,7 @@ const MENU = [
   {
     section: "Clube",
     items: [
+      { to: "/localidades", label: "Localidades" },
       { to: "/regras", label: "Regras" },
       { to: "/about", label: "Sobre nós" },
       { to: "/configuracoes", label: "Configuração" },

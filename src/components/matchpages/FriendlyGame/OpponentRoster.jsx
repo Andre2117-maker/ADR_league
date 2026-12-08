@@ -1,5 +1,6 @@
 import React, { useEffect, useMemo, useState } from "react";
 import { formatarMinuto } from "../../../utils/minuto";
+import { getShirtNumber, useClubMode } from "../../../utils/Shirtnumber";
 import { createPortal } from "react-dom";
 import { Link } from "react-router-dom";
 

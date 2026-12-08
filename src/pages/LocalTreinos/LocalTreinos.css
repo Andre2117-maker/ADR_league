@@ -1,311 +1,1049 @@
-/* ==========================================================================
-   PÁGINA DE LOCAL (ESTILO PSG / DARK PREMIUM COM ABAS)
-   ========================================================================== */
-.local-psg-wrapper {
-  background-color: #050505;
-  min-height: 100vh;
-  padding-top: 90px; /* Respiro extra abaixo da navbar */
-  color: #fff;
-  padding-bottom: 80px;
-}
+@import url("https://fonts.googleapis.com/css2?family=Anton&family=Archivo+Black&display=swap");
 
 /* ==========================================================================
-   MINI ABAS (TABS NO TOPO)
+   LOCALIDADES
    ========================================================================== */
-.local-tabs-container {
-  display: flex;
-  justify-content: center;
-  gap: 20px;
-  margin-bottom: 30px;
-  flex-wrap: wrap;
-  padding: 0 20px;
-}
+.lc-page {
+  /* ADR */
+  --lc-page: #030303;
+  --lc-bg: #0a0a0a;
+  --lc-bg-2: #111111;
+  --lc-fg: #ffffff;
+  --lc-muted: #8a8f98;
+  --lc-line: #262626;
+  --lc-accent: #d4af37;
+  --lc-on-accent: #000000;
+  --lc-title-font: "Anton", "Impact", sans-serif;
 
-.local-tab-btn {
-  background: transparent;
-  border: none;
-  border-bottom: 2px solid transparent;
-  color: #888;
-  padding: 10px 5px;
-  font-weight: 900;
-  font-size: 1rem;
-  letter-spacing: 2px;
-  text-transform: uppercase;
-  cursor: pointer;
-  transition: all 0.3s ease;
-}
-
-.local-tab-btn:hover {
-  color: #fff;
-}
-
-.local-tab-btn.active {
-  color: #d4af37;
-  border-bottom-color: #d4af37;
-}
-
-/* ==========================================================================
-   BANNER DO LOCAL (HERO)
-   ========================================================================== */
-.local-hero {
-  position: relative;
   width: 100%;
-  height: 450px;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  background-size: cover;
-  background-position: center 30%;
-  background-repeat: no-repeat;
-}
-
-.local-hero-overlay {
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
-  background: linear-gradient(
-    90deg,
-    rgba(5, 5, 5, 0.9) 0%,
-    rgba(212, 175, 55, 0.2) 50%,
-    rgba(5, 5, 5, 0.9) 100%
-  );
-  z-index: 1;
-}
-
-.local-hero-text {
-  position: relative;
-  z-index: 2;
-  font-size: 6rem;
-  font-weight: 900;
-  font-style: italic;
-  text-transform: uppercase;
-  letter-spacing: 5px;
-  color: #fff;
-  text-shadow: 0 5px 25px rgba(0, 0, 0, 0.9);
-  text-align: center;
-  padding: 0 20px;
-}
-
-/* ==========================================================================
-   INTRODUÇÃO CENTRAL
-   ========================================================================== */
-.local-intro {
-  max-width: 900px;
-  margin: 0 auto;
-  padding: 60px 20px;
-  text-align: center;
-}
-
-.local-intro-desc {
-  font-size: 1.2rem;
-  line-height: 1.8;
-  color: #eee;
-  font-weight: 500;
-}
-
-/* ==========================================================================
-   ZIGUE-ZAGUE (APRESENTAÇÃO)
-   ========================================================================== */
-.local-zigzag-container {
   max-width: 1200px;
   margin: 0 auto;
-  padding: 40px 20px 80px;
+  padding: 120px 20px 60px;
+  box-sizing: border-box;
+  color: var(--lc-fg);
+  font-family: "Inter", "Open Sans", Arial, sans-serif;
 }
 
-.zigzag-row {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 80px;
-}
-
-.zigzag-text-box {
-  width: 45%;
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-}
-
-.zigzag-title {
-  font-size: 2.5rem;
-  font-weight: 900;
-  font-style: italic;
-  text-transform: uppercase;
-  color: #fff;
-  margin-bottom: 20px;
-  letter-spacing: 2px;
-}
-
-.zigzag-desc {
-  font-size: 1.1rem;
-  line-height: 1.7;
-  color: #aaa;
-  margin-bottom: 20px;
-}
-
-.btn-saiba-mais {
-  background: transparent;
-  color: #fff;
-  border: none;
-  font-size: 0.9rem;
-  font-weight: 900;
-  letter-spacing: 1px;
-  cursor: pointer;
-  padding: 0;
-  transition: 0.3s;
-}
-
-.btn-saiba-mais:hover {
-  color: #d4af37;
-}
-
-.zigzag-img-box {
-  width: 55%;
-  aspect-ratio: 16/10;
-  border-radius: 4px;
-  overflow: hidden;
-  box-shadow: 0 15px 40px rgba(0, 0, 0, 0.6);
-}
-
-.zigzag-img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  transition: transform 0.5s ease;
-}
-
-.zigzag-img-box:hover .zigzag-img {
-  transform: scale(1.05);
-}
-
-/* ==========================================================================
-   PAINEL DE ADMINISTRAÇÃO INLINE
-   ========================================================================== */
-.admin-edit-bar {
-  text-align: right;
-  padding: 10px 30px;
-  background: rgba(212, 175, 55, 0.1);
-}
-
-.btn-admin-edit {
-  background: #d4af37;
-  color: #000;
-  border: none;
-  padding: 8px 20px;
-  font-weight: bold;
-  border-radius: 5px;
-  cursor: pointer;
-  transition: 0.3s;
-}
-
-.btn-admin-edit:hover {
-  background: #f1c40f;
-}
-
-.admin-edit-panel {
-  max-width: 900px;
-  margin: 40px auto;
-  background: #111;
-  padding: 30px;
-  border-radius: 12px;
-  border: 1px solid #333;
-}
-
-.admin-form-grid {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 15px;
-  margin-top: 20px;
-}
-
-.admin-form-grid input,
-.admin-form-grid textarea {
-  width: 100%;
-  padding: 12px;
-  background: #222;
-  border: 1px solid #444;
-  color: #fff;
-  border-radius: 6px;
-  font-family: inherit;
+.lc-page * {
   box-sizing: border-box;
 }
 
-.admin-form-grid textarea {
+.lc-page button {
+  width: auto !important;
+  margin: 0 !important;
+  box-shadow: none !important;
+  font: inherit;
+  cursor: pointer;
+}
+
+.lc-page input,
+.lc-page textarea {
+  margin: 0 !important;
+}
+
+.lc-ico {
+  width: 18px;
+  height: 18px;
+  flex-shrink: 0;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.lc-loading,
+.lc-empty {
+  color: var(--lc-muted);
+  font-weight: 700;
+}
+
+/* ---------- cabeçalho ---------- */
+.lc-header {
+  margin-bottom: 28px;
+}
+
+.lc-kicker {
+  color: var(--lc-accent);
+  font-size: 0.62rem;
+  font-weight: 900;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+}
+
+.lc-page .lc-title,
+.lc-page .lc-detail-name {
+  margin: 4px 0 0 !important;
+  padding: 0 !important;
+  background: none !important;
+  color: var(--lc-fg) !important;
+  -webkit-text-fill-color: var(--lc-fg) !important;
+  font-family: var(--lc-title-font) !important;
+  font-weight: 400 !important;
+  font-style: normal !important;
+  line-height: 0.95 !important;
+  text-align: left !important;
+  text-transform: uppercase;
+  text-shadow: none !important;
+  animation: none !important;
+}
+
+.lc-page .lc-title {
+  font-size: clamp(2.6rem, 6vw, 4.4rem) !important;
+}
+
+.lc-page .lc-detail-name {
+  font-size: clamp(2rem, 4.4vw, 3.2rem) !important;
+}
+
+.lc-page .lc-title::after,
+.lc-page .lc-detail-name::after {
+  display: none !important;
+}
+
+.lc-intro {
+  max-width: 620px;
+  margin: 10px 0 0;
+  color: var(--lc-muted);
+  font-size: 0.88rem;
+  font-weight: 600;
+  line-height: 1.5;
+}
+
+/* ---------- topo: arenas + calendário ---------- */
+.lc-top {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 360px;
+  gap: 18px;
+  align-items: start;
+  margin-bottom: 22px;
+}
+
+.lc-arenas {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 10px;
+}
+
+.lc-arena {
+  --lc-arena: var(--lc-accent);
+
+  position: relative;
+  display: grid !important;
+  grid-template-columns: auto minmax(0, 1fr);
+  grid-template-rows: auto auto;
+  column-gap: 12px;
+  row-gap: 4px;
+  align-items: center;
+  padding: 16px !important;
+  background: var(--lc-bg) !important;
+  color: var(--lc-fg) !important;
+  border: 1px solid var(--lc-line) !important;
+  border-left: 4px solid var(--lc-arena) !important;
+  border-radius: 0 !important;
+  text-align: left;
+  transition:
+    border-color 0.2s ease,
+    background 0.2s ease;
+}
+
+.lc-arena:hover {
+  background: var(--lc-bg-2) !important;
+}
+
+.lc-arena.is-on {
+  border-color: var(--lc-arena) !important;
+  background: color-mix(in srgb, var(--lc-arena) 10%, var(--lc-bg)) !important;
+}
+
+.lc-arena-dot {
+  grid-row: 1 / 3;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: var(--lc-arena);
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--lc-arena) 22%, transparent);
+}
+
+.lc-arena-name {
+  overflow: hidden;
+  font-size: 0.95rem;
+  font-weight: 900;
+  text-overflow: ellipsis;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.lc-arena-count {
+  color: var(--lc-muted);
+  font-size: 0.68rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.lc-arena-count b {
+  color: var(--lc-fg);
+}
+
+.lc-arena.is-new {
+  display: flex !important;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  border: 1px dashed var(--lc-line) !important;
+  border-left: 1px dashed var(--lc-line) !important;
+  color: var(--lc-muted) !important;
+  font-size: 0.72rem;
+  font-weight: 900;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+}
+
+/* ---------- mini calendário ---------- */
+.lc-cal {
+  padding: 16px;
+  background: #1f1f1f;
+  border: 1px solid var(--lc-line);
+  color: #ffffff;
+}
+
+.lc-cal-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+
+.lc-cal-month {
+  flex: 1;
+  padding: 9px 12px;
+  background: #2c2c2c;
+  border-radius: 6px;
+  font-size: 0.9rem;
+  font-weight: 700;
+}
+
+.lc-cal-nav {
+  display: flex;
+  gap: 4px;
+}
+
+.lc-cal-nav button {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  padding: 0 !important;
+  background: transparent !important;
+  color: #9a9a9a !important;
+  border: 0 !important;
+  border-radius: 6px !important;
+}
+
+.lc-cal-nav button:hover {
+  background: #2c2c2c !important;
+  color: #ffffff !important;
+}
+
+.lc-cal-grid {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 2px;
+}
+
+.lc-cal-wd {
+  padding: 6px 0;
+  color: #d0d0d0;
+  font-size: 0.7rem;
+  font-weight: 900;
+  text-align: center;
+}
+
+.lc-cal-day {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  aspect-ratio: 1 / 1;
+  border-radius: 50%;
+  font-size: 0.88rem;
+  user-select: none;
+}
+
+.lc-cal-day b {
+  font-weight: 600;
+}
+
+.lc-cal-day.is-out {
+  color: #6a6a6a;
+}
+
+.lc-cal-day.has-games {
+  cursor: pointer;
+}
+
+.lc-cal-day.has-games:hover {
+  background: #2c2c2c;
+}
+
+.lc-cal-day.is-today b {
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background: #4cc2ff;
+  color: #000000;
+}
+
+.lc-cal-day.is-sel {
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.35);
+}
+
+.lc-cal-dots {
+  position: absolute;
+  bottom: 3px;
+  display: flex;
+  gap: 2px;
+}
+
+.lc-cal-dots em {
+  display: block;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+}
+
+.lc-cal-foot {
+  margin: 10px 0 0;
+  color: #9a9a9a;
+  font-size: 0.68rem;
+  font-weight: 700;
+  text-align: center;
+}
+
+/* ---------- arena escolhida ---------- */
+.lc-detail {
+  --lc-arena: var(--lc-accent);
+
+  padding: 24px;
+  background: var(--lc-bg);
+  border: 1px solid var(--lc-line);
+  border-top: 4px solid var(--lc-arena);
+}
+
+.lc-detail-head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 18px;
+}
+
+.lc-detail .lc-kicker {
+  color: var(--lc-arena);
+}
+
+/* galeria */
+.lc-gallery {
+  margin-bottom: 18px;
+}
+
+.lc-gallery-main {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 8;
+  overflow: hidden;
+  background: var(--lc-bg-2);
+}
+
+.lc-gallery-main img {
+  display: block;
+  width: 100% !important;
+  height: 100% !important;
+  max-width: none !important;
+  object-fit: cover;
+}
+
+.lc-gallery-arrow {
+  position: absolute;
+  top: 50%;
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  padding: 0 !important;
+  transform: translateY(-50%);
+  background: rgba(0, 0, 0, 0.6) !important;
+  color: #ffffff !important;
+  border: 1px solid rgba(255, 255, 255, 0.25) !important;
+  border-radius: 50% !important;
+}
+
+.lc-gallery-arrow.is-left {
+  left: 12px;
+}
+
+.lc-gallery-arrow.is-right {
+  right: 12px;
+}
+
+.lc-gallery-count {
+  position: absolute;
+  right: 12px;
+  bottom: 12px;
+  padding: 4px 10px;
+  background: rgba(0, 0, 0, 0.65);
+  color: #ffffff;
+  font-size: 0.66rem;
+  font-weight: 900;
+  letter-spacing: 1px;
+}
+
+.lc-gallery-thumbs {
+  display: flex;
+  gap: 8px;
+  margin-top: 8px;
+  overflow-x: auto;
+  padding-bottom: 4px;
+}
+
+.lc-thumb {
+  flex-shrink: 0;
+  width: 92px;
+  height: 60px;
+  padding: 0 !important;
+  overflow: hidden;
+  background: var(--lc-bg-2) !important;
+  border: 2px solid transparent !important;
+  border-radius: 0 !important;
+  opacity: 0.6;
+}
+
+.lc-thumb.is-on {
+  border-color: var(--lc-arena) !important;
+  opacity: 1;
+}
+
+.lc-thumb img {
+  width: 100% !important;
+  height: 100% !important;
+  object-fit: cover;
+}
+
+/* números da arena */
+.lc-facts {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  gap: 8px;
+}
+
+.lc-fact {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+  padding: 14px 16px;
+  background: var(--lc-bg-2);
+  border: 1px solid var(--lc-line);
+}
+
+.lc-fact .lc-ico {
+  color: var(--lc-arena);
+  margin-bottom: 2px;
+}
+
+.lc-fact b {
+  overflow: hidden;
+  font-size: 1rem;
+  font-weight: 900;
+  text-overflow: ellipsis;
+}
+
+.lc-fact span {
+  color: var(--lc-muted);
+  font-size: 0.6rem;
+  font-weight: 900;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+}
+
+.lc-fact.is-big b {
+  color: var(--lc-arena);
+  font-family: "Anton", "Impact", sans-serif;
+  font-size: 2.4rem;
+  font-weight: 400;
+  line-height: 1;
+}
+
+.lc-types {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 12px;
+}
+
+.lc-type {
+  padding: 5px 10px;
+  border: 1px solid var(--lc-line);
+  color: var(--lc-muted);
+  font-size: 0.66rem;
+  font-weight: 800;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+
+.lc-type b {
+  color: var(--lc-fg);
+}
+
+.lc-desc {
+  margin: 18px 0 0;
+  color: var(--lc-fg);
+  font-size: 0.92rem;
+  line-height: 1.65;
+  white-space: pre-line;
+}
+
+.lc-last {
+  margin-top: 20px;
+}
+
+.lc-last ul {
+  margin: 8px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.lc-last li + li {
+  border-top: 1px solid var(--lc-line);
+}
+
+.lc-last a {
+  display: grid;
+  grid-template-columns: 90px minmax(0, 1fr) auto;
+  gap: 12px;
+  align-items: center;
+  padding: 10px 2px;
+  color: var(--lc-fg) !important;
+  text-decoration: none !important;
+}
+
+.lc-last a span,
+.lc-last a small {
+  color: var(--lc-muted);
+  font-size: 0.7rem;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+.lc-last a b {
+  overflow: hidden;
+  font-size: 0.85rem;
+  font-weight: 900;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.lc-last a:hover b {
+  color: var(--lc-arena);
+}
+
+/* ---------- botões ---------- */
+.lc-btn {
+  display: inline-flex !important;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 16px !important;
+  background: var(--lc-accent) !important;
+  color: var(--lc-on-accent) !important;
+  border: 1px solid var(--lc-accent) !important;
+  border-radius: 0 !important;
+  font-size: 0.7rem !important;
+  font-weight: 900;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+}
+
+.lc-btn.is-ghost {
+  background: transparent !important;
+  color: var(--lc-accent) !important;
+}
+
+.lc-btn:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+
+/* ---------- editor (admin) ---------- */
+.lc-editor {
+  margin-bottom: 22px;
+  padding: 22px;
+  background: var(--lc-bg);
+  border: 1px solid var(--lc-accent);
+}
+
+.lc-editor-title {
+  margin: 0 0 16px;
+  color: var(--lc-accent);
+  font-size: 0.75rem;
+  font-weight: 900;
+  letter-spacing: 2.5px;
+  text-transform: uppercase;
+}
+
+.lc-form {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.lc-form label,
+.lc-photos-edit {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+}
+
+.lc-form .is-wide {
   grid-column: 1 / -1;
+}
+
+.lc-form label > span,
+.lc-photos-edit > span {
+  color: var(--lc-muted);
+  font-size: 0.6rem;
+  font-weight: 900;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+}
+
+.lc-form input:not([type="color"]),
+.lc-form textarea {
+  width: 100% !important;
+  padding: 10px 12px !important;
+  background: var(--lc-bg-2) !important;
+  color: var(--lc-fg) !important;
+  border: 1px solid var(--lc-line) !important;
+  border-radius: 0 !important;
+  font: inherit;
+  font-size: 0.85rem !important;
+}
+
+.lc-form textarea {
   resize: vertical;
 }
 
-.admin-form-actions {
+.lc-colors {
   display: flex;
-  justify-content: flex-end;
-  gap: 15px;
-  margin-top: 25px;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
 }
 
-.btn-cancel {
-  background: #444;
-  color: #fff;
-  border: none;
-  padding: 12px 25px;
-  border-radius: 6px;
-  cursor: pointer;
-  font-weight: bold;
+.lc-color {
+  width: 26px !important;
+  height: 26px;
+  padding: 0 !important;
+  border: 2px solid transparent !important;
+  border-radius: 50% !important;
 }
-.btn-save {
-  background: #28a745;
-  color: #fff;
-  border: none;
-  padding: 12px 25px;
-  border-radius: 6px;
-  cursor: pointer;
-  font-weight: bold;
+
+.lc-color.is-on {
+  border-color: var(--lc-fg) !important;
+}
+
+.lc-colors input[type="color"] {
+  width: 34px !important;
+  height: 28px;
+  padding: 0 !important;
+  border: 0 !important;
+  background: none !important;
+}
+
+.lc-photo-row {
+  display: grid;
+  grid-template-columns: 64px minmax(0, 1fr) auto auto auto;
+  gap: 8px;
+  align-items: center;
+  padding: 6px;
+  background: var(--lc-bg-2);
+  border: 1px solid var(--lc-line);
+}
+
+.lc-photo-row img {
+  width: 64px !important;
+  height: 42px !important;
+  object-fit: cover;
+}
+
+.lc-photo-row code {
+  overflow: hidden;
+  color: var(--lc-muted);
+  font-size: 0.66rem;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.lc-photo-row button,
+.lc-photo-add button {
+  display: inline-flex !important;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 7px !important;
+  background: transparent !important;
+  color: var(--lc-fg) !important;
+  border: 1px solid var(--lc-line) !important;
+  border-radius: 0 !important;
+  font-size: 0.66rem !important;
+  font-weight: 900;
+  text-transform: uppercase;
+}
+
+.lc-photo-row button.is-danger {
+  color: #ef4444 !important;
+}
+
+.lc-photo-add {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 8px;
+}
+
+.lc-photo-add button {
+  padding: 7px 12px !important;
+}
+
+.lc-editor-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+  margin-top: 18px;
 }
 
 /* ==========================================================================
-   LOADING E RESPONSIVIDADE
+   TEMAS
    ========================================================================== */
-.local-loading-screen {
-  height: 100vh;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  align-items: center;
-  color: #d4af37;
-  font-weight: 900;
+.theme-idr .lc-page,
+.theme-idr.lc-page {
+  --lc-page: #ffffff;
+  --lc-bg: #ffffff;
+  --lc-bg-2: #f3f3f0;
+  --lc-fg: #000000;
+  --lc-muted: #555555;
+  --lc-line: #000000;
+  --lc-accent: #000000;
+  --lc-on-accent: #ffffff;
+  --lc-title-font: "Archivo Black", "Arial Black", sans-serif;
 }
-.spinner {
-  width: 50px;
-  height: 50px;
-  border: 4px solid rgba(212, 175, 55, 0.2);
-  border-top-color: #d4af37;
-  border-radius: 50%;
-  animation: spin 1s linear infinite;
-  margin-bottom: 20px;
+
+.theme-idr .lc-arena,
+.theme-idr .lc-detail,
+.theme-idr .lc-fact,
+.theme-idr .lc-editor {
+  border-width: 2px !important;
 }
-@keyframes spin {
-  to {
-    transform: rotate(360deg);
+
+.theme-idr .lc-detail {
+  border-top-width: 6px;
+}
+
+body.theme-classic .lc-page {
+  --lc-bg: #1d1222;
+  --lc-bg-2: #2a1830;
+  --lc-fg: #ffffff;
+  --lc-muted: #c9a3c4;
+  --lc-line: rgba(255, 138, 165, 0.28);
+  --lc-accent: #ff8aa5;
+  --lc-on-accent: #120a16;
+}
+
+body.theme-classic .lc-page .lc-title,
+body.theme-classic .lc-page .lc-detail-name {
+  font-style: italic !important;
+  text-shadow:
+    0.05em 0.05em 0 #e3263a,
+    0.1em 0.1em 0 #7b3aa8 !important;
+}
+
+body.theme-classic .lc-arena,
+body.theme-classic .lc-detail,
+body.theme-classic .lc-fact,
+body.theme-classic .lc-editor,
+body.theme-classic .lc-gallery-main {
+  border-radius: 12px !important;
+  overflow: hidden;
+}
+
+body.theme-aero .lc-page {
+  --lc-bg: rgba(3, 42, 77, 0.55);
+  --lc-bg-2: rgba(255, 255, 255, 0.1);
+  --lc-fg: #ffffff;
+  --lc-muted: rgba(215, 242, 255, 0.85);
+  --lc-line: rgba(255, 255, 255, 0.3);
+  --lc-accent: #8fe3ff;
+  --lc-on-accent: #05406f;
+  --lc-title-font: "Segoe UI", "Open Sans", Arial, sans-serif;
+}
+
+body.theme-aero .lc-page .lc-title,
+body.theme-aero .lc-page .lc-detail-name {
+  font-weight: 800 !important;
+}
+
+body.theme-aero .lc-arena,
+body.theme-aero .lc-detail,
+body.theme-aero .lc-fact,
+body.theme-aero .lc-editor,
+body.theme-aero .lc-cal,
+body.theme-aero .lc-gallery-main {
+  border-radius: 14px !important;
+  overflow: hidden;
+}
+
+/* ==========================================================================
+   CELULAR
+   ========================================================================== */
+@media (max-width: 900px) {
+  .lc-top {
+    grid-template-columns: 1fr;
+  }
+
+  .lc-cal {
+    max-width: 420px;
+    width: 100%;
+    margin: 0 auto;
   }
 }
 
-@media (max-width: 900px) {
-  .local-hero {
-    height: 250px;
+@media (max-width: 600px) {
+  .lc-page {
+    padding: 100px 12px 40px;
   }
-  .local-hero-text {
-    font-size: 3rem;
+
+  .lc-detail,
+  .lc-editor {
+    padding: 16px;
   }
-  .zigzag-row {
-    flex-direction: column;
-    gap: 30px;
-  }
-  .zigzag-text-box,
-  .zigzag-img-box {
-    width: 100%;
-  }
-  .admin-form-grid {
+
+  .lc-form {
     grid-template-columns: 1fr;
   }
+
+  .lc-gallery-main {
+    aspect-ratio: 4 / 3;
+  }
+
+  .lc-last a {
+    grid-template-columns: 72px minmax(0, 1fr);
+  }
+
+  .lc-last a small {
+    display: none;
+  }
+}
+
+/* calendário no IDR: papel branco */
+.theme-idr .lc-cal {
+  background: #ffffff;
+  color: #000000;
+  border: 2px solid #000000;
+}
+
+.theme-idr .lc-cal-month,
+.theme-idr .lc-cal-nav button:hover,
+.theme-idr .lc-cal-day.has-games:hover {
+  background: #f1f1ee !important;
+}
+
+.theme-idr .lc-cal-wd {
+  color: #000000;
+}
+
+.theme-idr .lc-cal-nav button {
+  color: #000000 !important;
+}
+
+.theme-idr .lc-cal-day.is-today b {
+  background: #000000;
+  color: #ffffff;
+}
+
+.theme-idr .lc-cal-day.is-sel {
+  box-shadow: inset 0 0 0 1px #000000;
+}
+
+/* botões redondos/quadrados com tamanho fixo (o reset de botões usa width:auto) */
+.lc-page .lc-gallery-arrow {
+  width: 42px !important;
+  height: 42px !important;
+}
+
+.lc-page .lc-cal-nav button {
+  width: 34px !important;
+  height: 34px !important;
+}
+
+.lc-page .lc-thumb {
+  width: 92px !important;
+}
+
+.lc-gallery-main {
+  max-height: 460px;
+}
+
+/* ==========================================================================
+   EDITOR: cores, dono, envio de fotos
+   ========================================================================== */
+/* bolinhas de cor (o reset de botão deixava elas finas) */
+.lc-page .lc-color {
+  width: 28px !important;
+  min-width: 28px;
+  height: 28px !important;
+  flex-shrink: 0;
+  padding: 0 !important;
+  border: 2px solid transparent !important;
+  border-radius: 50% !important;
+}
+
+.lc-page .lc-color.is-on {
+  border-color: var(--lc-fg) !important;
+  box-shadow: 0 0 0 2px var(--lc-bg) inset !important;
+}
+
+.lc-color-custom {
+  position: relative;
+  display: inline-flex !important;
+  width: 28px;
+  height: 28px;
+  overflow: hidden;
+  border: 1px dashed var(--lc-muted);
+  border-radius: 50%;
+  background: conic-gradient(red, yellow, lime, cyan, blue, magenta, red);
+  cursor: pointer;
+}
+
+.lc-color-custom input[type="color"] {
+  position: absolute;
+  inset: 0;
+  width: 100% !important;
+  height: 100% !important;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.lc-field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.lc-field > span {
+  color: var(--lc-muted);
+  font-size: 0.6rem;
+  font-weight: 900;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+}
+
+.lc-form select {
+  width: 100% !important;
+  margin: 0 !important;
+  padding: 10px 12px !important;
+  background: var(--lc-bg-2) !important;
+  color: var(--lc-fg) !important;
+  border: 1px solid var(--lc-line) !important;
+  border-radius: 0 !important;
+  font: inherit;
+  font-size: 0.85rem !important;
+}
+
+.lc-owner-free {
+  margin-top: 6px !important;
+}
+
+/* área de enviar fotos */
+.lc-drop {
+  position: relative;
+  display: flex !important;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  padding: 20px;
+  border: 2px dashed var(--lc-line);
+  background: var(--lc-bg-2);
+  color: var(--lc-fg);
+  text-align: center;
+  cursor: pointer;
+}
+
+.lc-drop:hover {
+  border-color: var(--lc-accent);
+}
+
+.lc-drop input[type="file"] {
+  position: absolute;
+  inset: 0;
+  width: 100% !important;
+  height: 100% !important;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.lc-drop .lc-ico {
+  width: 28px;
+  height: 28px;
+  color: var(--lc-accent);
+}
+
+.lc-drop b {
+  font-size: 0.8rem;
+  font-weight: 900;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+
+.lc-drop small {
+  color: var(--lc-muted);
+  font-size: 0.7rem;
+  font-weight: 600;
+}
+
+.lc-msg {
+  margin: 0;
+  color: #ef4444;
+  font-size: 0.72rem;
+  font-weight: 700;
+}
+
+/* dono que é jogador do elenco */
+.lc-fact.is-owner {
+  color: var(--lc-fg) !important;
+  text-decoration: none !important;
+}
+
+.lc-fact.is-owner:hover b {
+  color: var(--lc-arena);
+}
+
+.lc-owner-photo {
+  display: block;
+  width: 36px;
+  height: 36px;
+  margin-bottom: 2px;
+  overflow: hidden;
+  border: 2px solid var(--lc-arena);
+  border-radius: 50%;
+}
+
+.lc-owner-photo img {
+  width: 100% !important;
+  height: 100% !important;
+  object-fit: cover;
+  object-position: 50% 10%;
 }
