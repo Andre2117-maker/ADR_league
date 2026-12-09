@@ -1047,3 +1047,535 @@ body.theme-aero .lc-gallery-main {
   object-fit: cover;
   object-position: 50% 10%;
 }
+
+/* cartões de números: conteúdo embaixo, todos com a mesma cara */
+.lc-fact {
+  justify-content: flex-end;
+}
+
+/* ==========================================================================
+   GALERIA: foto inteira (sem corte) + tela cheia
+   ========================================================================== */
+.lc-gallery-main {
+  cursor: zoom-in;
+  background: #000;
+}
+
+/* a própria foto, borrada, preenchendo as sobras */
+.lc-gallery-blur {
+  position: absolute;
+  inset: -30px;
+  background-position: center;
+  background-size: cover;
+  filter: blur(24px) brightness(0.55);
+  transform: scale(1.1);
+}
+
+.lc-page .lc-gallery-main > img {
+  position: relative;
+  z-index: 1;
+  object-fit: contain !important;
+}
+
+.lc-gallery-arrow,
+.lc-gallery-count,
+.lc-gallery-expand {
+  z-index: 2;
+}
+
+.lc-page .lc-gallery-expand {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  display: grid;
+  place-items: center;
+  width: 40px !important;
+  height: 40px !important;
+  padding: 0 !important;
+  background: rgba(0, 0, 0, 0.6) !important;
+  color: #ffffff !important;
+  border: 1px solid rgba(255, 255, 255, 0.3) !important;
+  border-radius: 8px !important;
+}
+
+.lc-page .lc-gallery-expand:hover {
+  background: rgba(0, 0, 0, 0.85) !important;
+}
+
+/* miniaturas um pouco maiores */
+.lc-page .lc-thumb {
+  width: 110px !important;
+  height: 72px;
+}
+
+/* ---------- tela cheia ---------- */
+.lc-lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 10000;
+  display: grid;
+  place-items: center;
+  padding: 56px 64px;
+  background: rgba(0, 0, 0, 0.94);
+  cursor: zoom-out;
+  animation: lcLbIn 0.18s ease;
+}
+
+.lc-lightbox img {
+  width: auto !important;
+  height: auto !important;
+  max-width: calc(100vw - 128px) !important;
+  max-height: calc(100vh - 112px) !important;
+  object-fit: contain;
+  cursor: default;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.6);
+}
+
+.lc-lightbox .lc-gallery-arrow {
+  position: absolute;
+  top: 50%;
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  margin: 0;
+  padding: 0;
+  transform: translateY(-50%);
+  background: rgba(255, 255, 255, 0.12);
+  color: #ffffff;
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  border-radius: 50%;
+  cursor: pointer;
+}
+
+.lc-lightbox .lc-gallery-arrow.is-left {
+  left: 14px;
+}
+
+.lc-lightbox .lc-gallery-arrow.is-right {
+  right: 14px;
+}
+
+.lc-lightbox-close {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  margin: 0;
+  padding: 0;
+  background: rgba(255, 255, 255, 0.12);
+  color: #ffffff;
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  border-radius: 50%;
+  cursor: pointer;
+}
+
+.lc-lightbox .lc-ico {
+  width: 22px;
+  height: 22px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.lc-lightbox .lc-gallery-count {
+  position: absolute;
+  left: 50%;
+  right: auto;
+  bottom: 16px;
+  transform: translateX(-50%);
+  padding: 5px 12px;
+  background: rgba(255, 255, 255, 0.12);
+  color: #ffffff;
+  font-family: "Inter", Arial, sans-serif;
+  font-size: 0.72rem;
+  font-weight: 900;
+  letter-spacing: 1px;
+}
+
+@keyframes lcLbIn {
+  from {
+    opacity: 0;
+  }
+}
+
+@media (max-width: 600px) {
+  .lc-lightbox {
+    padding: 60px 8px;
+  }
+
+  .lc-lightbox img {
+    max-width: calc(100vw - 16px) !important;
+    max-height: calc(100vh - 140px) !important;
+  }
+
+  .lc-lightbox .lc-gallery-arrow {
+    width: 40px;
+    height: 40px;
+    top: auto;
+    bottom: 10px;
+    transform: none;
+  }
+}
+
+/* ==========================================================================
+   MAQUETE DO CAMPO
+   ========================================================================== */
+.lc-maquete {
+  display: block;
+  width: 100% !important;
+  height: auto !important;
+  border-radius: 6px;
+  box-shadow: 0 10px 26px rgba(0, 0, 0, 0.35);
+}
+
+.lc-pitch {
+  display: grid;
+  grid-template-columns: minmax(0, 420px) minmax(0, 1fr);
+  gap: 18px;
+  align-items: center;
+  margin-bottom: 18px;
+  padding: 16px;
+  background: var(--lc-bg-2);
+  border: 1px solid var(--lc-line);
+}
+
+.lc-pitch-info {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.lc-pitch-info b {
+  font-family: var(--lc-title-font);
+  font-size: 2rem;
+  font-weight: 400;
+  line-height: 1;
+  text-transform: uppercase;
+}
+
+.lc-pitch-info small {
+  color: var(--lc-muted);
+  font-size: 0.75rem;
+  font-weight: 700;
+}
+
+/* editor */
+.lc-mq-edit {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.lc-mq-types {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 6px;
+}
+
+.lc-page .lc-mq-type {
+  display: flex !important;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 2px;
+  min-height: 48px;
+  padding: 8px 10px !important;
+  background: var(--lc-bg-2) !important;
+  color: var(--lc-muted) !important;
+  border: 1px solid var(--lc-line) !important;
+  border-radius: 0 !important;
+  font-size: 0.72rem !important;
+  font-weight: 800;
+  text-align: left;
+}
+
+.lc-mq-type b {
+  color: var(--lc-fg);
+  font-size: 0.78rem;
+  font-weight: 900;
+  text-transform: uppercase;
+}
+
+.lc-mq-type small {
+  font-size: 0.6rem;
+  font-weight: 600;
+}
+
+.lc-page .lc-mq-type.is-on {
+  border-color: var(--lc-accent) !important;
+  box-shadow: inset 0 -3px 0 var(--lc-accent) !important;
+}
+
+.lc-mq-body {
+  display: grid;
+  grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+  gap: 16px;
+  align-items: start;
+}
+
+.lc-mq-colors {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.lc-mq-color {
+  display: flex !important;
+  flex-direction: row !important;
+  align-items: center;
+  gap: 10px;
+  cursor: pointer;
+}
+
+.lc-mq-color > span:last-child {
+  color: var(--lc-fg);
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+.lc-mq-swatch {
+  position: relative;
+  display: block;
+  flex-shrink: 0;
+  width: 34px;
+  height: 34px;
+  overflow: hidden;
+  border: 2px solid var(--lc-line);
+  border-radius: 6px;
+}
+
+.lc-mq-swatch input[type="color"] {
+  position: absolute;
+  inset: 0;
+  width: 100% !important;
+  height: 100% !important;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.lc-page .lc-mq-reset {
+  align-self: flex-start;
+  margin-top: 4px !important;
+  padding: 6px 10px !important;
+  background: transparent !important;
+  color: var(--lc-muted) !important;
+  border: 1px solid var(--lc-line) !important;
+  border-radius: 0 !important;
+  font-size: 0.62rem !important;
+  font-weight: 900;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+
+@media (max-width: 700px) {
+  .lc-pitch,
+  .lc-mq-body {
+    grid-template-columns: 1fr;
+  }
+
+  .lc-mq-types {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* medidas */
+.lc-dims {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.lc-dims label {
+  position: relative;
+  display: flex !important;
+  flex-direction: row !important;
+  align-items: center;
+  width: 150px;
+}
+
+.lc-dims label input {
+  padding-right: 28px !important;
+}
+
+.lc-dims em {
+  position: absolute;
+  right: 10px;
+  color: var(--lc-muted);
+  font-size: 0.75rem;
+  font-style: normal;
+  font-weight: 800;
+}
+
+.lc-dims b {
+  color: var(--lc-muted);
+}
+
+.lc-dims small {
+  color: var(--lc-muted);
+  font-size: 0.7rem;
+  font-weight: 700;
+}
+
+.lc-pitch-dims {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  margin-top: 8px;
+  color: var(--lc-fg);
+  font-size: 1.1rem;
+  font-weight: 900;
+}
+
+.lc-pitch-dims i {
+  color: var(--lc-muted);
+  font-size: 0.75rem;
+  font-style: normal;
+  font-weight: 700;
+}
+
+.lc-mq-types {
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+}
+
+@media (max-width: 700px) {
+  .lc-mq-types {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* cotas (medidas estilo planta) */
+.lc-maquete {
+  color: var(--lc-fg, #f2f2f2);
+}
+
+.lc-maquete.has-cotas {
+  border-radius: 0;
+  box-shadow: none;
+  overflow: visible;
+}
+
+.lc-maquete.has-cotas > rect:first-of-type {
+  filter: drop-shadow(0 6px 12px rgba(0, 0, 0, 0.35));
+}
+
+.lc-cota-txt {
+  fill: currentColor;
+  stroke: none;
+  font-family: inherit;
+  font-size: 7px;
+  font-weight: 800;
+  letter-spacing: 0.02em;
+}
+
+/* grama: de verdade ou sintética */
+.lc-mq-sub {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin: 10px 0 2px;
+}
+
+.lc-mq-sub > span {
+  color: var(--lc-muted);
+  font-size: 0.72rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+.lc-page .lc-mq-subbtn {
+  width: auto !important;
+  min-height: 0 !important;
+  margin: 0 !important;
+  padding: 7px 14px !important;
+  background: var(--lc-bg-2) !important;
+  color: var(--lc-muted) !important;
+  border: 1px solid var(--lc-line) !important;
+  border-radius: 999px !important;
+  font-size: 0.74rem !important;
+  font-weight: 800 !important;
+  text-transform: none !important;
+  cursor: pointer;
+}
+
+.lc-page .lc-mq-subbtn.is-on {
+  background: var(--lc-accent) !important;
+  color: var(--lc-on-accent) !important;
+  border-color: var(--lc-accent) !important;
+}
+
+/* linhas de marcação (liga / desliga) */
+.lc-mq-marks {
+  margin-top: 14px;
+}
+
+.lc-mq-marks > span {
+  display: block;
+  margin-bottom: 8px;
+  color: var(--lc-muted);
+  font-size: 0.72rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+.lc-mq-marks > div {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.lc-page .lc-mq-mark {
+  display: inline-flex !important;
+  align-items: center;
+  gap: 7px;
+  width: auto !important;
+  min-height: 0 !important;
+  margin: 0 !important;
+  padding: 6px 11px 6px 7px !important;
+  background: var(--lc-bg-2) !important;
+  color: var(--lc-muted) !important;
+  border: 1px dashed var(--lc-line) !important;
+  border-radius: 999px !important;
+  font-size: 0.72rem !important;
+  font-weight: 700 !important;
+  text-transform: none !important;
+  text-decoration: line-through;
+  cursor: pointer;
+}
+
+.lc-page .lc-mq-mark.is-on {
+  color: var(--lc-fg) !important;
+  border-style: solid !important;
+  text-decoration: none;
+}
+
+.lc-mq-mark i {
+  display: grid;
+  place-items: center;
+  width: 16px;
+  height: 16px;
+  border: 1px solid var(--lc-line);
+  border-radius: 50%;
+}
+
+.lc-mq-mark.is-on i {
+  background: var(--lc-accent);
+  border-color: var(--lc-accent);
+  color: var(--lc-on-accent);
+}
+
+.lc-mq-mark i svg {
+  width: 10px !important;
+  height: 10px !important;
+}

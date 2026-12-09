@@ -1,4 +1,5 @@
-import React, { useEffect, useMemo, useState } from "react";
+import React, { useEffect, useMemo, useRef, useState } from "react";
+import { createPortal } from "react-dom";
 import { Link } from "react-router-dom";
 import {
   collection,
@@ -9,6 +10,14 @@ import {
   deleteDoc,
 } from "firebase/firestore";
 import { db } from "../../firebase";
+import {
+  Maquete,
+  MaqueteEditor,
+  maqueteDe,
+  pisoInfo,
+  medidasDe,
+  medidasTexto,
+} from "./Maquete";
 import "./LocalTreinos.css";
 
 /* ==========================================================================
@@ -152,6 +161,10 @@ const I = {
   user: "M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM4 21a8 8 0 0 1 16 0",
   ball: "M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM12 7.5l3.5 2.5-1.3 4h-4.4l-1.3-4z",
   edit: "M4 20h4L19 9l-4-4L4 16zM13.5 6.5l4 4",
+  calStart: "M4 6h16v14H4zM4 10h16M8 3v4M16 3v4M8 14h3",
+  calEnd: "M4 6h16v14H4zM4 10h16M8 3v4M16 3v4M13 16h3",
+  expand: "M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5",
+  close: "M6 6l12 12M18 6L6 18",
   camera: "M4 8h3l2-3h6l2 3h3v11H4zM12 17a4 4 0 1 0 0-8 4 4 0 0 0 0 8z",
   plus: "M12 5v14M5 12h14",
   trash: "M5 7h14M10 7V5h4v2M7 7l1 13h8l1-13",
@@ -254,52 +267,114 @@ function MiniCalendar({ byDay, colorOf, selected, onPickArena }) {
    ========================================================================== */
 function Gallery({ photos }) {
   const [i, setI] = useState(0);
-  useEffect(() => setI(0), [photos]);
-  if (!photos.length) return null;
-  const cur = photos[Math.min(i, photos.length - 1)];
+  const [full, setFull] = useState(false);
+  const sig = photos.join("|");
+  useEffect(() => setI(0), [sig]);
+
+  const n = photos.length;
+  const go = (d) => setI((x) => (x + d + n) % n);
+
+  // tela cheia: setas do teclado, Esc fecha, trava a rolagem da página
+  useEffect(() => {
+    if (!full) return undefined;
+    const onKey = (e) => {
+      if (e.key === "Escape") setFull(false);
+      if (e.key === "ArrowRight") go(1);
+      if (e.key === "ArrowLeft") go(-1);
+    };
+    window.addEventListener("keydown", onKey);
+    const prev = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    return () => {
+      window.removeEventListener("keydown", onKey);
+      document.body.style.overflow = prev;
+    };
+  }, [full, n]); // eslint-disable-line react-hooks/exhaustive-deps
+
+  // arrastar o dedo para os lados troca a foto (celular)
+  const touch = useRef(null);
+  const swipe = {
+    onTouchStart: (e) => (touch.current = e.touches[0].clientX),
+    onTouchEnd: (e) => {
+      if (touch.current == null || n < 2) return;
+      const dx = e.changedTouches[0].clientX - touch.current;
+      if (Math.abs(dx) > 40) go(dx < 0 ? 1 : -1);
+      touch.current = null;
+    },
+  };
+
+  if (!n) return null;
+  const cur = photos[Math.min(i, n - 1)];
+
+  const arrows = n > 1 && (
+    <>
+      <button type="button" className="lc-gallery-arrow is-left" onClick={(e) => { e.stopPropagation(); go(-1); }} aria-label="Foto anterior">
+        <Ico d={I.left} />
+      </button>
+      <button type="button" className="lc-gallery-arrow is-right" onClick={(e) => { e.stopPropagation(); go(1); }} aria-label="Próxima foto">
+        <Ico d={I.right} />
+      </button>
+    </>
+  );
+
   return (
     <div className="lc-gallery">
-      <div className="lc-gallery-main">
+      {/* foto inteira (sem corte) com a própria foto borrada atrás */}
+      <div className="lc-gallery-main" {...swipe} onClick={() => setFull(true)}>
+        <div className="lc-gallery-blur" style={{ backgroundImage: `url("${cur}")` }} aria-hidden="true" />
         <img src={cur} alt="" />
-        {photos.length > 1 && (
-          <>
-            <button
-              type="button"
-              className="lc-gallery-arrow is-left"
-              onClick={() => setI((i - 1 + photos.length) % photos.length)}
-              aria-label="Foto anterior"
-            >
-              <Ico d={I.left} />
-            </button>
-            <button
-              type="button"
-              className="lc-gallery-arrow is-right"
-              onClick={() => setI((i + 1) % photos.length)}
-              aria-label="Próxima foto"
-            >
-              <Ico d={I.right} />
-            </button>
-            <span className="lc-gallery-count">
-              {i + 1} / {photos.length}
-            </span>
-          </>
+        {arrows}
+        <button
+          type="button"
+          className="lc-gallery-expand"
+          onClick={(e) => {
+            e.stopPropagation();
+            setFull(true);
+          }}
+          aria-label="Ver em tela cheia"
+          title="Ver em tela cheia"
+        >
+          <Ico d={I.expand} />
+        </button>
+        {n > 1 && (
+          <span className="lc-gallery-count">
+            {i + 1} / {n}
+          </span>
         )}
       </div>
-      {photos.length > 1 && (
+
+      {n > 1 && (
         <div className="lc-gallery-thumbs">
-          {photos.map((p, n) => (
+          {photos.map((p, k) => (
             <button
-              key={p + n}
+              key={p.slice(-40) + k}
               type="button"
-              className={`lc-thumb ${n === i ? "is-on" : ""}`}
-              onClick={() => setI(n)}
-              aria-label={`Foto ${n + 1}`}
+              className={`lc-thumb ${k === i ? "is-on" : ""}`}
+              onClick={() => setI(k)}
+              aria-label={`Foto ${k + 1}`}
             >
               <img src={p} alt="" loading="lazy" />
             </button>
           ))}
         </div>
       )}
+
+      {full &&
+        createPortal(
+          <div className="lc-lightbox" role="dialog" aria-label="Fotos da arena" onClick={() => setFull(false)} {...swipe}>
+            <img src={cur} alt="" onClick={(e) => e.stopPropagation()} />
+            {arrows}
+            <button type="button" className="lc-lightbox-close" onClick={() => setFull(false)} aria-label="Fechar">
+              <Ico d={I.close} />
+            </button>
+            {n > 1 && (
+              <span className="lc-gallery-count">
+                {i + 1} / {n}
+              </span>
+            )}
+          </div>,
+          document.body,
+        )}
     </div>
   );
 }
@@ -315,6 +390,8 @@ function ArenaEditor({ arena, photos, players = [], onCancel, onSave, busy }) {
     endereco: arena.endereco || "",
     descricao: arena.descricao || "",
     cor: arena.cor || PALETTE[0],
+    maquete: maqueteDe(arena),
+    medidas: { comp: arena.medidas?.comp ?? "", larg: arena.medidas?.larg ?? "" },
   }));
   // lista única de fotos: { id? (já salva), src }
   const [pics, setPics] = useState(() =>
@@ -440,6 +517,43 @@ function ArenaEditor({ arena, photos, players = [], onCancel, onSave, busy }) {
               <input type="color" value={f.cor} onChange={set("cor")} aria-label="Outra cor" />
             </label>
           </div>
+        </div>
+
+        <div className="lc-field is-wide">
+          <span>Medidas do campo (se souber)</span>
+          <div className="lc-dims">
+            <label>
+              <input
+                inputMode="decimal"
+                value={f.medidas.comp}
+                onChange={(e) => setF({ ...f, medidas: { ...f.medidas, comp: e.target.value } })}
+                placeholder="Comprimento"
+              />
+              <em>m</em>
+            </label>
+            <b>×</b>
+            <label>
+              <input
+                inputMode="decimal"
+                value={f.medidas.larg}
+                onChange={(e) => setF({ ...f, medidas: { ...f.medidas, larg: e.target.value } })}
+                placeholder="Largura"
+              />
+              <em>m</em>
+            </label>
+            {medidasDe(f.medidas) && (
+              <small>{medidasDe(f.medidas).area} m² · a maquete segue essa proporção</small>
+            )}
+          </div>
+        </div>
+
+        <div className="lc-field is-wide">
+          <span>Maquete do campo</span>
+          <MaqueteEditor
+            value={f.maquete}
+            onChange={(m) => setF({ ...f, maquete: m })}
+            medidas={f.medidas}
+          />
         </div>
 
         <div className="lc-photos-edit is-wide">
@@ -640,6 +754,10 @@ export default function LocalTreinos({
         endereco: f.endereco.trim(),
         descricao: f.descricao.trim(),
         cor: f.cor,
+        maquete: f.maquete || null,
+        medidas: medidasDe(f.medidas)
+          ? { comp: medidasDe(f.medidas).comp, larg: medidasDe(f.medidas).larg }
+          : null,
         // as fotos agora ficam na lista própria (locais/{id}/fotos)
         fotos: [],
         imagemBanner: "",
@@ -770,6 +888,30 @@ export default function LocalTreinos({
 
           <Gallery photos={photosFor(active).map((p) => p.src)} />
 
+          {maqueteDe(active) && (
+            <div className="lc-pitch">
+              <Maquete
+                tipo={maqueteDe(active).tipo}
+                variante={maqueteDe(active).variante}
+                ocultas={maqueteDe(active).ocultas}
+                cores={maqueteDe(active).cores}
+                medidas={active.medidas}
+                cotas
+              />
+              <div className="lc-pitch-info">
+                <span className="lc-kicker">O campo</span>
+                <b>{pisoInfo(maqueteDe(active)).label}</b>
+                <small>{pisoInfo(maqueteDe(active)).hint}</small>
+                {medidasDe(active.medidas) && (
+                  <span className="lc-pitch-dims">
+                    {medidasTexto(active.medidas)}
+                    <i>{medidasDe(active.medidas).area} m²</i>
+                  </span>
+                )}
+              </div>
+            </div>
+          )}
+
           <div className="lc-facts">
             <div className="lc-fact is-big">
               <Ico d={I.ball} />
@@ -793,6 +935,12 @@ export default function LocalTreinos({
                 </div>
               )
             )}
+            {!maqueteDe(active) && medidasDe(active.medidas) && (
+              <div className="lc-fact">
+                <b>{medidasTexto(active.medidas)}</b>
+                <span>Medidas · {medidasDe(active.medidas).area} m²</span>
+              </div>
+            )}
             {active.endereco && (
               <div className="lc-fact">
                 <Ico d={I.pin} />
@@ -802,12 +950,14 @@ export default function LocalTreinos({
             )}
             {games.length > 0 && (
               <div className="lc-fact">
+                <Ico d={I.calStart} />
                 <b>{fmtDay(games[0]._day)}</b>
                 <span>Primeiro jogo</span>
               </div>
             )}
             {games.length > 0 && (
               <div className="lc-fact">
+                <Ico d={I.calEnd} />
                 <b>{fmtDay(games[games.length - 1]._day)}</b>
                 <span>Último jogo</span>
               </div>
