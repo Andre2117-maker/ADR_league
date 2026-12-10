@@ -885,3 +885,18 @@ body.theme-classic .lu-num {
     0.06em 0.06em 0 #e3263a,
     0.12em 0.12em 0 #7b3aa8;
 }
+
+/* tempo ao lado das ações (gol, assistência, gol contra, cartões) */
+.lu-t {
+  margin-left: 3px;
+  color: var(--pf-muted);
+  font-size: 0.66rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.lu-b.og-wrap,
+.lu-b.card-wrap {
+  gap: 0;
+}

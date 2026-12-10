@@ -99,6 +99,21 @@ const Glove = () => (
 // minuto como o admin salvou: 5'  ou  5'30"
 const minuteTxt = (m) => formatarMinuto(m);
 
+// minutos das ações (gols, assistências, cartões), na ordem do jogo
+const minutesOf = (list) =>
+  [...list]
+    .sort((a, b) => ordemMinuto(a?.minute) - ordemMinuto(b?.minute))
+    .map((e) => minuteTxt(e?.minute))
+    .filter(Boolean);
+
+// tempo ao lado da ação; sem minuto salvo, mostra a contagem como antes
+const Times = ({ mins, count }) =>
+  mins.length > 0 ? (
+    <span className="lu-t">{mins.join(" ")}</span>
+  ) : count > 1 ? (
+    <b>{count}</b>
+  ) : null;
+
 export default function Lineups({
   match,
   players = [],
@@ -177,26 +192,36 @@ export default function Lineups({
         (e) =>
           e.type === "GK_CHANGE" && e.team === k && String(e.playerInId) === id,
       );
-      const goals = events.filter(
+      const goalEv = events.filter(
         (e) => e.type === "GOAL" && String(e.playerId) === id,
-      ).length;
-      const assists = events.filter(
+      );
+      const assistEv = events.filter(
         (e) => e.type === "GOAL" && String(e.assistId) === id,
-      ).length;
-      const og = events.filter(
+      );
+      const ogEv = events.filter(
         (e) => e.type === "OWN_GOAL" && String(e.playerId) === id,
-      ).length;
-      const yellow = events.filter(
+      );
+      const yellowEv = events.filter(
         (e) =>
           (e.type === "YELLOW" || e.type === "YELLOW_CARD") &&
           String(e.playerId) === id,
-      ).length;
-      const red = events.filter(
+      );
+      const redEv = events.filter(
         (e) =>
           (e.type === "RED" || e.type === "RED_CARD") &&
           String(e.playerId) === id,
-      ).length;
+      );
+      const goals = goalEv.length;
+      const assists = assistEv.length;
+      const og = ogEv.length;
+      const yellow = yellowEv.length;
+      const red = redEv.length;
       return {
+        goalMins: minutesOf(goalEv),
+        assistMins: minutesOf(assistEv),
+        ogMins: minutesOf(ogEv),
+        yellowMins: minutesOf(yellowEv),
+        redMins: minutesOf(redEv),
         subIn,
         subOut,
         gkIn,
@@ -288,25 +313,32 @@ export default function Lineups({
           {r.goals > 0 && (
             <span className="lu-b goal" title={`${r.goals} gol(s)`}>
               <Ball />
-              {r.goals > 1 && <b>{r.goals}</b>}
+              <Times mins={r.goalMins} count={r.goals} />
             </span>
           )}
           {r.assists > 0 && (
             <span className="lu-b assist" title={`${r.assists} assistência(s)`}>
               <Boot />
-              {r.assists > 1 && <b>{r.assists}</b>}
+              <Times mins={r.assistMins} count={r.assists} />
             </span>
           )}
           {r.og > 0 && (
-            <span className="lu-b og" title="Gol contra">
-              GC
+            <span className="lu-b og-wrap" title="Gol contra">
+              <span className="lu-b og">GC</span>
+              <Times mins={r.ogMins} count={0} />
             </span>
           )}
           {r.yellow > 0 && (
-            <span className="lu-card yellow" title="Cartão amarelo" />
+            <span className="lu-b card-wrap" title="Cartão amarelo">
+              <span className="lu-card yellow" />
+              <Times mins={r.yellowMins} count={0} />
+            </span>
           )}
           {r.red > 0 && (
-            <span className="lu-card red" title="Cartão vermelho" />
+            <span className="lu-b card-wrap" title="Cartão vermelho">
+              <span className="lu-card red" />
+              <Times mins={r.redMins} count={0} />
+            </span>
           )}
         </span>
       </>
