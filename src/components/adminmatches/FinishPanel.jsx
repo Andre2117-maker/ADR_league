@@ -1,5 +1,6 @@
 import React from "react";
 import { scorersOf } from "./adminMatchesUtils";
+import AmIcon from "./AmIcon";
 
 const ScorerList = ({ list }) =>
   list.length ? (
@@ -62,7 +63,7 @@ export default function FinishPanel({
         </div>
         <p className={result.winner ? "am-result-win" : "am-result-pending"}>
           {result.winner
-            ? `🏆 ${names[result.winner]} vence ${how[result.how]}`
+            ? `${names[result.winner]} vence ${how[result.how]}`
             : "Empate: defina o vencedor nos pênaltis ou no gol de ouro"}
         </p>
         <small className="am-muted">{eventsCount} lances registrados</small>
@@ -101,7 +102,7 @@ export default function FinishPanel({
       )}
 
       {/* GOL DE OURO */}
-      <label className="am-label">⚡ Gol de ouro</label>
+      <label className="am-label"><AmIcon n="bolt" /> Gol de ouro</label>
       <p className="am-hint">Use se a partida foi decidida no gol de ouro: o time escolhido vence, independente do placar.</p>
       <div className="am-seg">
         <button type="button" className={!goldenGoalWinner ? "on" : ""} onClick={() => onGoldenGoal(null)}>
@@ -116,7 +117,7 @@ export default function FinishPanel({
       </div>
 
       {/* GOLEIROS */}
-      <label className="am-label">🧤 Goleiros (vai para a tabela)</label>
+      <label className="am-label"><AmIcon n="glove" /> Goleiros (vai para a tabela)</label>
       <div className="am-gk-grid">
         {["A", "B"].map((side) => (
           <div key={side} className="am-gk-col">
@@ -141,7 +142,7 @@ export default function FinishPanel({
       <ul className="am-check-list">
         {checklist.map((c) => (
           <li key={c.id || c.label}className={c.ok ? "ok" : c.required ? "bad" : "warn"}>
-            <span>{c.ok ? "✓" : c.required ? "✕" : "!"}</span>
+            <span>{c.ok ? <AmIcon n="check" /> : c.required ? <AmIcon n="x" /> : "!"}</span>
             <p>{c.label}</p>
             {!c.ok && c.step && (
               <button type="button" className="am-chip" onClick={() => onGoStep(c.step)}>

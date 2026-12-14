@@ -17,6 +17,16 @@ import {
 } from "@dnd-kit/sortable";
 import { CSS } from "@dnd-kit/utilities";
 import { EVENT_META, playerName, isExternalId } from "./adminMatchesUtils";
+import AmIcon from "./AmIcon";
+
+const TYPE_ICON = {
+  GOAL: <AmIcon n="ball" />,
+  OWN_GOAL: <span className="amt-og">GC</span>,
+  YELLOW: <AmIcon n="card" className="am-ico-yellow" />,
+  RED: <AmIcon n="card" className="am-ico-red" />,
+  SUB: <AmIcon n="swap" />,
+  GK_CHANGE: <AmIcon n="glove" />,
+};
 
 /* ==========================================================================
    UM LANCE — arrasta só pela alça ⋮⋮ (a lista rola normal no celular)
@@ -38,14 +48,14 @@ function TimelineItem({ e, score, playersById, onEditMinute, onRemove }) {
   let main;
   let sub = null;
   if (e.type === "SUB") {
-    main = <>⬆️ {name(e.playerInId)}</>;
-    sub = <>⬇️ {name(e.playerOutId)}{e.reason ? ` · ${e.reason}` : ""}</>;
+    main = <><AmIcon n="up" className="am-ico-in" /> {name(e.playerInId)}</>;
+    sub = <><AmIcon n="down" className="am-ico-out" /> {name(e.playerOutId)}{e.reason ? ` · ${e.reason}` : ""}</>;
   } else if (e.type === "GK_CHANGE") {
     main = <>{name(e.playerInId, e.externalName)}</>;
     sub = <>assume o gol</>;
   } else {
     main = <>{name(e.playerId, e.externalName)}</>;
-    if (assistLabel) sub = <>🎯 {assistLabel}</>;
+    if (assistLabel) sub = <><AmIcon n="assist" /> {assistLabel}</>;
     else if ((e.type === "YELLOW" || e.type === "RED") && e.reason) sub = <>{e.reason}</>;
     else if (e.type === "OWN_GOAL") sub = <>gol contra</>;
   }
@@ -64,13 +74,13 @@ function TimelineItem({ e, score, playersById, onEditMinute, onRemove }) {
       className={`amt-item t-${e.type} side-${e.team} ${isDragging ? "is-dragging" : ""}`}
     >
       <button type="button" className="amt-handle" {...attributes} {...listeners} aria-label="Arrastar para reordenar">
-        ⋮⋮
+        <AmIcon n="grip" />
       </button>
 
       <div className="amt-side amt-a">{e.team === "A" && side}</div>
 
       <div className="amt-center">
-        <span className="amt-icon" title={meta.label}>{meta.icon}</span>
+        <span className="amt-icon" title={meta.label}>{TYPE_ICON[e.type] || meta.icon}</span>
         <button type="button" className="amt-min" onClick={() => onEditMinute(e)} title="Editar minuto">
           {e.minute || "—'"}
         </button>
@@ -80,7 +90,7 @@ function TimelineItem({ e, score, playersById, onEditMinute, onRemove }) {
       <div className="amt-side amt-b">{e.team === "B" && side}</div>
 
       <button type="button" className="amt-del" onClick={() => onRemove(e.id)} aria-label="Remover lance">
-        ✕
+        <AmIcon n="x" />
       </button>
     </li>
   );
@@ -142,7 +152,7 @@ export default function MatchTimeline({
 
       {events.length === 0 ? (
         <p className="am-muted am-center amt-empty">
-          Nenhum lance ainda. Toque em ⚽, GC ou nos cartões dentro de cada time.
+          Nenhum lance ainda. Use o lance rápido ou os botões de cada jogador.
         </p>
       ) : (
         <DndContext sensors={sensors} collisionDetection={closestCenter} onDragEnd={handleDragEnd}>
@@ -166,7 +176,7 @@ export default function MatchTimeline({
       {events.length > 1 && (
         <p className="am-hint">
           A ordem importa: é ela que define o placar parcial e qual goleiro sofreu cada gol. Arraste pela
-          alça ⋮⋮ para corrigir.
+          alça da esquerda para corrigir.
         </p>
       )}
     </div>

@@ -1,5 +1,6 @@
 import React, { useMemo, useRef, useState } from "react";
 import Modal from "./Modal";
+import AmIcon from "./AmIcon";
 import { norm, CARD_REASONS } from "./adminMatchesUtils";
 import { lerMinuto, montarMinuto, formatarMinuto } from "../../utils/minuto";
 import "./minuteModal.css";
@@ -15,7 +16,7 @@ export function AssistModal({ scorerName, candidates, onPick, onClose }) {
   );
 
   return (
-    <Modal title="⚽ Quem deu a assistência?" subtitle={`Gol de ${scorerName}`} onClose={onClose}>
+    <Modal title="Quem deu a assistência?" subtitle={`Gol de ${scorerName}`} onClose={onClose}>
       <button type="button" className="am-btn am-btn-block am-btn-ghost amx-noassist" onClick={() => onPick(null)}>
         Sem assistência
       </button>
@@ -24,7 +25,7 @@ export function AssistModal({ scorerName, candidates, onPick, onClose }) {
         <input
           className="am-input"
           type="search"
-          placeholder="🔍 Buscar..."
+          placeholder="Buscar..."
           value={q}
           onChange={(e) => setQ(e.target.value)}
         />
@@ -217,7 +218,7 @@ export function SubModal({
 
     return (
       <Modal
-        title={`🧤 Troca de goleiro · ${teamName}`}
+        title={`Troca de goleiro · ${teamName}`}
         subtitle="Os gols a partir daqui contam para o novo goleiro."
         onClose={onClose}
         footer={
@@ -268,7 +269,7 @@ export function SubModal({
 
   return (
     <Modal
-      title={`🔄 Substituição · ${teamName}`}
+      title={`Substituição · ${teamName}`}
       onClose={onClose}
       footer={
         <>
@@ -281,18 +282,18 @@ export function SubModal({
         </>
       }
     >
-      <label className="am-label am-label-out">⬇️ Sai</label>
+      <label className="am-label am-label-out"><AmIcon n="down" /> Sai</label>
       <select className="am-input" value={outId} onChange={(e) => setOutId(e.target.value)}>
         <option value="">Quem sai...</option>
         {onField.map((p) => (
           <option key={p.id} value={p.id}>
             {p.name}
-            {p.id === currentGkId ? " 🧤" : ""}
+            {p.id === currentGkId ? " (goleiro)" : ""}
           </option>
         ))}
       </select>
 
-      <label className="am-label am-label-in">⬆️ Entra</label>
+      <label className="am-label am-label-in"><AmIcon n="up" /> Entra</label>
       <select className="am-input" value={inId} onChange={(e) => setInId(e.target.value)}>
         <option value="">Quem entra...</option>
         {bench.map((p) => (
@@ -306,7 +307,7 @@ export function SubModal({
         <label className="am-switch">
           <input type="checkbox" checked={takesGoal} onChange={(e) => setTakesGoal(e.target.checked)} />
           <span>
-            <b>🧤 Quem entra assume o gol</b>
+            <b>Quem entra assume o gol</b>
             <small>Registra a troca de goleiro junto</small>
           </span>
         </label>
@@ -316,7 +317,7 @@ export function SubModal({
       <div className="am-seg">
         {["Tática", "Lesão"].map((r) => (
           <button key={r} type="button" className={reason === r ? "on" : ""} onClick={() => setReason(r)}>
-            {r === "Lesão" ? "🩹 Lesão" : "🧠 Tática"}
+            {r === "Lesão" ? <><AmIcon n="heal" /> Lesão</> : <><AmIcon n="brain" /> Tática</>}
           </button>
         ))}
       </div>
@@ -375,8 +376,8 @@ export function PickPlayerModal({ title, subtitle, candidates, external = false,
             onChange={(e) => setExt(e.target.value)}
             onKeyDown={(e) => e.key === "Enter" && ext.trim() && onPick(null, ext.trim())}
           />
-          <button type="button" className="am-btn am-btn-primary" disabled={!ext.trim()} onClick={() => onPick(null, ext.trim())}>
-            ✓
+          <button type="button" className="am-btn am-btn-primary" disabled={!ext.trim()} onClick={() => onPick(null, ext.trim())} aria-label="Confirmar">
+            <AmIcon n="check" />
           </button>
         </div>
         {suggestions.length > 0 && (
@@ -395,7 +396,7 @@ export function PickPlayerModal({ title, subtitle, candidates, external = false,
   return (
     <Modal title={title} subtitle={subtitle} onClose={onClose}>
       {candidates.length > 8 && (
-        <input className="am-input" type="search" placeholder="🔍 Buscar..." value={q} onChange={(e) => setQ(e.target.value)} />
+        <input className="am-input" type="search" placeholder="Buscar..." value={q} onChange={(e) => setQ(e.target.value)} />
       )}
       <div className="amx-grid">
         {list.map((p) => (
@@ -426,7 +427,7 @@ export function VenueModal({ onSave, onClose }) {
 
   return (
     <Modal
-      title="📍 Novo local"
+      title="Novo local"
       onClose={onClose}
       footer={
         <>

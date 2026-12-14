@@ -476,7 +476,12 @@ body.theme-classic .history-main-title {
 body.theme-classic .history-main-title::after {
   width: 140px;
   height: 6px;
-  background: linear-gradient(90deg, #7b3aa8 0 33%, #b8307a 33% 66%, #e3263a 66%);
+  background: linear-gradient(
+    90deg,
+    #7b3aa8 0 33%,
+    #b8307a 33% 66%,
+    #e3263a 66%
+  );
   transform: skewX(-20deg);
 }
 body.theme-classic .history-carousel-container {
@@ -502,7 +507,11 @@ body.theme-classic .history-card:hover {
 }
 body.theme-classic .card-bg-img {
   background:
-    repeating-linear-gradient(-55deg, rgba(255, 255, 255, 0.03) 0 12px, transparent 12px 26px),
+    repeating-linear-gradient(
+      -55deg,
+      rgba(255, 255, 255, 0.03) 0 12px,
+      transparent 12px 26px
+    ),
     #120a16;
 }
 body.theme-classic .card-overlay {
@@ -559,5 +568,179 @@ body.theme-classic .arrow-btn:hover {
   }
   .theme-idr .card-year {
     font-size: 1.1rem;
+  }
+}
+
+/* =====================================================
+   ADR AERO — "AQUÁRIO": cartões de vidro com brilho,
+   cantos redondos, ano em gel azul, setas em bolha
+   (usa o kit do theme-aero.css: --aq-glass, --aq-gel,
+   --aq-bubble, --aq-wave e a fonte --aq-font)
+   ===================================================== */
+body.theme-aero .history-carousel-wrapper {
+  --hc-bg: rgba(5, 63, 112, 0.55);
+  --hc-line: rgba(255, 255, 255, 0.45);
+  --hc-fg: #ffffff;
+  --hc-muted: rgba(215, 242, 255, 0.85);
+  --hc-accent: #8fe3ff;
+  --hc-on-accent: #053f70;
+  --hc-glow: rgba(143, 227, 255, 0.35);
+  font-family: var(--aq-font, "Comfortaa", "Nunito", "Segoe UI", sans-serif);
+}
+
+/* sem aurora roxa: o céu do tema já é o fundo */
+body.theme-aero .history-carousel-wrapper::before {
+  background: radial-gradient(
+    50% 60% at 50% 30%,
+    rgba(255, 255, 255, 0.18),
+    transparent 70%
+  );
+}
+
+/* título branco com brilho de água e onda embaixo */
+body.theme-aero .history-main-title {
+  font-family: var(--aq-font, "Comfortaa", sans-serif);
+  font-style: normal;
+  font-weight: 700;
+  letter-spacing: 3px;
+  background: linear-gradient(100deg, #ffffff 35%, #8fe3ff 50%, #ffffff 65%);
+  background-size: 250% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  filter: drop-shadow(0 2px 6px rgba(5, 63, 112, 0.55));
+}
+
+body.theme-aero .history-main-title::after {
+  width: 150px;
+  height: 10px;
+  margin-top: 12px;
+  background: var(--aq-wave) repeat-x center / 30px 10px;
+}
+
+body.theme-aero .history-carousel-container {
+  padding: 14px 0 20px;
+}
+
+/* cartão de vidro */
+body.theme-aero .history-card {
+  background: var(--aq-glass, rgba(5, 63, 112, 0.6));
+  border: 1px solid rgba(255, 255, 255, 0.55);
+  border-radius: 24px;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.7),
+    0 14px 34px rgba(5, 63, 112, 0.45);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+}
+
+/* reflexo de vidro na parte de cima */
+body.theme-aero .history-card::before {
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 42%;
+  border-radius: 24px 24px 50% 50% / 24px 24px 18% 18%;
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.32),
+    rgba(255, 255, 255, 0)
+  );
+  opacity: 1;
+  pointer-events: none;
+}
+
+body.theme-aero .history-card:hover {
+  border-color: #ffffff;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.8),
+    0 18px 40px rgba(5, 63, 112, 0.5),
+    0 0 26px rgba(143, 227, 255, 0.55);
+}
+
+body.theme-aero .card-bg-img {
+  background-color: transparent;
+}
+
+/* legenda: faixa de água com onda no topo */
+body.theme-aero .card-overlay {
+  padding-top: 60px;
+  background: linear-gradient(
+    to top,
+    rgba(5, 63, 112, 0.95) 0%,
+    rgba(11, 111, 174, 0.6) 55%,
+    transparent 100%
+  );
+  border-bottom: 0;
+}
+
+/* ano em "gel" azul */
+body.theme-aero .card-year {
+  align-self: flex-start;
+  padding: 4px 16px 6px;
+  background: var(--aq-gel, #17aee9);
+  border: 1px solid rgba(255, 255, 255, 0.7);
+  border-radius: 999px;
+  box-shadow: 0 4px 12px rgba(5, 63, 112, 0.45);
+  color: #ffffff;
+  -webkit-text-stroke: 0;
+  font-family: var(--aq-font, "Comfortaa", sans-serif);
+  font-style: normal;
+  font-weight: 700;
+  font-size: 1.6rem;
+  letter-spacing: 1px;
+  text-shadow: 0 1px 2px rgba(5, 63, 112, 0.6);
+}
+
+body.theme-aero .card-title {
+  margin-top: 4px;
+  color: #ffffff;
+  font-family: var(--aq-font, "Comfortaa", sans-serif);
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  text-shadow: 0 1px 3px rgba(5, 63, 112, 0.7);
+}
+
+/* setas em bolha */
+body.theme-aero .arrow-btn {
+  width: 46px;
+  height: 46px;
+  background: var(--aq-bubble, #8fe3ff);
+  border: 1px solid rgba(255, 255, 255, 0.85);
+  border-radius: 50%;
+  color: #053f70;
+  font-weight: 900;
+  box-shadow:
+    inset 0 -3px 6px rgba(5, 63, 112, 0.3),
+    0 6px 14px rgba(5, 63, 112, 0.45);
+}
+
+body.theme-aero .arrow-btn:hover {
+  background: var(--aq-bubble, #8fe3ff);
+  border-color: #ffffff;
+  color: #053f70;
+  transform: translateY(-50%) scale(1.08);
+  box-shadow:
+    inset 0 -3px 6px rgba(5, 63, 112, 0.3),
+    0 8px 18px rgba(5, 63, 112, 0.5),
+    0 0 18px rgba(143, 227, 255, 0.7);
+}
+
+@media (max-width: 768px) {
+  body.theme-aero .history-card {
+    border-radius: 18px;
+  }
+
+  body.theme-aero .history-card::before {
+    border-radius: 18px 18px 50% 50% / 18px 18px 18% 18%;
+  }
+
+  body.theme-aero .card-year {
+    font-size: 1.2rem;
+  }
+
+  body.theme-aero .arrow-btn {
+    width: 38px;
+    height: 38px;
   }
 }

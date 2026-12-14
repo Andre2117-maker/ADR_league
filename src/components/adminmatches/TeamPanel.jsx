@@ -1,5 +1,6 @@
 import React, { useMemo, useState } from "react";
 import PlayerRow from "./PlayerRow";
+import AmIcon from "./AmIcon";
 import ExternalTeamTools from "./ExternalTeamTools";
 import { norm } from "./adminMatchesUtils";
 import { getShirtNumber } from "../../utils/Shirtnumber";
@@ -132,8 +133,10 @@ export default function TeamPanel({
               type="button"
               className={kind === "CUSTOM" ? "on" : ""}
               onClick={() => document.getElementById(fileId)?.click()}
+              title="Enviar escudo"
+              aria-label="Enviar escudo"
             >
-              📤
+              <AmIcon n="upload" />
             </button>
           </div>
         </div>
@@ -147,7 +150,7 @@ export default function TeamPanel({
           onChange={(e) => e.target.value && onApplyPreset(e.target.value)}
         >
           <option value="">
-            📋 Carregar preset
+            Carregar preset
             {teamPresets.length ? ` (${teamPresets.length})` : ""}
           </option>
           {teamPresets.map((p) => (
@@ -161,8 +164,9 @@ export default function TeamPanel({
           className="am-btn"
           onClick={onSavePreset}
           title="Salvar este time como preset"
+          aria-label="Salvar preset"
         >
-          💾
+          <AmIcon n="save" />
         </button>
       </div>
 
@@ -193,20 +197,23 @@ export default function TeamPanel({
               )}
             </span>
             {gkName ? (
-              <span className="am-pill">🧤 {gkName}</span>
+              <span className="am-pill"><AmIcon n="glove" /> {gkName}</span>
             ) : (
               <span className="am-pill am-pill-warn">Sem goleiro</span>
             )}
           </div>
 
           {/* BUSCA E FILTROS */}
-          <input
-            className="am-input"
-            type="search"
-            placeholder="🔍 Buscar jogador..."
-            value={q}
-            onChange={(e) => setQ(e.target.value)}
-          />
+          <div className="am-search">
+            <AmIcon n="search" />
+            <input
+              className="am-input"
+              type="search"
+              placeholder="Buscar jogador..."
+              value={q}
+              onChange={(e) => setQ(e.target.value)}
+            />
+          </div>
           <div className="am-chips">
             <button
               type="button"
@@ -267,7 +274,7 @@ export default function TeamPanel({
               onClick={onOpenSub}
               disabled={team.players.length === 0}
             >
-              🔄 Substituição
+              <AmIcon n="swap" /> Substituição
             </button>
             <button
               type="button"
@@ -275,7 +282,7 @@ export default function TeamPanel({
               onClick={onOpenGk}
               disabled={team.players.length === 0}
             >
-              🧤 Troca de goleiro
+              <AmIcon n="glove" /> Troca de goleiro
             </button>
           </div>
         </>

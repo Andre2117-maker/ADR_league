@@ -1,6 +1,7 @@
 import React, { useEffect, useRef } from "react";
 import { createPortal } from "react-dom";
 import { useClubMode } from "../../utils/Shirtnumber";
+import AmIcon from "./AmIcon";
 
 /**
  * Modal base de todo o admin de partidas.
@@ -56,7 +57,7 @@ export default function Modal({
             onClick={() => closeRef.current?.()}
             aria-label="Fechar"
           >
-            ✕
+            <AmIcon n="x" />
           </button>
         </header>
         <div className="amx-body">{children}</div>

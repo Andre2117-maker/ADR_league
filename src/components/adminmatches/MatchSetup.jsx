@@ -7,6 +7,11 @@ import {
   isSeriesType,
   todayISO,
 } from "./adminMatchesUtils";
+import AmIcon from "./AmIcon";
+
+const TYPE_ICON = { TREINO: "cone", AMISTOSO: "users", CAMPEONATO: "trophy", EVENTO: "star" };
+// tira emoji dos rótulos (o site não usa emoji)
+const semEmoji = (t) => String(t).replace(/[\u{1F000}-\u{1FAFF}\u{2600}-\u{27BF}\u{FE0F}\u{200D}]/gu, "").trim();
 
 /**
  * Etapa "Jogo": tipo, data, local, fase, tema do evento e opções.
@@ -49,7 +54,7 @@ export default function MatchSetup({
             className={`am-type ${matchType === t.id ? "on" : ""}`}
             onClick={() => onChangeType(t.id)}
           >
-            <span className="am-type-icon">{t.icon}</span>
+            <span className="am-type-icon"><AmIcon n={TYPE_ICON[t.id] || "ball"} /></span>
             <b>{t.label}</b>
             <small>{t.hint}</small>
           </button>
@@ -96,7 +101,7 @@ export default function MatchSetup({
               )}
             </select>
             <button type="button" className="am-chip" onClick={onOpenVenue}>
-              + Novo
+              <AmIcon n="plus" /> Novo
             </button>
           </div>
         </div>
@@ -206,7 +211,7 @@ export default function MatchSetup({
                 className={`am-chip ${eventType === t.id ? "on" : ""}`}
                 onClick={() => setEventType(t.id)}
               >
-                {t.label}
+                {semEmoji(t.label)}
               </button>
             ))}
           </div>

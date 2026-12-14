@@ -18,6 +18,7 @@ import FinishPanel from "../../components/adminmatches/FinishPanel";
 import GamesBar from "../../components/adminmatches/GamesBar";
 import QuickActions from "../../components/adminmatches/QuickActions";
 import ScoreBar from "../../components/adminmatches/ScoreBar";
+import AmIcon from "../../components/adminmatches/AmIcon";
 import saveMatchDoc from "../../components/adminmatches/saveMatchDoc";
 import {
   AssistModal,
@@ -59,6 +60,9 @@ import { getShirtNumber, useClubMode } from "../../utils/Shirtnumber";
 import { saveTeamPreset, loadTeamPresets } from "../../data/teamPresets";
 
 import "./adminmatches.css";
+
+// ícone de cada etapa (sem emoji)
+const STEP_ICON = { setup: "gear", A: "shirt", B: "shirt", events: "ball", finish: "flag" };
 
 function AdminMatches({
   players,
@@ -390,7 +394,7 @@ function AdminMatches({
       changing &&
       events.length > 0 &&
       !window.confirm(
-        "Isso troca o goleiro TITULAR (desde o início do jogo). Para troca durante a partida use 🧤 Troca de goleiro. Continuar?",
+        "Isso troca o goleiro TITULAR (desde o início do jogo). Para troca durante a partida use 'Troca de goleiro'. Continuar?",
       )
     )
       return;
@@ -896,7 +900,7 @@ function AdminMatches({
   if (!isAdmin) {
     return (
       <div className="am-root am-denied">
-        <h2>🚫 Acesso negado</h2>
+        <h2>Acesso negado</h2>
       </div>
     );
   }
@@ -1054,7 +1058,9 @@ function AdminMatches({
                 className={`am-tab ${step === s.id ? "is-active" : ""}`}
                 onClick={() => goStep(s.id)}
               >
-                <span className="am-tab-icon">{s.icon}</span>
+                <span className="am-tab-icon">
+                  <AmIcon n={STEP_ICON[s.id] || "ball"} />
+                </span>
                 <span className="am-tab-label">
                   {s.id === "A" || s.id === "B" ? teamName(s.id) : s.label}
                 </span>
@@ -1096,7 +1102,7 @@ function AdminMatches({
       </section>
 
       {/* ====== ETAPAS 2 E 3: TIMES ====== */}
-      <div className="am-teams">
+      <div className={`am-teams ${step === "A" || step === "B" ? "is-active" : ""}`}>
         <section className={`am-step ${step === "A" ? "is-active" : ""}`}>
           {renderTeam("A")}
         </section>
@@ -1200,7 +1206,7 @@ function AdminMatches({
 
       {modal?.type === "pick" && (
         <PickPlayerModal
-          title={`${EVENT_META[modal.action]?.icon} ${EVENT_META[modal.action]?.label} · ${teamName(modal.side)}`}
+          title={`${EVENT_META[modal.action]?.label || "Lance"} · ${teamName(modal.side)}`}
           subtitle={
             isExternalSide(modal.side)
               ? "Digite ou toque num nome já usado"
@@ -1297,7 +1303,7 @@ function AdminMatches({
 
       {modal?.type === "editMinute" && (
         <MinuteModal
-          title="⏱️ Editar minuto"
+          title="Editar minuto"
           initial={modal.initial}
           onSave={(m) => saveEditedMinute(modal.id, m)}
           onClose={() => setModal(null)}
@@ -1331,7 +1337,7 @@ function AdminMatches({
           disabled={stepIndex <= 0}
           aria-label="Etapa anterior"
         >
-          ‹
+          <AmIcon n="chevL" />
         </button>
         <button
           type="button"
@@ -1342,7 +1348,7 @@ function AdminMatches({
           disabled={stepIndex >= STEPS.length - 1}
           aria-label="Próxima etapa"
         >
-          ›
+          <AmIcon n="chevR" />
         </button>
         <button
           type="button"
@@ -1351,11 +1357,12 @@ function AdminMatches({
           disabled={loading}
           title="Ctrl + S"
         >
+          <AmIcon n="save" />
           {loading
-            ? "SALVANDO..."
+            ? "Salvando..."
             : matchToEdit
-              ? "ATUALIZAR PARTIDA"
-              : "SALVAR PARTIDA"}
+              ? "Atualizar partida"
+              : "Salvar partida"}
         </button>
       </div>
     </div>
