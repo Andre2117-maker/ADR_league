@@ -1,5 +1,5 @@
 import React, { useRef } from "react";
-import "../styles/historyCarousel.css";
+import "./historyCarousel.css";
 
 const HistoryCarousel = () => {
   const carouselRef = useRef(null);

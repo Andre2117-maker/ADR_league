@@ -13,8 +13,8 @@ import {
   useAwards,
   awardsForPlayer,
   isDuplicateOfHall,
-} from "../../services/hallAwards";
-import { manualStatsOf } from "../../utils/matchStats";
+} from "../../../services/hallAwards";
+import { manualStatsOf } from "../../../utils/matchStats";
 import "./scoutpanel.css";
 
 /* Títulos do ADR: campo do admin (titlesADR) ou, nos cadastros antigos,

@@ -1,17 +1,14 @@
 import React, { useState, useMemo, useCallback } from "react";
 import { useNavigate } from "react-router-dom";
 import { renderNodeBlob, shareOrDownload } from "../../utils/exportImage";
-import {
-  currentSeasonMatches,
-  manualStatsOf,
-} from "../../utils/matchStats";
+import { currentSeasonMatches, manualStatsOf } from "../../utils/matchStats";
 import "./home.css";
 
 // Componentes
 import MatchesCarousel from "./MatchesCarousel/MatchesCarousel";
 import SquadCarousel from "./SquadCarousel/SquadCarousel";
 import RankingTable from "../../components/RankingTable";
-import PlayerScoutPanel from "../../components/ScoutPanel/PlayerScoutPanel";
+import PlayerScoutPanel from "./ScoutPanel/PlayerScoutPanel";
 import TopGoalkeepersCard from "../../components/TopGoalkeepers/TopGoalkeepersCard";
 import TopScorersCard from "../../components/TopScorers/TopScorersCard";
 import TopAssistsCard from "../../components/TopAssists/TopAssistsCard";

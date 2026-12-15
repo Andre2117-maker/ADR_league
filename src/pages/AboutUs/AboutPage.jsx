@@ -2,7 +2,7 @@ import React, { useState, useEffect, useRef } from "react";
 import { Link } from "react-router-dom";
 import { collection, doc, getDoc, getDocs, setDoc } from "firebase/firestore";
 import { db } from "../../firebase";
-import HistoryCarousel from "../../components/HistoryCarousel";
+import HistoryCarousel from "./HistoryCarousel/HistoryCarousel";
 import Footer from "../../components/Footer";
 import PresidentsCarousel from "./PresidentsCarousel";
 import "./aboutpage.css";
