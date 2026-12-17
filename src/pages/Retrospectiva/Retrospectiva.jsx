@@ -1,4 +1,5 @@
 import React, { useEffect, useMemo, useRef, useState } from "react";
+import { createPortal } from "react-dom";
 import {
   useNavigate,
   useParams,
@@ -15,7 +16,9 @@ import {
 import { exportNodeImage } from "../../utils/exportImage";
 import { getShirtNumber, useClubMode } from "../../utils/Shirtnumber";
 import { playerSide } from "../../utils/matchStats";
+import { useAwards, awardsForPlayer } from "../../services/hallAwards";
 import "./retrospectiva.css";
+import "./retroShare.css";
 import Footer from "../../components/Footer";
 
 const SLIDE_MS = 6500;
@@ -30,6 +33,181 @@ const fmtDate = (d) =>
     .split("-")
     .reverse()
     .join("/");
+
+/* Posição favorita: goleiro se jogou mais da metade no gol; senão a 1ª do cadastro */
+const favPosition = (p, t) => {
+  if (t.games > 0 && t.gkGames / t.games >= 0.5) return "Goleiro";
+  const pos = p?.positions?.[0] || p?.position || "";
+  return pos ? String(pos) : "Linha";
+};
+
+const slugOf = (txt) =>
+  String(txt)
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .replace(/[^a-zA-Z0-9]+/g, "-")
+    .toLowerCase();
+
+/* Ícones da arte de compartilhar (sem emoji) */
+const ShareIco = ({ d }) => (
+  <svg viewBox="0 0 24 24" aria-hidden="true">
+    <path d={d} />
+  </svg>
+);
+const IC = {
+  ball: "M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM12 8l3.6 2.6-1.4 4.2H9.8l-1.4-4.2zM12 8V3.2M15.6 10.6l4.3-1.4M14.2 14.8l2.7 3.7M9.8 14.8l-2.7 3.7M8.4 10.6L4.1 9.2",
+  assist: "M4 18c4-8 9-11 16-12M15 4l5 2-2 5",
+  table: "M4 5h16M4 12h16M4 19h16M8 5v14",
+  trophy: "M8 4h8v5a4 4 0 0 1-8 0zM8 6H5a3 3 0 0 0 3 4M16 6h3a3 3 0 0 1-3 4M12 13v4M8.5 20h7M10 17h4",
+  pin: "M12 21s-6.5-6-6.5-11a6.5 6.5 0 0 1 13 0c0 5-6.5 11-6.5 11zM12 7.5a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5z",
+};
+
+/* ==========================================================================
+   ARTE PARA COMPARTILHAR (formato stories 9:16)
+   ========================================================================== */
+const SharePoster = React.forwardRef(function SharePoster(
+  { player, mode, season, r, titles },
+  ref,
+) {
+  const t = r.totals;
+  const fr = r.friendlies || { games: 0, goals: 0, assists: 0 };
+  const ch = r.championships || { games: 0, goals: 0, assists: 0 };
+  const goals = t.goals + (fr.goals || 0) + (ch.goals || 0);
+  const assists = t.assists + (fr.assists || 0) + (ch.assists || 0);
+  const shirt = getShirtNumber(player, mode, "");
+  const club = mode === "idr" ? "IDR" : "O ADR";
+  const pos = r.ranking?.position;
+  const partner = r.partner;
+
+
+  return (
+    <div ref={ref} className={`rtsh-poster ${mode === "idr" ? "is-idr" : ""}`}>
+      <div className="rtsh-head">
+        <span className="rtsh-club">{club}</span>
+        <span className="rtsh-season">
+          RETROSPECTIVA <b>{season}</b>
+        </span>
+      </div>
+
+      <div className="rtsh-hero">
+        <img className="rtsh-photo" src={photoOf(player, mode)} alt="" crossOrigin="anonymous" />
+        {shirt !== "" && <span className="rtsh-shirt">{shirt}</span>}
+        <div className="rtsh-id">
+          <strong className="rtsh-name">{firstName(player)}</strong>
+          <span className="rtsh-pos">
+            <ShareIco d={IC.pin} />
+            {favPosition(player, t)}
+          </span>
+        </div>
+      </div>
+
+      <div className="rtsh-stats">
+        <div className="rtsh-stat">
+          <ShareIco d={IC.ball} />
+          <b>{goals}</b>
+          <span>gols</span>
+        </div>
+        <div className="rtsh-stat">
+          <ShareIco d={IC.assist} />
+          <b>{assists}</b>
+          <span>assistências</span>
+        </div>
+        <div className="rtsh-stat">
+          <ShareIco d={IC.table} />
+          <b>{pos ? `${pos}º` : "-"}</b>
+          <span>{pos && r.ranking?.of ? `de ${r.ranking.of} na tabela` : "na tabela"}</span>
+        </div>
+      </div>
+
+      <div className="rtsh-row">
+        <div className="rtsh-box rtsh-partner">
+          <span className="rtsh-label">Parceiro favorito</span>
+          {partner ? (
+            <div className="rtsh-partner-in">
+              <img src={photoOf(partner.player, mode)} alt="" crossOrigin="anonymous" />
+              <span>
+                <b>{firstName(partner.player)}</b>
+                <small>{partner.wins} vitórias juntos</small>
+              </span>
+            </div>
+          ) : (
+            <p className="rtsh-none">Sem parceiro fixo</p>
+          )}
+        </div>
+
+        <div className="rtsh-box rtsh-titles">
+          <span className="rtsh-label">Títulos</span>
+          <div className="rtsh-titles-in">
+            <b>{titles.length}</b>
+            <ShareIco d={IC.trophy} />
+          </div>
+          {titles.length > 0 && (
+            <small>
+              {titles
+                .slice(0, 2)
+                .map((a) => a.title)
+                .join(" · ")}
+              {titles.length > 2 ? ` +${titles.length - 2}` : ""}
+            </small>
+          )}
+        </div>
+      </div>
+
+      <div className="rtsh-games">
+        <div>
+          <b>{t.games}<i>p</i></b>
+          <span>treinos</span>
+        </div>
+        <div>
+          <b>{ch.games || 0}<i>p</i></b>
+          <span>campeonatos</span>
+        </div>
+        <div>
+          <b>{fr.games || 0}<i>p</i></b>
+          <span>amistosos</span>
+        </div>
+      </div>
+
+      <div className="rtsh-foot">
+        {club} · TEMPORADA {season}
+      </div>
+    </div>
+  );
+});
+
+/* Encaixa a arte (360x640) no espaço do slide sem mudar o tamanho exportado */
+function FitStage({ children }) {
+  const box = useRef(null);
+  const [scale, setScale] = useState(1);
+  useEffect(() => {
+    const el = box.current;
+    if (!el) return undefined;
+    const fit = () => {
+      const w = el.clientWidth;
+      const h = el.clientHeight;
+      if (w && h) setScale(Math.min(1.2, w / 360, h / 640));
+    };
+    fit();
+    const ro = new ResizeObserver(fit);
+    ro.observe(el);
+    return () => ro.disconnect();
+  }, []);
+  return (
+    <div ref={box} className="rtsh-stage">
+      <div
+        className="rtsh-scaler"
+        style={{ width: 360 * scale, height: 640 * scale }}
+      >
+        <div
+          className="rtsh-zoom"
+          style={{ transform: `scale(${scale})`, transformOrigin: "top left" }}
+        >
+          {children}
+        </div>
+      </div>
+    </div>
+  );
+}
 
 /* Número que "conta" até o valor quando o slide aparece */
 function CountUp({ value, active, decimals = 0 }) {
@@ -171,6 +349,8 @@ function RetroStory({ player, players, matches, season }) {
   const holdTimer = useRef(null);
   const held = useRef(false);
   const cardRef = useRef(null);
+  const shareRef = useRef(null);
+  const awardsData = useAwards();
 
   const r = useMemo(
     () => computeRetrospective(player, players, matches, season),
@@ -178,6 +358,15 @@ function RetroStory({ player, players, matches, season }) {
   );
   const t = r.totals;
   const name = firstName(player);
+
+  // títulos (prêmios do Hall da Fama) só desta temporada
+  const seasonTitles = useMemo(
+    () =>
+      (awardsForPlayer(awardsData, player) || []).filter(
+        (a) => String(a.year) === String(season),
+      ),
+    [awardsData, player, season],
+  );
 
   /* ---------- Monta os slides conforme o que o jogador fez ---------- */
   const slides = useMemo(() => {
@@ -548,7 +737,7 @@ function RetroStory({ player, players, matches, season }) {
     s.push({
       key: "card",
       tone: "gold",
-      final: true,
+      exportKind: "card",
       render: () => (
         <>
           <span className="rt-k">SEU CARD {season}</span>
@@ -565,8 +754,44 @@ function RetroStory({ player, players, matches, season }) {
         </>
       ),
     });
+
+    /* Última aba: arte pronta pra compartilhar */
+    s.push({
+      key: "share",
+      tone: "gold",
+      final: true,
+      exportKind: "share",
+      render: () => (
+        <>
+          <span className="rt-k">PRA COMPARTILHAR</span>
+          <FitStage>
+            <SharePoster
+              player={player}
+              mode={mode}
+              season={season}
+              r={r}
+              titles={seasonTitles}
+            />
+          </FitStage>
+          {/* cópia sem zoom, fora da tela, só pra gerar a imagem certinha */}
+          {createPortal(
+            <div className="rtsh-export-host" aria-hidden="true">
+              <SharePoster
+                ref={shareRef}
+                player={player}
+                mode={mode}
+                season={season}
+                r={r}
+                titles={seasonTitles}
+              />
+            </div>,
+            document.body,
+          )}
+        </>
+      ),
+    });
     return s;
-  }, [r, t, player, mode, season, name]);
+  }, [r, t, player, mode, season, name, seasonTitles]);
 
   const last = slides.length - 1;
   const current = slides[Math.min(idx, last)];
@@ -628,13 +853,11 @@ function RetroStory({ player, players, matches, season }) {
     setBusy(true);
     setMsg("");
     try {
-      const slug = String(name)
-        .normalize("NFD")
-        .replace(/[\u0300-\u036f]/g, "")
-        .replace(/[^a-zA-Z0-9]+/g, "-")
-        .toLowerCase();
-      const res = await exportNodeImage(cardRef.current, {
-        filename: `card-${slug}-${season}.png`,
+      const slug = slugOf(name);
+      const isShare = current.exportKind === "share";
+      const node = isShare ? shareRef.current : cardRef.current;
+      const res = await exportNodeImage(node, {
+        filename: `${isShare ? "retrospectiva" : "card"}-${slug}-${season}.png`,
         background: null,
         title: `Retrospectiva ${season} de ${player.name}`,
       });
@@ -700,8 +923,8 @@ function RetroStory({ player, players, matches, season }) {
           </div>
         </div>
 
-        {/* Ações do último slide */}
-        {current.final && (
+        {/* Ações dos slides com imagem pra baixar (card e arte final) */}
+        {current.exportKind && (
           <div className="rt-actions" onPointerDown={stop} onPointerUp={stop}>
             <button
               type="button"
@@ -709,11 +932,17 @@ function RetroStory({ player, players, matches, season }) {
               onClick={handleExport}
               disabled={busy}
             >
-              {busy ? "GERANDO..." : "BAIXAR / COMPARTILHAR CARD"}
+              {busy
+                ? "GERANDO..."
+                : current.exportKind === "share"
+                  ? "BAIXAR / COMPARTILHAR RETROSPECTIVA"
+                  : "BAIXAR / COMPARTILHAR CARD"}
             </button>
-            <button type="button" className="rt-btn" onClick={() => setIdx(0)}>
-              Ver de novo
-            </button>
+            {current.final && (
+              <button type="button" className="rt-btn" onClick={() => setIdx(0)}>
+                Ver de novo
+              </button>
+            )}
             {msg && <p className="rt-msg">{msg}</p>}
           </div>
         )}

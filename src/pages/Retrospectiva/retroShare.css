@@ -1,0 +1,594 @@
+/* ==========================================================================
+   RETROSPECTIVA — ARTE FINAL PARA COMPARTILHAR (stories 9:16)
+   A arte tem tamanho fixo 360x640 (a imagem baixada sai sempre igual);
+   na tela ela é encolhida pra caber no slide.
+   Temas: ADR (padrão), IDR (.is-idr), Classic e Aero (body.theme-*)
+   ========================================================================== */
+
+/* prefixo "rtsh-" (retro share): o "rs-" já é usado pelo rankingslice.css */
+
+/* espaço do slide onde a arte fica */
+.rtsh-stage {
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  width: 100%;
+  height: min(62vh, 600px);
+  margin-top: 8px;
+}
+
+.rtsh-scaler {
+  flex-shrink: 0;
+  overflow: hidden;
+  border-radius: 18px;
+  box-shadow: 0 18px 50px rgba(0, 0, 0, 0.55);
+}
+
+.is-idr .rtsh-scaler {
+  border-radius: 0 !important;
+  box-shadow: 8px 8px 0 #c9c9c2 !important;
+}
+
+
+/* moldura da arte na tela: também blindada */
+.rt-slide .rtsh-stage,
+.rt-slide .rtsh-scaler,
+.rt-slide .rtsh-zoom,
+.rtsh-export-host {
+  margin: 0 !important;
+  padding: 0 !important;
+  border: 0 !important;
+  background: none !important;
+}
+
+.rt-slide .rtsh-stage {
+  margin-top: 8px !important;
+}
+
+.rt-slide .rtsh-zoom {
+  width: 360px !important;
+  height: 640px !important;
+}
+
+.rt-slide .rtsh-stage::before,
+.rt-slide .rtsh-stage::after,
+.rt-slide .rtsh-scaler::before,
+.rt-slide .rtsh-scaler::after {
+  content: none !important;
+}
+
+/* ---------- blindagem: nada do resto do site mexe na arte ---------- */
+.rtsh-poster.rtsh-poster *,
+.rtsh-poster.rtsh-poster *::before,
+.rtsh-poster.rtsh-poster *::after {
+  box-sizing: border-box !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  border: 0 !important;
+  background: none !important;
+  box-shadow: none !important;
+  text-shadow: none !important;
+  filter: none !important;
+  transform: none !important;
+  animation: none !important;
+  float: none !important;
+  min-width: 0 !important;
+  max-width: none !important;
+  min-height: 0 !important;
+  letter-spacing: normal !important;
+  text-transform: none !important;
+  font-style: normal !important;
+  line-height: 1.25 !important;
+  color: inherit;
+  font-family: inherit;
+}
+
+.rtsh-poster.rtsh-poster *::before,
+.rtsh-poster.rtsh-poster *::after {
+  content: none !important;
+}
+
+/* ---------- a arte ---------- */
+.rtsh-poster.rtsh-poster {
+  --rtsh-bg: #070707 !important;
+  --rtsh-fg: #ffffff !important;
+  --rtsh-muted: rgba(255, 255, 255, 0.6) !important;
+  --rtsh-accent: #d4af37 !important;
+  --rtsh-accent-2: #f6e27a !important;
+  --rtsh-box: rgba(255, 255, 255, 0.05) !important;
+  --rtsh-line: rgba(212, 175, 55, 0.28) !important;
+  --rtsh-glow: rgba(212, 175, 55, 0.3) !important;
+
+  position: relative !important;
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 8px !important;
+  width: 360px !important;
+  height: 640px !important;
+  padding: 20px 18px 16px !important;
+  box-sizing: border-box !important;
+  overflow: hidden !important;
+  background:
+    radial-gradient(70% 38% at 50% 26%, var(--rtsh-glow), transparent 70%),
+    radial-gradient(60% 30% at 100% 100%, var(--rtsh-glow), transparent 70%),
+    var(--rtsh-bg) !important;
+  color: var(--rtsh-fg) !important;
+  font-family: "Inter", -apple-system, BlinkMacSystemFont, sans-serif !important;
+  text-align: left !important;
+}
+
+.rtsh-poster.rtsh-poster * {
+  box-sizing: border-box !important;
+}
+
+.rtsh-poster.rtsh-poster svg {
+  width: 16px !important;
+  height: 16px !important;
+  fill: none !important;
+  stroke: currentColor !important;
+  stroke-width: 1.8 !important;
+  stroke-linecap: round !important;
+  stroke-linejoin: round !important;
+  flex-shrink: 0 !important;
+}
+
+/* topo */
+.rtsh-poster.rtsh-poster .rtsh-head {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+}
+
+.rtsh-poster.rtsh-poster .rtsh-club {
+  color: var(--rtsh-accent) !important;
+  font-family: "Archivo Black", "Arial Black", sans-serif !important;
+  font-size: 15px !important;
+  letter-spacing: 1px !important;
+}
+
+.rtsh-poster.rtsh-poster .rtsh-season {
+  color: var(--rtsh-muted) !important;
+  font-size: 10px !important;
+  font-weight: 800 !important;
+  letter-spacing: 2px !important;
+}
+
+.rtsh-poster.rtsh-poster .rtsh-season b {
+  color: var(--rtsh-fg) !important;
+}
+
+/* foto */
+.rtsh-poster.rtsh-poster .rtsh-hero {
+  position: relative !important;
+  flex: 1 1 auto !important;
+  min-height: 240px !important;
+  overflow: hidden !important;
+  border: 1px solid var(--rtsh-line) !important;
+  border-radius: 16px !important;
+  background:
+    radial-gradient(60% 60% at 50% 40%, var(--rtsh-glow), transparent 75%),
+    linear-gradient(180deg, rgba(255, 255, 255, 0.06), rgba(255, 255, 255, 0)) !important;
+}
+
+.rtsh-poster.rtsh-poster .rtsh-photo {
+  position: absolute !important;
+  left: 50% !important;
+  bottom: 0 !important;
+  width: 100% !important;
+  height: 100% !important;
+  object-fit: cover !important;
+  object-position: center top !important;
+  transform: translateX(-50%) !important;
+}
+
+.rtsh-poster.rtsh-poster .rtsh-shirt {
+  position: absolute !important;
+  top: 8px !important;
+  right: 12px !important;
+  color: transparent !important;
+  font-family: "Anton", "Impact", sans-serif !important;
+  font-size: 64px !important;
+  line-height: 1 !important;
+  -webkit-text-stroke: 1.5px var(--rtsh-accent) !important;
+  opacity: 0.9 !important;
+}
+
+.rtsh-poster.rtsh-poster .rtsh-id {
+  position: absolute !important;
+  left: 0 !important;
+  right: 0 !important;
+  bottom: 0 !important;
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: flex-start !important;
+  gap: 6px !important;
+  padding: 50px 14px 12px !important;
+  background: linear-gradient(to top, rgba(0, 0, 0, 0.92), rgba(0, 0, 0, 0.5) 55%, transparent) !important;
+}
+
+.rtsh-poster.rtsh-poster .rtsh-name {
+  max-width: 100% !important;
+  overflow: hidden !important;
+  background: linear-gradient(90deg, var(--rtsh-accent), var(--rtsh-accent-2) 50%, var(--rtsh-accent)) !important;
+  -webkit-background-clip: text !important;
+  background-clip: text !important;
+  -webkit-text-fill-color: transparent !important;
+  color: var(--rtsh-accent) !important;
+  font-family: "Anton", "Impact", sans-serif !important;
+  font-size: 40px !important;
+  font-weight: 400 !important;
+  line-height: 1 !important;
+  letter-spacing: 1px !important;
+  text-overflow: ellipsis !important;
+  text-transform: uppercase !important;
+  white-space: nowrap !important;
+}
+
+.rtsh-poster.rtsh-poster .rtsh-pos {
+  /* bloco simples (sem flex) e raio pequeno: o gerador de imagem
+     desenha certinho assim */
+  display: inline-block !important;
+  height: 22px !important;
+  padding: 0 10px 0 8px !important;
+  background: rgba(255, 255, 255, 0.14) !important;
+  border: 1px solid rgba(255, 255, 255, 0.28) !important;
+  border-radius: 11px !important;
+  color: #ffffff !important;
+  font-size: 11px !important;
+  font-weight: 800 !important;
+  line-height: 20px !important;
+  letter-spacing: 0.5px !important;
+  text-transform: uppercase !important;
+  white-space: nowrap !important;
+}
+
+.rtsh-poster.rtsh-poster .rtsh-pos svg {
+  display: inline-block !important;
+  width: 12px !important;
+  height: 12px !important;
+  margin: 0 4px 0 0 !important;
+  vertical-align: -2px !important;
+  color: var(--rtsh-accent) !important;
+}
+
+/* números grandes */
+.rtsh-poster.rtsh-poster .rtsh-stats {
+  display: grid !important;
+  grid-template-columns: repeat(3, 1fr) !important;
+  gap: 8px !important;
+}
+
+.rtsh-poster.rtsh-poster .rtsh-stat,
+.rtsh-poster.rtsh-poster .rtsh-box {
+  background: var(--rtsh-box) !important;
+  border: 1px solid var(--rtsh-line) !important;
+  border-radius: 14px !important;
+}
+
+.rtsh-poster.rtsh-poster .rtsh-stat {
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  gap: 1px !important;
+  padding: 8px 4px 7px !important;
+  text-align: center !important;
+}
+
+.rtsh-poster.rtsh-poster .rtsh-stat svg {
+  color: var(--rtsh-accent) !important;
+}
+
+.rtsh-poster.rtsh-poster .rtsh-stat b {
+  font-size: 26px !important;
+  font-weight: 900 !important;
+  line-height: 1.05 !important;
+}
+
+.rtsh-poster.rtsh-poster .rtsh-stat span {
+  color: var(--rtsh-muted) !important;
+  font-size: 9.5px !important;
+  font-weight: 700 !important;
+  line-height: 1.2 !important;
+}
+
+/* parceiro + títulos */
+.rtsh-poster.rtsh-poster .rtsh-row {
+  display: grid !important;
+  grid-template-columns: 1.35fr 1fr !important;
+  gap: 8px !important;
+}
+
+.rtsh-poster.rtsh-poster .rtsh-box {
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 5px !important;
+  min-width: 0 !important;
+  padding: 8px 10px !important;
+}
+
+.rtsh-poster.rtsh-poster .rtsh-label {
+  color: var(--rtsh-accent) !important;
+  font-size: 9px !important;
+  font-weight: 800 !important;
+  letter-spacing: 1.5px !important;
+  text-transform: uppercase !important;
+}
+
+.rtsh-poster.rtsh-poster .rtsh-partner-in {
+  display: flex !important;
+  align-items: center !important;
+  gap: 8px !important;
+  min-width: 0 !important;
+}
+
+.rtsh-poster.rtsh-poster .rtsh-partner-in img {
+  flex-shrink: 0 !important;
+  width: 34px !important;
+  height: 34px !important;
+  object-fit: cover !important;
+  object-position: top !important;
+  border: 2px solid var(--rtsh-accent) !important;
+  border-radius: 50% !important;
+}
+
+.rtsh-poster.rtsh-poster .rtsh-partner-in span {
+  display: flex !important;
+  flex-direction: column !important;
+  min-width: 0 !important;
+}
+
+.rtsh-poster.rtsh-poster .rtsh-partner-in b {
+  overflow: hidden !important;
+  font-size: 15px !important;
+  font-weight: 900 !important;
+  text-overflow: ellipsis !important;
+  white-space: nowrap !important;
+}
+
+.rtsh-poster.rtsh-poster .rtsh-partner-in small,
+.rtsh-poster.rtsh-poster .rtsh-titles small,
+.rtsh-poster.rtsh-poster .rtsh-none {
+  margin: 0 !important;
+  color: var(--rtsh-muted) !important;
+  font-size: 10px !important;
+  font-weight: 600 !important;
+  line-height: 1.3 !important;
+}
+
+.rtsh-poster.rtsh-poster .rtsh-titles-in {
+  display: flex !important;
+  align-items: center !important;
+  gap: 6px !important;
+}
+
+.rtsh-poster.rtsh-poster .rtsh-titles-in b {
+  font-size: 30px !important;
+  font-weight: 900 !important;
+  line-height: 1 !important;
+}
+
+.rtsh-poster.rtsh-poster .rtsh-titles-in svg {
+  width: 24px !important;
+  height: 24px !important;
+  color: var(--rtsh-accent) !important;
+}
+
+.rtsh-poster.rtsh-poster .rtsh-titles small {
+  display: -webkit-box !important;
+  overflow: hidden !important;
+  -webkit-line-clamp: 2 !important;
+  -webkit-box-orient: vertical !important;
+}
+
+/* quantidade de jogos por tipo */
+.rtsh-poster.rtsh-poster .rtsh-games {
+  display: grid !important;
+  grid-template-columns: repeat(3, 1fr) !important;
+  padding: 7px 0 !important;
+  border-top: 1px solid var(--rtsh-line) !important;
+  border-bottom: 1px solid var(--rtsh-line) !important;
+}
+
+.rtsh-poster.rtsh-poster .rtsh-games > div {
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  gap: 1px !important;
+}
+
+.rtsh-poster.rtsh-poster .rtsh-games > div + div {
+  border-left: 1px solid var(--rtsh-line) !important;
+}
+
+.rtsh-poster.rtsh-poster .rtsh-games b {
+  font-size: 20px !important;
+  font-weight: 900 !important;
+  line-height: 1.1 !important;
+}
+
+.rtsh-poster.rtsh-poster .rtsh-games span {
+  color: var(--rtsh-muted) !important;
+  font-size: 9.5px !important;
+  font-weight: 700 !important;
+  letter-spacing: 0.5px !important;
+  text-transform: uppercase !important;
+}
+
+.rtsh-poster.rtsh-poster .rtsh-foot {
+  margin-top: auto !important;
+  color: var(--rtsh-muted) !important;
+  font-size: 8.5px !important;
+  font-weight: 800 !important;
+  letter-spacing: 3px !important;
+  text-align: center !important;
+}
+
+.rtsh-poster.rtsh-poster .rtsh-games b i {
+  margin-left: 1px !important;
+  color: var(--rtsh-accent) !important;
+  font-size: 13px !important;
+  font-weight: 800 !important;
+}
+
+/* ---------- IDR: jornal preto e branco ---------- */
+.rtsh-poster.rtsh-poster.is-idr {
+  --rtsh-bg: #f6f6f2 !important;
+  --rtsh-fg: #0a0a0a !important;
+  --rtsh-muted: #5f5f5f !important;
+  --rtsh-accent: #0a0a0a !important;
+  --rtsh-accent-2: #0a0a0a !important;
+  --rtsh-box: #ffffff !important;
+  --rtsh-line: #0a0a0a !important;
+  --rtsh-glow: transparent !important;
+  border: 2px solid #0a0a0a !important;
+}
+
+.rtsh-poster.is-idr .rtsh-club {
+  padding: 2px 8px !important;
+  background: #0a0a0a !important;
+  color: #ffffff !important;
+}
+
+.rtsh-poster.is-idr .rtsh-hero {
+  border-width: 2px !important;
+  background: #ecece7 !important;
+}
+
+.rtsh-poster.is-idr .rtsh-shirt {
+  -webkit-text-stroke: 0 !important;
+  color: #0a0a0a !important;
+  font-family: "Archivo Black", sans-serif !important;
+  font-size: 54px !important;
+  opacity: 1 !important;
+}
+
+.rtsh-poster.is-idr .rtsh-id {
+  background: linear-gradient(to top, rgba(255, 255, 255, 0.96), rgba(255, 255, 255, 0.6) 55%, transparent) !important;
+}
+
+.rtsh-poster.is-idr .rtsh-name {
+  background: none !important;
+  -webkit-text-fill-color: #0a0a0a !important;
+  color: #0a0a0a !important;
+  font-family: "Archivo Black", sans-serif !important;
+  font-size: 32px !important;
+}
+
+.rtsh-poster.is-idr .rtsh-pos {
+  background: #0a0a0a !important;
+  border-color: #0a0a0a !important;
+}
+
+.rtsh-poster.is-idr .rtsh-pos svg {
+  color: #ffffff !important;
+}
+
+.rtsh-poster.is-idr .rtsh-stat,
+.rtsh-poster.is-idr .rtsh-box {
+  border-width: 2px !important;
+  border-radius: 0 !important;
+  box-shadow: 4px 4px 0 #d2d2cc !important;
+}
+
+.rtsh-poster.is-idr .rtsh-games {
+  border-top-width: 4px !important;
+}
+
+/* ---------- ADR Classic: roxo, magenta e vermelho ---------- */
+body.theme-classic .rtsh-poster.rtsh-poster:not(.is-idr) {
+  --rtsh-bg: #1d1222 !important;
+  --rtsh-accent: #ff8aa5 !important;
+  --rtsh-accent-2: #ffffff !important;
+  --rtsh-box: rgba(255, 255, 255, 0.06) !important;
+  --rtsh-line: rgba(255, 138, 165, 0.35) !important;
+  --rtsh-glow: rgba(236, 68, 112, 0.35) !important;
+  background:
+    radial-gradient(70% 38% at 50% 26%, var(--rtsh-glow), transparent 70%),
+    repeating-linear-gradient(-55deg, rgba(255, 255, 255, 0.04) 0 12px, transparent 12px 26px),
+    linear-gradient(165deg, #3a1d52 0%, #4a1838 55%, #4d1420 100%) !important;
+}
+
+body.theme-classic .rtsh-poster.rtsh-poster:not(.is-idr) .rtsh-name {
+  background: none !important;
+  -webkit-text-fill-color: #ffffff !important;
+  color: #ffffff !important;
+  font-style: italic !important;
+  text-shadow:
+    2px 2px 0 #e3263a,
+    4px 4px 0 #7b3aa8 !important;
+}
+
+body.theme-classic .rtsh-poster.rtsh-poster:not(.is-idr) .rtsh-shirt {
+  -webkit-text-stroke: 0 !important;
+  color: #ffffff !important;
+  text-shadow: 3px 3px 0 #e3263a !important;
+  transform: rotate(-6deg) !important;
+}
+
+/* ---------- ADR Aero: vidro azul ---------- */
+body.theme-aero .rtsh-poster.rtsh-poster:not(.is-idr) {
+  --rtsh-bg: #0b6fae !important;
+  --rtsh-muted: rgba(215, 242, 255, 0.85) !important;
+  --rtsh-accent: #8fe3ff !important;
+  --rtsh-accent-2: #ffffff !important;
+  --rtsh-box: rgba(255, 255, 255, 0.12) !important;
+  --rtsh-line: rgba(255, 255, 255, 0.4) !important;
+  --rtsh-glow: rgba(143, 227, 255, 0.45) !important;
+  background:
+    radial-gradient(70% 38% at 50% 26%, var(--rtsh-glow), transparent 70%),
+    radial-gradient(60% 30% at 15% 0%, rgba(255, 255, 255, 0.35), transparent 70%),
+    linear-gradient(180deg, #4fc6f0 0%, #1a9ad8 30%, #0b6fae 65%, #053f70 100%) !important;
+  font-family: var(--aq-font, "Comfortaa", "Nunito", sans-serif) !important;
+}
+
+body.theme-aero .rtsh-poster.rtsh-poster:not(.is-idr) .rtsh-stat,
+body.theme-aero .rtsh-poster.rtsh-poster:not(.is-idr) .rtsh-box,
+body.theme-aero .rtsh-poster.rtsh-poster:not(.is-idr) .rtsh-hero {
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.55) !important;
+}
+
+body.theme-aero .rtsh-poster.rtsh-poster:not(.is-idr) .rtsh-name {
+  background: none !important;
+  -webkit-text-fill-color: #ffffff !important;
+  color: #ffffff !important;
+  filter: drop-shadow(0 2px 4px rgba(0, 40, 80, 0.7)) drop-shadow(0 0 10px rgba(143, 227, 255, 0.6)) !important;
+}
+
+body.theme-aero .rtsh-poster.rtsh-poster:not(.is-idr) .rtsh-id {
+  background: linear-gradient(to top, rgba(5, 63, 112, 0.95), rgba(10, 110, 176, 0.5) 55%, transparent) !important;
+}
+
+/* ---------- cópia que vira imagem (fica fora da tela) ---------- */
+.rtsh-export-host {
+  position: fixed;
+  top: 0;
+  left: -10000px;
+  pointer-events: none;
+}
+
+/* o gerador de imagem não entende texto com degradê nem contorno:
+   na hora da foto vira cor sólida */
+.rtsh-poster.rtsh-poster.is-exporting .rtsh-name {
+  background: none !important;
+  -webkit-text-fill-color: var(--rtsh-accent) !important;
+  color: var(--rtsh-accent) !important;
+  filter: none !important;
+}
+
+body.theme-aero .rtsh-poster.rtsh-poster.is-exporting:not(.is-idr) .rtsh-name,
+body.theme-classic .rtsh-poster.rtsh-poster.is-exporting:not(.is-idr) .rtsh-name {
+  -webkit-text-fill-color: #ffffff !important;
+  color: #ffffff !important;
+}
+
+.rtsh-poster.rtsh-poster.is-exporting .rtsh-shirt {
+  -webkit-text-stroke: 0 !important;
+  color: var(--rtsh-accent) !important;
+  opacity: 0.85 !important;
+}
+
+.rtsh-poster.rtsh-poster.is-exporting .rtsh-titles small {
+  display: block !important;
+  white-space: nowrap !important;
+  text-overflow: ellipsis !important;
+}
