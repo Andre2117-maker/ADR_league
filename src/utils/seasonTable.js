@@ -7,6 +7,7 @@
    - desempate: pontos > gols > assistências > nome
    ========================================================================== */
 import { seasonOfDay } from "./matchStats";
+import { anonEm } from "./anonimo";
 
 const has = (list, id) => (list || []).some((x) => String(x) === id);
 
@@ -65,7 +66,7 @@ export const seasonMatches = (matches, year, isCurrent) =>
 export const buildSeasonTable = (players, matches, year) => {
   const y = String(year);
   return (players || [])
-    .filter((p) => !p.isAnonymous)
+    .filter((p) => !anonEm(p, y))
     .map((p) => {
       const id = String(p.id);
       let goals = 0;

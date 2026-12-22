@@ -1,6 +1,7 @@
 import React from "react";
 import { Link } from "react-router-dom";
 import "./leaderboard.css";
+import { anonEm } from "../../../utils/anonimo";
 
 /* ==========================================================================
    CATEGORIA DAS ESTATÍSTICAS (Artilharia, Assistências, Paredões)
@@ -97,9 +98,9 @@ export default function LeaderBoard({
    treinos, mínimo de 25% dos jogos do goleiro que mais atuou (mín. 2),
    média de gols sofridos "ponderada" pela média da liga.
    ========================================================================== */
-export const rankGoalkeepers = (players = [], matches = []) => {
+export const rankGoalkeepers = (players = [], matches = [], season = null) => {
   const raw = players
-    .filter((p) => !p.isAnonymous)
+    .filter((p) => !anonEm(p, season))
     .map((player) => {
       let cleanSheets = 0;
       let against = 0;

@@ -17,6 +17,11 @@ import {
   SEED,
 } from "../../../services/hallAwards";
 import { CURRENT_SEASON, seasonYears } from "../../../utils/matchStats";
+import {
+  anonEm,
+  camposTrocaAnonimo,
+  camposAnonimoNaTemporada,
+} from "../../../utils/anonimo";
 
 const ALL_POSITIONS = [
   "GOL",
@@ -384,7 +389,7 @@ const PlayerAdminMode = ({
                 onChange={(e) =>
                   setFormData({
                     ...formData,
-                    isAnonymous: !e.target.checked,
+                    ...camposTrocaAnonimo(formData, !e.target.checked),
                   })
                 }
               />
@@ -397,6 +402,37 @@ const PlayerAdminMode = ({
                   : "Ativo na tabela oficial"}
               </span>
             </label>
+          </div>
+
+          {/* anônimo em cada temporada (as tabelas antigas usam isso) */}
+          <div className="adm-anon-seasons">
+            <span>Anônimo por temporada</span>
+            <div>
+              {seasonYears().map((y) => {
+                const on = anonEm(formData, y);
+                return (
+                  <button
+                    key={y}
+                    type="button"
+                    className={`adm-anon-season ${on ? "is-on" : ""}`}
+                    onClick={() =>
+                      setFormData({
+                        ...formData,
+                        ...camposAnonimoNaTemporada(formData, y, !on),
+                      })
+                    }
+                    title={on ? `Anônimo em ${y}` : `Ativo em ${y}`}
+                  >
+                    {y}
+                    <small>{on ? "anônimo" : "ativo"}</small>
+                  </button>
+                );
+              })}
+            </div>
+            <p>
+              Cada temporada guarda se ele estava anônimo. Se ele voltar ou
+              sair num ano novo, as tabelas dos anos anteriores não mudam.
+            </p>
           </div>
 
           <div className="adm-grid-personal">

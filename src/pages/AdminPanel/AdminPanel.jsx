@@ -17,6 +17,7 @@ import {
   ehFotoAnonima,
   camposAnonimosPara,
 } from "../../utils/fotoAnonima";
+import { camposTrocaAnonimo } from "../../utils/anonimo";
 
 /* ==========================================================
    O QUE FICA AQUI x O QUE FICA NO ADMIN DO JOGADOR
@@ -188,6 +189,11 @@ function AdminPanel({ players, matches }) {
       if (field === "gender") {
         const p = players.find((x) => x.id === id);
         if (p) extra = camposAnonimosPara(p, value);
+      }
+      // anônimo: guarda por temporada, pra não mudar as temporadas passadas
+      if (field === "isAnonymous") {
+        const p = players.find((x) => x.id === id);
+        if (p) extra = camposTrocaAnonimo(p, value);
       }
       await updateDoc(doc(db, "players", id), { [field]: value, ...extra });
     } catch (err) {

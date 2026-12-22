@@ -6,6 +6,7 @@ import { seasonOfDay } from "../../../utils/matchStats";
 import "./daysummary.css"; // janela (modal) igual à do Giro do dia
 import "./posterThemes.css";
 import { POSTER_BG, POSTER_LOGO, StylePicker, usePosterStyle } from "./posterStyle";
+import { anonEm } from "../../../utils/anonimo";
 
 /* ==========================================================================
    LÍDERES — imagem 1080 x 1350 (4:5) com o líder de cada número
@@ -152,7 +153,7 @@ export default function LeadersExport({
       return isRankingMatch(m) && d && seasonOfDay(d) === year && d <= day;
     });
     return players
-      .filter((p) => !p.isAnonymous && p.name)
+      .filter((p) => !anonEm(p, year) && p.name)
       .map((p) => statsOf(p, list, year));
   }, [matches, players, day, year]);
 

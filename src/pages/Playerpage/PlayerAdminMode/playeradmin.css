@@ -808,3 +808,96 @@ body.theme-aero .adm-reset-skills-btn {
 body.theme-aero .adm-ach-del {
   border-radius: 0 !important;
 }
+
+/* anônimo por temporada */
+.adm-anon-seasons {
+  margin: 0 0 16px;
+  padding: 12px 14px;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(197, 164, 90, 0.25);
+  border-radius: 10px;
+}
+
+.adm-anon-seasons > span {
+  display: block;
+  margin-bottom: 8px;
+  color: #c5a45a;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+
+.adm-anon-seasons > div {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.adm-anon-seasons .adm-anon-season {
+  display: inline-flex !important;
+  flex-direction: column;
+  align-items: center;
+  width: auto !important;
+  min-width: 70px;
+  margin: 0 !important;
+  padding: 6px 12px !important;
+  background: transparent !important;
+  color: #e8e8e8 !important;
+  border: 1px solid rgba(255, 255, 255, 0.2) !important;
+  border-radius: 8px !important;
+  font-size: 13px !important;
+  font-weight: 800 !important;
+  cursor: pointer;
+}
+
+.adm-anon-seasons .adm-anon-season small {
+  color: #7fd49b;
+  font-size: 9px;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+.adm-anon-seasons .adm-anon-season.is-on {
+  background: rgba(255, 255, 255, 0.06) !important;
+  border-color: #888 !important;
+  color: #999 !important;
+}
+
+.adm-anon-seasons .adm-anon-season.is-on small {
+  color: #e08a8a;
+}
+
+.adm-anon-seasons p {
+  margin: 8px 0 0;
+  color: #888;
+  font-size: 11px;
+  line-height: 1.4;
+}
+
+.theme-idr .adm-anon-seasons {
+  background: #fafafa;
+  border-color: #000;
+}
+
+.theme-idr .adm-anon-seasons > span {
+  color: #000;
+}
+
+.theme-idr .adm-anon-seasons .adm-anon-season {
+  color: #000 !important;
+  border-color: #000 !important;
+}
+
+.theme-idr .adm-anon-seasons .adm-anon-season small {
+  color: #15803d;
+}
+
+.theme-idr .adm-anon-seasons .adm-anon-season.is-on {
+  background: #eee !important;
+  color: #777 !important;
+}
+
+.theme-idr .adm-anon-seasons .adm-anon-season.is-on small {
+  color: #b91c1c;
+}

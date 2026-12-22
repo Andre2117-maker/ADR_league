@@ -34,6 +34,7 @@ import {
   playerSide,
   countMatchGoals,
 } from "../../utils/matchStats";
+import { anonEm } from "../../utils/anonimo";
 
 // Função auxiliar para identificar se o nome do time na tabela é O ADR
 const isADRTeam = (teamName) => {
@@ -408,7 +409,7 @@ export default function Statics({ players = [], matches = [] }) {
   // 3. Processamento Final original (Mantido sem alterações)
   const playersWithFullStats = useMemo(() => {
     return players
-      .filter((p) => p.isAnonymous !== true)
+      .filter((p) => !anonEm(p, viewSeason))
       .map((p) => {
         const stats = getPlayerStats(p.id);
         const manual26 = manualStatsOf(p, viewSeason);
@@ -421,7 +422,7 @@ export default function Statics({ players = [], matches = [] }) {
           games: stats.games + Number(manual26.matches || manual26.games || 0),
         };
       });
-  }, [players, getPlayerStats]);
+  }, [players, getPlayerStats, viewSeason]);
 
   // 4. Listas Ordenadas para os Cards originais
   const sortedByGoals = useMemo(
@@ -460,7 +461,7 @@ export default function Statics({ players = [], matches = [] }) {
       valueLabel: p.assists === 1 ? "assist." : "assists",
       sub: `${plural(p.games, "jogo", "jogos")} · ${plural(p.goals, "gol", "gols")}`,
     }));
-  const boardGk = rankGoalkeepers(players, seasonMatches)
+  const boardGk = rankGoalkeepers(players, seasonMatches, viewSeason)
     .slice(0, 10)
     .map((g) => ({
       player: g.player,

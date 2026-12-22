@@ -12,6 +12,7 @@ import {
   playerGkLine,
   seasonOfDay,
 } from "./matchStats";
+import { anonEm } from "./anonimo";
 
 const MONTHS = [
   "Janeiro",
@@ -147,7 +148,7 @@ export const seasonRanking = (players = [], matches = [], season) => {
       (!season || matchSeason(m) === String(season)),
   );
   const rows = players
-    .filter((p) => !p.isAnonymous)
+    .filter((p) => !anonEm(p, season))
     .map((p) => {
       let points = 0;
       let goals = 0;
@@ -286,14 +287,14 @@ export const computeRetrospective = (
   // Parceiro: mais vitórias juntos (mín. 3 jogos)
   const partner =
     Object.entries(partners)
-      .filter(([pid, v]) => v.games >= 3 && byId[pid] && !byId[pid].isAnonymous)
+      .filter(([pid, v]) => v.games >= 3 && byId[pid] && !anonEm(byId[pid], season))
       .map(([pid, v]) => ({ player: byId[pid], ...v, rate: v.wins / v.games }))
       .sort((a, b) => b.wins - a.wins || b.rate - a.rate)[0] || null;
 
   // Carrasco: quem mais te derrotou (mín. 3 jogos contra)
   const nemesis =
     Object.entries(rivals)
-      .filter(([pid, v]) => v.games >= 3 && byId[pid] && !byId[pid].isAnonymous)
+      .filter(([pid, v]) => v.games >= 3 && byId[pid] && !anonEm(byId[pid], season))
       .map(([pid, v]) => ({
         player: byId[pid],
         ...v,
@@ -590,7 +591,7 @@ export const computeRecords = (
 
   // Recordes por jogador (sequências e totais)
   players
-    .filter((p) => !p.isAnonymous)
+    .filter((p) => !anonEm(p, season))
     .forEach((p) => {
       const id = String(p.id);
       let curW = 0;

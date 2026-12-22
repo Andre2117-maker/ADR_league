@@ -17,6 +17,7 @@ import { exportNodeImage } from "../../utils/exportImage";
 import { getShirtNumber, useClubMode } from "../../utils/Shirtnumber";
 import { playerSide } from "../../utils/matchStats";
 import { useAwards, awardsForPlayer } from "../../services/hallAwards";
+import { anonEm } from "../../utils/anonimo";
 import "./retrospectiva.css";
 import "./retroShare.css";
 import Footer from "../../components/Footer";
@@ -245,7 +246,7 @@ function RetroPicker({ players, matches, season, seasons, setSeason }) {
       (m) => seasonStatMatch(m) && matchSeason(m) === String(season),
     );
     return players
-      .filter((p) => !p.isAnonymous)
+      .filter((p) => !anonEm(p, season))
       .map((p) => ({
         p,
         games: seasonMatches.filter((m) => playerSide(m, p.id)).length,
